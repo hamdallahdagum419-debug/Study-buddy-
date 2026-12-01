@@ -1,18 +1,129 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Study Buddy</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Buddy - SS3 Biology</title>
 <style>
-body { font-family: Arial; text-align: center; background: #f0f8ff; padding: 20px; }
-h1 { color: #1a73e8; }
-button { display: block; width: 90%; margin: 10px auto; padding: 15px; font-size: 18px; border: none; border-radius: 10px; background: #1a73e8; color: white; }
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f0f4ff;padding:16px}
+.card{background:white;border-radius:16px;padding:20px;max-width:500px;margin:auto;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+h1{color:#4f46e5;margin:0}
+.sub{color:#666;margin:8px 0 20px}
+.btn{display:block;width:100%;padding:14px;margin:8px 0;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+.purple{background:#4f46e5;color:white}
+.green{background:#16a34a;color:white}
+.orange{background:#ea580c;color:white}
+.gray{background:#e5e7eb}
+.opt{background:#f3f4f6;text-align:left}
+.opt.correct{background:#bbf7d0}
+.opt.wrong{background:#fecaca}
+.hidden{display:none}
+.back{color:#4f46e5;font-weight:bold;cursor:pointer;margin-bottom:12px;display:inline-block}
+.note{background:#f8fafc;border-left:4px solid #4f46e5;padding:12px;margin:10px 0;border-radius:8px}
 </style>
 </head>
 <body>
-<h1>Study Buddy</h1>
-<p>SS3 Biology - Learn, Quiz, Pass</p>
-<button onclick="alert('Quiz coming soon!')">Start Quiz</button>
-<button onclick="alert('Notes coming soon!')">Study Notes</button>
-<button onclick="alert('Progress coming soon!')">My Progress</button>
+<div class="card">
+<!-- HOME -->
+<div id="home">
+<h1>📚 Study Buddy</h1>
+<p class="sub">SS3 Biology - Learn, Quiz, Pass</p>
+<button class="btn purple" onclick="show('quiz')">▶ Start Quiz</button>
+<button class="btn green" onclick="show('notes')">📖 Study Notes</button>
+<button class="btn orange" onclick="show('progress')">📊 My Progress</button>
+<p style="text-align:center;color:#888;font-size:13px">Made for SS3 Students</p>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+<span class="back" onclick="show('home')">← Back</span>
+<h2 id="qCount">Question 1/10</h2>
+<h3 id="qText"></h3>
+<div id="options"></div>
+<button id="nextBtn" class="btn purple hidden" onclick="nextQ()">Next →</button>
+<div id="result" class="hidden"></div>
+</div>
+
+<!-- NOTES -->
+<div id="notes" class="hidden">
+<span class="back" onclick="show('home')">← Back</span>
+<h2>📖 Study Notes</h2>
+<div class="note"><b>1. Cell:</b> The basic unit of life. Mitochondria = powerhouse, Nucleus = control centre.</div>
+<div class="note"><b>2. Genetics:</b> DNA carries traits. Genotype = genes, Phenotype = physical appearance.</div>
+<div class="note"><b>3. Ecology:</b> Food chain: Producer → Consumer → Decomposer. Ecosystem = living + non-living things.</div>
+<div class="note"><b>4. Photosynthesis:</b> 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (needs sunlight + chlorophyll)</div>
+<div class="note"><b>5. Nervous System:</b> Brain + Spinal Cord + Nerves. Neuron is the basic unit.</div>
+</div>
+
+<!-- PROGRESS -->
+<div id="progress" class="hidden">
+<span class="back" onclick="show('home')">← Back</span>
+<h2>📊 My Progress</h2>
+<p id="progText">No quiz taken yet. Go take a quiz!</p>
+<button class="btn gray" onclick="localStorage.clear();location.reload()">Reset Progress</button>
+</div>
+</div>
+
+<script>
+const questions=[
+{q:"What is the powerhouse of the cell?",o:["Nucleus","Mitochondria","Ribosome","Vacuole"],a:1},
+{q:"What is the chemical formula for photosynthesis?",o:["CO2 + H2O","O2 + Glucose","6CO2 + 6H2O → Glucose + O2","H2O + O2"],a:2},
+{q:"Which organ controls the body?",o:["Heart","Liver","Brain","Kidney"],a:2},
+{q:"What carries genetic information?",o:["RNA only","DNA","Protein","Blood"],a:1},
+{q:"A producer in a food chain is?",o:["Lion","Grass","Snake","Eagle"],a:1},
+{q:"Which blood cells fight infection?",o:["Red blood cells","White blood cells","Platelets","Plasma"],a:1},
+{q:"Photosynthesis takes place in the?",o:["Mitochondria","Chloroplast","Nucleus","Vacuole"],a:1},
+{q:"Genotype means?",o:["Physical appearance","Genetic makeup","Blood group","Height"],a:1},
+{q:"Which is a decomposer?",o:["Goat","Fungi","Grass","Dog"],a:1},
+{q:"The basic unit of the nervous system is?",o:["Nephron","Neuron","Alveolus","Cell"],a:1},
+];
+let current=0,score=0;
+function show(id){
+['home','quiz','notes','progress'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+if(id==='progress'){
+let best=localStorage.getItem('best')||0;
+let last=localStorage.getItem('last');
+document.getElementById('progText').innerHTML= last? `Last Score: <b>${last}/10</b><br>Best Score: <b>${best}/10</b>` : "No quiz taken yet. Go take a quiz!";
+}
+if(id==='quiz') loadQ();
+}
+function loadQ(){
+document.getElementById('result').classList.add('hidden');
+document.getElementById('nextBtn').classList.add('hidden');
+let q=questions[current];
+document.getElementById('qCount').innerText=`Question ${current+1}/10`;
+document.getElementById('qText').innerText=q.q;
+let html="";
+q.o.forEach((opt,i)=>{html+=`<button class="btn opt" onclick="check(this,${i})">${opt}</button>`});
+document.getElementById('options').innerHTML=html;
+}
+function check(btn,i){
+let q=questions[current];
+let btns=document.querySelectorAll('.opt');
+btns.forEach(b=>b.disabled=true);
+if(i===q.a){btn.classList.add('correct');score++;}
+else{btn.classList.add('wrong');btns[q.a].classList.add('correct');}
+document.getElementById('nextBtn').classList.remove('hidden');
+if(current===9) document.getElementById('nextBtn').innerText="See Result →";
+}
+function nextQ(){
+if(current<9){current++;loadQ();}
+else{
+let best=localStorage.getItem('best')||0;
+if(score>best) localStorage.setItem('best',score);
+localStorage.setItem('last',score);
+document.getElementById('options').innerHTML="";
+document.getElementById('qCount').innerText="Quiz Finished!";
+document.getElementById('qText').innerText=`You scored ${score}/10 🎉`;
+document.getElementById('nextBtn').classList.add('hidden');
+let msg=score>=8?"Excellent! You are ready for WAEC!":score>=5?"Good! Keep studying!":"Don't give up! Read notes and try again.";
+document.getElementById('result').innerHTML=`<p>${msg}</p><button class="btn purple" onclick="current=0;score=0;loadQ()">Try Again</button><button class="btn gray" onclick="show('home')">Go Home</button>`;
+document.getElementById('result').classList.remove('hidden');
+current=0;score=0;
+}
+}
+</script>
 </body>
 </html>
