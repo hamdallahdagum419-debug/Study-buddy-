@@ -3,127 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Buddy - SS3 Biology</title>
+<title>Study Buddy - WAEC Prep</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f0f4ff;padding:16px}
-.card{background:white;border-radius:16px;padding:20px;max-width:500px;margin:auto;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-h1{color:#4f46e5;margin:0}
-.sub{color:#666;margin:8px 0 20px}
-.btn{display:block;width:100%;padding:14px;margin:8px 0;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+*{box-sizing:border-box;font-family:system-ui,Arial}
+body{margin:0;background:#eef2ff;padding:16px}
+.card{background:white;border-radius:20px;padding:20px;max-width:520px;margin:auto}
+h1{margin:0;color:#1e1b4b}
+button{width:100%;padding:15px;border:0;border-radius:14px;font-size:16px;font-weight:700;margin-top:10px;cursor:pointer}
 .purple{background:#4f46e5;color:white}
+.white{background:#eef2ff;color:#1e1b4b}
 .green{background:#16a34a;color:white}
-.orange{background:#ea580c;color:white}
-.gray{background:#e5e7eb}
-.opt{background:#f3f4f6;text-align:left}
-.opt.correct{background:#bbf7d0}
-.opt.wrong{background:#fecaca}
+.opt{background:#f1f5f9;text-align:left;color:#1e1b4b}
+.opt.correct{background:#16a34a;color:white}
+.opt.wrong{background:#dc2626;color:white}
 .hidden{display:none}
-.back{color:#4f46e5;font-weight:bold;cursor:pointer;margin-bottom:12px;display:inline-block}
-.note{background:#f8fafc;border-left:4px solid #4f46e5;padding:12px;margin:10px 0;border-radius:8px}
+.timer{font-weight:800;color:#dc2626;background:#fee2e2;padding:8px 12px;border-radius:99px}
+.progress{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:12px 0}
+.bar{height:100%;background:#4f46e5;width:0%}
+input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:12px;margin-top:8px}
+.note{background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:14px;margin-top:10px}
+/* === PASTE NEW STYLES HERE === */
 </style>
 </head>
 <body>
 <div class="card">
+
 <!-- HOME -->
 <div id="home">
 <h1>📚 Study Buddy</h1>
-<p class="sub">SS3 Biology - Learn, Quiz, Pass</p>
-<button class="btn purple" onclick="show('quiz')">▶ Start Quiz</button>
-<button class="btn green" onclick="show('notes')">📖 Study Notes</button>
-<button class="btn orange" onclick="show('progress')">📊 My Progress</button>
-<p style="text-align:center;color:#888;font-size:13px">Made for SS3 Students</p>
+<p>SS3 WAEC Prep</p>
+<p><b>Best:</b> <span id="best">0</span>/20 &nbsp;|&nbsp; <b>Notes:</b> <span id="noteCount">0</span></p>
+<button class="purple" onclick="startQuiz()">▶ Start Quiz</button>
+<button class="white" onclick="show('notes')">📝 My Notes</button>
+<button class="white" onclick="show('addNote')">➕ Add New Note</button>
+<button class="white" onclick="show('reviewHome')">📊 Last Review</button>
+<!-- === PASTE NEW HOME BUTTONS HERE === -->
 </div>
 
 <!-- QUIZ -->
 <div id="quiz" class="hidden">
-<span class="back" onclick="show('home')">← Back</span>
-<h2 id="qCount">Question 1/10</h2>
-<h3 id="qText"></h3>
-<div id="options"></div>
-<button id="nextBtn" class="btn purple hidden" onclick="nextQ()">Next →</button>
-<div id="result" class="hidden"></div>
+<div style="display:flex;justify-content:space-between"><span id="qNum"></span><span class="timer" id="timer">⏱ 30s</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="qText"></h2>
+<div id="opts"></div>
+<button class="purple hidden" id="nextBtn" onclick="nextQ()">Next →</button>
+<button class="white" onclick="show('home')">🏠 Home</button>
 </div>
+
+<!-- RESULT -->
+<div id="result" class="hidden">
+<h1 id="scoreText"></h1><p id="msg"></p>
+<button class="purple" onclick="showReview()">📊 See Review</button>
+<button class="green" onclick="startQuiz()">🔁 Try Again</button>
+<button class="white" onclick="show('home')">🏠 Home</button>
+</div>
+
+<!-- REVIEW -->
+<div id="reviewHome" class="hidden"><h2>📊 Review</h2><div id="reviewList"></div><button class="purple" onclick="show('home')">🏠 Home</button></div>
 
 <!-- NOTES -->
-<div id="notes" class="hidden">
-<span class="back" onclick="show('home')">← Back</span>
-<h2>📖 Study Notes</h2>
-<div class="note"><b>1. Cell:</b> The basic unit of life. Mitochondria = powerhouse, Nucleus = control centre.</div>
-<div class="note"><b>2. Genetics:</b> DNA carries traits. Genotype = genes, Phenotype = physical appearance.</div>
-<div class="note"><b>3. Ecology:</b> Food chain: Producer → Consumer → Decomposer. Ecosystem = living + non-living things.</div>
-<div class="note"><b>4. Photosynthesis:</b> 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (needs sunlight + chlorophyll)</div>
-<div class="note"><b>5. Nervous System:</b> Brain + Spinal Cord + Nerves. Neuron is the basic unit.</div>
+<div id="notes" class="hidden"><h2>📝 My Notes</h2><div id="notesList"></div><button class="purple" onclick="show('addNote')">➕ Add New Note</button><button class="white" onclick="show('home')">🏠 Home</button></div>
+
+<!-- ADD NOTE -->
+<div id="addNote" class="hidden">
+<h2>➕ Add Note</h2>
+<input id="noteTitle" placeholder="Title e.g. Cell Biology">
+<textarea id="noteBody" rows="6" placeholder="Write note..."></textarea>
+<select id="noteSubject"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Maths</option><option>English</option><option>Other</option></select>
+<button class="green" onclick="saveNote()">💾 Save Note</button>
+<button class="white" onclick="show('notes')">Back</button>
 </div>
 
-<!-- PROGRESS -->
-<div id="progress" class="hidden">
-<span class="back" onclick="show('home')">← Back</span>
-<h2>📊 My Progress</h2>
-<p id="progText">No quiz taken yet. Go take a quiz!</p>
-<button class="btn gray" onclick="localStorage.clear();location.reload()">Reset Progress</button>
-</div>
+<!-- === PASTE NEW PAGES / SECTIONS HERE === -->
+
 </div>
 
 <script>
-const questions=[
-{q:"What is the powerhouse of the cell?",o:["Nucleus","Mitochondria","Ribosome","Vacuole"],a:1},
-{q:"What is the chemical formula for photosynthesis?",o:["CO2 + H2O","O2 + Glucose","6CO2 + 6H2O → Glucose + O2","H2O + O2"],a:2},
-{q:"Which organ controls the body?",o:["Heart","Liver","Brain","Kidney"],a:2},
-{q:"What carries genetic information?",o:["RNA only","DNA","Protein","Blood"],a:1},
-{q:"A producer in a food chain is?",o:["Lion","Grass","Snake","Eagle"],a:1},
-{q:"Which blood cells fight infection?",o:["Red blood cells","White blood cells","Platelets","Plasma"],a:1},
-{q:"Photosynthesis takes place in the?",o:["Mitochondria","Chloroplast","Nucleus","Vacuole"],a:1},
-{q:"Genotype means?",o:["Physical appearance","Genetic makeup","Blood group","Height"],a:1},
-{q:"Which is a decomposer?",o:["Goat","Fungi","Grass","Dog"],a:1},
-{q:"The basic unit of the nervous system is?",o:["Nephron","Neuron","Alveolus","Cell"],a:1},
+/* === PASTE NEW QUESTIONS HERE === */
+const ALL_Q=[
+{q:"What is the powerhouse of the cell?",o:["Nucleus","Mitochondria","Ribosome","Golgi body"],a:1,ex:"Mitochondria produces energy."},
+{q:"Which organ pumps blood?",o:["Liver","Lung","Heart","Kidney"],a:2,ex:"Heart pumps blood."},
+{q:"Photosynthesis occurs in?",o:["Mitochondria","Chloroplast","Nucleus","Vacuole"],a:1,ex:"Chloroplast has chlorophyll."},
+{q:"DNA is found mainly in?",o:["Nucleus","Cytoplasm","Cell wall","Vacuole"],a:0,ex:"DNA is in nucleus."},
+{q:"Which is a function of red blood cells?",o:["Fight disease","Carry oxygen","Clot blood","Produce hormones"],a:1,ex:"RBC carries oxygen."},
+{q:"Green pigment in plants?",o:["Melanin","Chlorophyll","Haemoglobin","Carotene"],a:1,ex:"Chlorophyll absorbs sunlight."},
+{q:"Gas released in photosynthesis?",o:["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],a:1,ex:"Plants release oxygen."},
+{q:"How many legs does an insect have?",o:["4","6","8","10"],a:1,ex:"Insects have 6 legs."},
+{q:"Vitamin from sunlight?",o:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],a:3,ex:"Skin makes Vitamin D."},
+{q:"Largest organ?",o:["Heart","Liver","Skin","Lung"],a:2,ex:"Skin is largest."},
+{q:"Chemical symbol for water?",o:["CO2","O2","H2O","NaCl"],a:2,ex:"H2O."},
+{q:"Which blood cells fight infection?",o:["Red cells","White cells","Platelets","Plasma"],a:1,ex:"White cells defend."},
+{q:"Where does digestion start?",o:["Stomach","Mouth","Small intestine","Liver"],a:1,ex:"Mouth - saliva."},
+{q:"Which organ filters blood?",o:["Heart","Kidney","Lung","Brain"],a:1,ex:"Kidney filters waste."},
+{q:"Plants need for photosynthesis?",o:["Oxygen + Water","Sunlight + CO2 + Water","Nitrogen + Oxygen","Soil only"],a:1,ex:"Sunlight, CO2, water."},
+{q:"Which is a mammal?",o:["Shark","Frog","Bat","Lizard"],a:2,ex:"Bat is mammal."},
+{q:"Energy currency?",o:["ADP","ATP","DNA","RNA"],a:1,ex:"ATP."},
+{q:"Which part controls cell?",o:["Nucleus","Vacuole","Cell wall","Cytoplasm"],a:0,ex:"Nucleus controls."},
+{q:"Chromosomes in human?",o:["23","46","92","12"],a:1,ex:"46 chromosomes."},
+{q:"Process that releases energy from food?",o:["Photosynthesis","Respiration","Digestion","Transpiration"],a:1,ex:"Respiration releases energy."}
 ];
-let current=0,score=0;
-function show(id){
-['home','quiz','notes','progress'].forEach(x=>document.getElementById(x).classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-if(id==='progress'){
-let best=localStorage.getItem('best')||0;
-let last=localStorage.getItem('last');
-document.getElementById('progText').innerHTML= last? `Last Score: <b>${last}/10</b><br>Best Score: <b>${best}/10</b>` : "No quiz taken yet. Go take a quiz!";
-}
-if(id==='quiz') loadQ();
-}
-function loadQ(){
-document.getElementById('result').classList.add('hidden');
-document.getElementById('nextBtn').classList.add('hidden');
-let q=questions[current];
-document.getElementById('qCount').innerText=`Question ${current+1}/10`;
-document.getElementById('qText').innerText=q.q;
-let html="";
-q.o.forEach((opt,i)=>{html+=`<button class="btn opt" onclick="check(this,${i})">${opt}</button>`});
-document.getElementById('options').innerHTML=html;
-}
-function check(btn,i){
-let q=questions[current];
-let btns=document.querySelectorAll('.opt');
-btns.forEach(b=>b.disabled=true);
-if(i===q.a){btn.classList.add('correct');score++;}
-else{btn.classList.add('wrong');btns[q.a].classList.add('correct');}
-document.getElementById('nextBtn').classList.remove('hidden');
-if(current===9) document.getElementById('nextBtn').innerText="See Result →";
-}
-function nextQ(){
-if(current<9){current++;loadQ();}
-else{
-let best=localStorage.getItem('best')||0;
-if(score>best) localStorage.setItem('best',score);
-localStorage.setItem('last',score);
-document.getElementById('options').innerHTML="";
-document.getElementById('qCount').innerText="Quiz Finished!";
-document.getElementById('qText').innerText=`You scored ${score}/10 🎉`;
-document.getElementById('nextBtn').classList.add('hidden');
-let msg=score>=8?"Excellent! You are ready for WAEC!":score>=5?"Good! Keep studying!":"Don't give up! Read notes and try again.";
-document.getElementById('result').innerHTML=`<p>${msg}</p><button class="btn purple" onclick="current=0;score=0;loadQ()">Try Again</button><button class="btn gray" onclick="show('home')">Go Home</button>`;
-document.getElementById('result').classList.remove('hidden');
-current=0;score=0;
-}
-}
+/* === END QUESTIONS === */
+
+let quiz=[],index=0,score=0,answers=[],timeLeft=30,timerInt=null;
+function show(id){['home','quiz','result','reviewHome','notes','addNote'].forEach(x=>{let e=document.getElementById(x); if(e) e.classList.toggle('hidden',x!==id)}); if(id==='notes')renderNotes(); if(id==='home')updateHome();}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(){quiz=shuffle([...ALL_Q].map(q=>{let opts=q.o.map((t,i)=>({t,correct:i===q.a}));return {q:q.q,opts:shuffle(opts),ex:q.ex}}));index=0;score=0;answers=[];show('quiz');loadQ();}
+function loadQ(){clearInterval(timerInt);timeLeft=30;updateTimer();timerInt=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerInt);lockOpts(-1);}},1000);let cur=quiz[index];document.getElementById('qNum').innerText=`Question ${index+1}/20`;document.getElementById('bar').style.width=`${(index/20)*100}%`;document.getElementById('qText').innerText=cur.q;document.getElementById('nextBtn').classList.add('hidden');let box=document.getElementById('opts');box.innerHTML='';cur.opts.forEach((opt,i)=>{let b=document.createElement('button');b.className='opt';b.innerText=opt.t;b.onclick=()=>{clearInterval(timerInt);lockOpts(i);};box.appendChild(b);});}
+function updateTimer(){document.getElementById('timer').innerText=`⏱ ${timeLeft}s`;}
+function lockOpts(picked){let cur=quiz[index];let btns=document.querySelectorAll('#opts .opt');btns.forEach((b,i)=>{b.disabled=true;if(cur.opts[i].correct)b.classList.add('correct');else if(i===picked)b.classList.add('wrong');});let ci=cur.opts.findIndex(o=>o.correct);let ok=picked===ci;if(ok)score++;answers.push({q:cur.q,opts:cur.opts.map(o=>o.t),picked:picked===-1?'No answer (Time up)':cur.opts[picked].t,correct:cur.opts[ci].t,ex:cur.ex,ok});document.getElementById('nextBtn').classList.remove('hidden');document.getElementById('nextBtn').innerText=index===19?'See Result →':'Next →';}
+function nextQ(){if(index<19){index++;loadQ();}else{finish();}}
+function finish(){clearInterval(timerInt);let best=parseInt(localStorage.getItem('best')||'0');if(score>best)localStorage.setItem('best',score);localStorage.setItem('lastAnswers',JSON.stringify(answers));document.getElementById('scoreText').innerText=`You scored ${score}/20`;document.getElementById('msg').innerText=score>=16?'Excellent! WAEC ready 🔥':score>=10?'Good! Keep pushing 💪':'Keep studying 📚';show('result');}
+function showReview(){let list=document.getElementById('reviewList');let data=JSON.parse(localStorage.getItem('lastAnswers')||'[]');if(!data.length){list.innerHTML='<p>No quiz yet.</p>';}else{list.innerHTML=data.map((a,i)=>`<div class="note"><b>${i+1}. ${a.q}</b><br>${a.ok?'✅':'❌'} Your: <b>${a.picked}</b><br>Correct: <b>${a.correct}</b><br><small>${a.ex}</small></div>`).join('');}show('reviewHome');}
+function getNotes(){return JSON.parse(localStorage.getItem('myNotes')||'[]');}
+function renderNotes(){let notes=getNotes();document.getElementById('noteCount').innerText=notes.length;let el=document.getElementById('notesList');if(!notes.length){el.innerHTML=`<div class="note"><b>Welcome! 👋</b><br>Tap Add New Note.</div>`;return;}el.innerHTML=notes.map((n,i)=>`<div class="note"><b>${n.title}</b> - ${n.subject}<p>${n.body.replace(/\n/g,'<br>')}</p><button class="white" style="padding:8px" onclick="delNote(${i})">🗑 Delete</button></div>`).join('');}
+function saveNote(){let t=document.getElementById('noteTitle').value.trim();let b=document.getElementById('noteBody').value.trim();let s=document.getElementById('noteSubject').value;if(!t||!b){alert('Add title and note');return;}let notes=getNotes();notes.unshift({title:t,body:b,subject:s});localStorage.setItem('myNotes',JSON.stringify(notes));document.getElementById('noteTitle').value='';document.getElementById('noteBody').value='';alert('Note saved! ✅');show('notes');}
+function delNote(i){if(confirm('Delete?')){let n=getNotes();n.splice(i,1);localStorage.setItem('myNotes',JSON.stringify(n));renderNotes();}}
+function updateHome(){document.getElementById('best').innerText=localStorage.getItem('best')||'0';document.getElementById('noteCount').innerText=getNotes().length;}
+updateHome();
+
+/* === PASTE NEW FEATURES / FUNCTIONS HERE === */
 </script>
 </body>
 </html>
