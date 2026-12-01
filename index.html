@@ -51,6 +51,20 @@ input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-ra
 <button class="white" style="padding:8px;margin:0" onclick="quickTime(60)">60s 🐢</button>
 </div>
 </div>
+<!-- === SUBJECT SELECT POPUP === -->
+<div id="subjectSelect" class="hidden card" style="text-align:center; animation: popIn .4s ease;">
+  <h2 style="margin:0 0 5px;">Select Subject 📚</h2>
+  <p style="color:#64748b; margin:0 0 15px; font-size:14px;">Which subject do you want to practice?</p>
+  <div style="display:flex; flex-direction:column; gap:10px;">
+    <button class="purple" onclick="startQuizFor('biology')">🧬 Biology</button>
+    <button class="purple" onclick="startQuizFor('chemistry')">⚗️ Chemistry</button>
+    <button class="purple" onclick="startQuizFor('physics')">⚡ Physics</button>
+    <button class="purple" onclick="startQuizFor('maths')">➗ Mathematics</button>
+    <button class="purple" onclick="startQuizFor('english')">📖 Use of English</button>
+  </div>
+  <button class="white" style="margin-top:12px;" onclick="show('home')">← Back</button>
+</div>
+<style>@keyframes popIn{from{transform:scale(0.85) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}</style>
 <!-- === PASTE NEW HOME BUTTONS HERE === -->
 </div>
 
@@ -68,7 +82,7 @@ input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-ra
 <div id="result" class="hidden">
 <h1 id="scoreText"></h1><p id="msg"></p>
 <button class="purple" onclick="showReview()">📊 See Review</button>
-<button class="green" onclick="startQuiz()">🔁 Try Again</button>
+<button class="green" onclick="show('subjectSelect')">🔁 Try Again</button>
 <button class="white" onclick="show('home')">🏠 Home</button>
 </div>
 
@@ -93,15 +107,14 @@ input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-ra
 </div>
 
 <script>
-  const CHEMISTRY_Q = [
+const CHEMISTRY_Q = [
   {q:"What is H2O?", o:["Water","Salt","Oxygen","Acid"], a:0, ex:"H2O is water."},
-  // add 19 more here
 ];
-const PHYSICS_Q = [ /* ... */ ];
-const MATHS_Q = [ /* ... */ ];
-const ENGLISH_Q = [ /* ... */ ];
+const PHYSICS_Q = [];
+const MATHS_Q = [];
+const ENGLISH_Q = [];
 /* === PASTE NEW QUESTIONS HERE === */
-const ALL_Q=[
+const BIOLOGY_Q=[
 {q:"What is the powerhouse of the cell?",o:["Nucleus","Mitochondria","Ribosome","Golgi body"],a:1,ex:"Mitochondria produces energy."},
 {q:"Which organ pumps blood?",o:["Liver","Lung","Heart","Kidney"],a:2,ex:"Heart pumps blood."},
 {q:"Photosynthesis occurs in?",o:["Mitochondria","Chloroplast","Nucleus","Vacuole"],a:1,ex:"Chloroplast has chlorophyll."},
@@ -126,9 +139,9 @@ const ALL_Q=[
 /* === END QUESTIONS === */
 
 let quiz=[],index=0,score=0,answers=[],timeLeft=30,timerInt=null;
-function show(id){['home','quiz','result','reviewHome','notes','addNote'].forEach(x=>{let e=document.getElementById(x); if(e) e.classList.toggle('hidden',x!==id)}); if(id==='notes')renderNotes(); if(id==='home')updateHome();}
+function show(id){['home','quiz','result','reviewHome','notes','addNote','subjectSelect'].forEach(x=>{let e=document.getElementById(x); if(e) e.classList.toggle('hidden',x!==id)}); if(id==='notes')renderNotes(); if(id==='home')updateHome();}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function startQuiz(){quiz=shuffle([...ALL_Q].map(q=>{let opts=q.o.map((t,i)=>({t,correct:i===q.a}));return {q:q.q,opts:shuffle(opts),ex:q.ex}}));index=0;score=0;answers=[];show('quiz');loadQ();}
+function startQuiz(){quiz=shuffle([...BIOLOGY_Q].map(q=>{let opts=q.o.map((t,i)=>({t,correct:i===q.a}));return {q:q.q,opts:shuffle(opts),ex:q.ex}}));index=0;score=0;answers=[];show('quiz');loadQ();}
 function loadQ(){clearInterval(timerInt);timeLeft=quizTime;updateTimer();timerInt=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerInt);lockOpts(-1);}},1000);let cur=quiz[index];document.getElementById('qNum').innerText=`Question ${index+1}/20`;document.getElementById('bar').style.width=`${(index/20)*100}%`;document.getElementById('qText').innerText=cur.q;document.getElementById('nextBtn').classList.add('hidden');let box=document.getElementById('opts');box.innerHTML='';cur.opts.forEach((opt,i)=>{let b=document.createElement('button');b.className='opt';b.innerText=opt.t;b.onclick=()=>{clearInterval(timerInt);lockOpts(i);};box.appendChild(b);});}
 function updateTimer(){document.getElementById('timer').innerText=`⏱ ${timeLeft}s`;}
 function lockOpts(picked){let cur=quiz[index];let btns=document.querySelectorAll('#opts .opt');btns.forEach((b,i)=>{b.disabled=true;if(cur.opts[i].correct)b.classList.add('correct');else if(i===picked)b.classList.add('wrong');});let ci=cur.opts.findIndex(o=>o.correct);let ok=picked===ci;if(ok)score++;answers.push({q:cur.q,opts:cur.opts.map(o=>o.t),picked:picked===-1?'No answer (Time up)':cur.opts[picked].t,correct:cur.opts[ci].t,ex:cur.ex,ok});document.getElementById('nextBtn').classList.remove('hidden');document.getElementById('nextBtn').innerText=index===19?'See Result →':'Next →';}
@@ -162,6 +175,19 @@ function quickTime(v){
 // Load saved time when app opens
 document.getElementById('customTime').value = quizTime;
 document.getElementById('timeLabel').innerText = 'Current: ' + quizTime + ' seconds per question';
+// === SUBJECT SELECTOR ===
+function startQuizFor(subject){
+  let pool = [];
+  if(subject==='biology') pool = BIOLOGY_Q;
+  if(subject==='chemistry') pool = CHEMISTRY_Q;
+  if(subject==='physics') pool = PHYSICS_Q;
+  if(subject==='maths') pool = MATHS_Q;
+  if(subject==='english') pool = ENGLISH_Q;
+  if(!pool || pool.length===0){ alert('No questions yet for ' + subject + '. Add questions for it first!'); return; }
+  quiz = shuffle([...pool].map(q=>{let opts=q.o.map((t,i)=>({t,correct:i===q.a}));return {q:q.q,opts:shuffle(opts),ex:q.ex}}));
+  index=0; score=0; answers=[];
+  show('quiz'); loadQ();
+}
 /* === PASTE NEW FEATURES / FUNCTIONS HERE === */
 </script>
 </body>
