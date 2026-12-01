@@ -37,6 +37,20 @@ input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-ra
 <button class="white" onclick="show('notes')">📝 My Notes</button>
 <button class="white" onclick="show('addNote')">➕ Add New Note</button>
 <button class="white" onclick="show('reviewHome')">📊 Last Review</button>
+  <div class="note" style="text-align:left">
+<b>⏱ Set Your Own Time</b><br>
+<small>How many seconds per question?</small>
+<div style="display:flex;gap:8px;margin-top:8px">
+<input id="customTime" type="number" value="30" min="5" max="120" style="margin:0">
+<button class="purple" onclick="setTime()" style="margin:0;width:110px">Set</button>
+</div>
+<p class="small" id="timeLabel" style="margin:8px 0 0">Current: 30 seconds per question</p>
+<div style="display:flex;gap:8px;margin-top:8px">
+<button class="white" style="padding:8px;margin:0" onclick="quickTime(15)">15s ⚡</button>
+<button class="white" style="padding:8px;margin:0" onclick="quickTime(30)">30s</button>
+<button class="white" style="padding:8px;margin:0" onclick="quickTime(60)">60s 🐢</button>
+</div>
+</div>
 <!-- === PASTE NEW HOME BUTTONS HERE === -->
 </div>
 
@@ -121,6 +135,26 @@ function delNote(i){if(confirm('Delete?')){let n=getNotes();n.splice(i,1);localS
 function updateHome(){document.getElementById('best').innerText=localStorage.getItem('best')||'0';document.getElementById('noteCount').innerText=getNotes().length;}
 updateHome();
 
+  // === TIMER SETTING ===
+let quizTime = parseInt(localStorage.getItem('quizTime') || '30');
+
+function setTime(){
+  let v = parseInt(document.getElementById('customTime').value);
+  if(!v || v < 5) v = 5;
+  if(v > 120) v = 120;
+  quizTime = v;
+  localStorage.setItem('quizTime', v);
+  document.getElementById('timeLabel').innerText = 'Current: ' + v + ' seconds per question ✅ Saved!';
+  document.getElementById('customTime').value = v;
+}
+
+function quickTime(v){
+  document.getElementById('customTime').value = v;
+  setTime();
+}
+// Load saved time when app opens
+document.getElementById('customTime').value = quizTime;
+document.getElementById('timeLabel').innerText = 'Current: ' + quizTime + ' seconds per question';
 /* === PASTE NEW FEATURES / FUNCTIONS HERE === */
 </script>
 </body>
