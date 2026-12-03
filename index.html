@@ -1,245 +1,58 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Study Buddy - PREVAIL ACADEMY</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f3f0ff;padding:15px}
-.card{background:white;border-radius:16px;padding:20px;max-width:480px;margin:auto;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
-h1{text-align:center;color:#6a0dad;margin:0}
-.sub{text-align:center;color:#666;font-size:14px;margin:5px 0 15px}
-.stats{display:flex;gap:10px;margin-bottom:15px}
-.stat{flex:1;background:#f3f0ff;border-radius:12px;padding:10px;text-align:center}
-.stat b{font-size:20px;color:#6a0dad;display:block}
-.stat span{font-size:12px;color:#666}
-label{font-weight:bold;font-size:14px;display:block;margin:12px 0 6px}
-select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
-.exams{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
-.exam-btn{padding:14px 5px;border:2px solid #ddd;border-radius:12px;background:white;font-weight:bold;cursor:pointer;font-size:15px}
-.exam-btn.active{border-color:#6a0dad;background:#6a0dad;color:white}
-.subjects{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.sub-btn{padding:13px;border:2px solid #eee;border-radius:12px;background:#fafafa;cursor:pointer;font-weight:bold}
-.sub-btn.active{border-color:#6a0dad;background:#f3f0ff;color:#6a0dad}
-.btn{width:100%;padding:15px;border:none;border-radius:12px;background:#6a0dad;color:white;font-size:17px;font-weight:bold;margin-top:15px;cursor:pointer}
-.btn2{background:#ff9800}
-.small{text-align:center;color:#888;font-size:12px;margin-top:12px}
-.hidden{display:none}
-/* === WELCOME ANIMATION === */
-.student-wrap{height:300px;display:flex;align-items:flex-end;justify-content:center;margin:10px 0}
-.student-3d{width:210px;animation:walkIn 2.5s ease-out forwards, floaty 2.5s ease-in-out 2.5s infinite;filter:drop-shadow(0 15px 15px rgba(0,0,0,0.25))}
-@keyframes walkIn{0%{transform:translateY(40px) scale(0.3);opacity:0}60%{transform:translateY(-10px) scale(1.05);opacity:1}80%{transform:translateY(0) scale(0.98)}100%{transform:translateY(0) scale(1);opacity:1}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-/* === ADD NEW DESIGN HERE === */
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="topbar"><div class="logo">🎓 PREVAIL ACADEMY <span>SHENDAM</span></div><button class="streak-btn" onclick="showStreak()">🔥 <span id="streakVal">1</span> Day Streak</button></div>
 
-<!-- ========== PAGE 1: WELCOME PAGE ========== -->
-<div class="card" id="welcomePage" style="text-align:center;overflow:hidden;padding:30px 20px;">
-<p style="color:#6a0dad;font-weight:bold;letter-spacing:2px;font-size:12px;margin:0;">WELCOME TO</p>
-<h1 style="font-size:36px;line-height:1.1;margin:10px 0;">📚 Study Buddy</h1>
-<p style="color:#666;font-size:14px;line-height:1.5;margin:0;">The Official Learning Application for<br><b style="color:#1e1b4b;font-size:16px;">PREVAIL ACADEMY<br>COACHING CENTER</b><br>SHENDAM, PLATEAU STATE</p>
-<div class="student-wrap">
-<img src="b0954e97-8fcf-236b-b0e4-3b4240857602.jpeg" alt="Graduate Student" class="student-3d">
+<!-- WELCOME -->
+<div class="welcome-wrap" id="welcomePage">
+<div class="welcome-top"><div class="brand"><div class="brand-logo">🎓</div><div><b>PREVAIL ACADEMY<br>SHENDAM</b><span>Pleasure After Labour.</span></div></div><div class="top-motto">Learn • Practice • <i>Excel</i></div></div>
+<div class="welcome-main"><div class="welcome-text"><span class="welcome-pill">Welcome to</span><h1>Study<br><span>Buddy</span></h1><h3>Your Personal Learning<br>Companion</h3><p>Learn smarter, practice better,<br>and excel in your studies.</p></div><img src="robot.png.jpg" class="robot-img" alt="Study Buddy"></div>
+<div class="features"><div>📚<span>Study<br>Resources</span></div><div>📋<span>Practice<br>Quizzes</span></div><div>📈<span>Track<br>Progress</span></div><div>🏆<span>Achieve<br>More</span></div></div>
+<button class="btn" onclick="goToDashboard()">Let's Get Started →</button>
+<p class="welcome-foot">Together Towards Academic Excellence</p>
 </div>
-<p style="font-size:14px;color:#444;margin:10px 0 20px;">Your journey to WAEC • JAMB • NECO success starts here! 🚀</p>
-<button class="btn" onclick="goHome()">Get Started →</button>
+
+<!-- DASHBOARD -->
+<div class="card hidden" id="dashboard">
+<h1>📚 Study Buddy</h1><p>SS3 WAEC / NECO / JAMB Prep</p>
+<p><b>Best:</b> <span id="bestScore">0</span> | <b>Notes:</b> <span id="notesCount">0</span></p>
+<div>Progress<div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div><span id="progressText">0% covered</span></div>
+<label>1. Pick Your Exam</label><div class="exams"><button class="exam-btn active" onclick="pickExam('WAEC',this)">WAEC</button><button class="exam-btn" onclick="pickExam('NECO',this)">NECO</button><button class="exam-btn" onclick="pickExam('JAMB',this)">JAMB</button></div>
+<div id="waecNecоArea"><label>2. Pick Subjects (you can pick many)</label><div class="subjects" id="subjectList"></div></div>
+<div id="jambArea" class="hidden"><label>2. JAMB Mode</label><button class="cat-btn" onclick="setJambMode('full')">🎯 Full JAMB Mode - Original (180Q / 2hrs)</button><button class="cat-btn" onclick="setJambMode('flex')">⏱️ Flexible JAMB - Same 180Q, Set Your Time</button><button class="cat-btn" onclick="setJambMode('custom')">🧩 Custom Combination - Pick 2-4 Subjects</button><button class="cat-btn" onclick="setJambMode('single')">📖 Practice Single Subject</button><div id="jambTimeBox" class="hidden"><label>Set Your Time (minutes)</label><input id="jambTime" type="number" value="120" min="30" max="180"></div><label>Pick JAMB Subjects</label><div class="subjects" id="jambSubjects"></div></div>
+<button class="btn" onclick="startQuiz()">▶ Start Quiz</button>
+<button class="btn-light" onclick="showSection('myNotesBox')">📝 My Notes</button>
+<button class="btn-light" onclick="showSection('studyNotesBox')">📚 Study Notes</button>
+<button class="btn-light" onclick="showSection('reviewBox')">📊 Last Review & Weak Points</button>
 <p class="small">Prevail Academy • Shendam • Plateau State</p>
 </div>
 
-<!-- ========== PAGE 2: HOME PAGE ========== -->
-<div class="card hidden" id="home">
-<h1>📚 Study Buddy</h1>
-<p class="sub">WAEC • JAMB • NECO • POST-UTME</p>
-<div class="stats">
-<div class="stat"><b id="bestScore">0</b><span>Best Score</span></div>
-<div class="stat"><b id="streak">0 🔥</b><span>Day Streak</span></div>
-<div class="stat"><b id="totalQuiz">0</b><span>Quizzes</span></div>
-</div>
-<label>1. Pick Your Exam</label>
-<div class="exams">
-<button class="exam-btn active" onclick="pickExam('WAEC',this)">WAEC</button>
-<button class="exam-btn" onclick="pickExam('JAMB',this)">JAMB</button>
-<button class="exam-btn" onclick="pickExam('NECO',this)">NECO</button>
-</div>
-<label>2. Pick Subject</label>
-<div class="subjects" id="subjectList"></div>
-<label>3. Timer (minutes)</label>
-<select id="timerSelect">
-<option value="5">5 mins - Quick</option>
-<option value="15" selected>15 mins</option>
-<option value="30">30 mins</option>
-<option value="60">60 mins - JAMB Style</option>
-</select>
-<button class="btn" onclick="startQuiz()">▶ Start Quiz</button>
-<button class="btn btn2" onclick="showNotes()">📝 My Notes</button>
-<p class="small">Phase 1 • Prevail Academy</p>
-</div>
+<!-- QUIZ -->
+<div class="card hidden" id="quizBox"><h2 id="quizTitle">Quiz</h2><p id="timerText" style="color:#DC2626;font-weight:bold"></p><p id="qCount"></p><h3 id="question"></h3><div id="options"></div><div id="explainBox" class="hidden" style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:12px"><b>💡 Explanation:</b><p id="explainText"></p></div><button class="btn btn-navy hidden" id="nextBtn" onclick="nextQ()">Next ➡</button></div>
 
-<!-- ========== PAGE 3: QUIZ PAGE ========== -->
-<div class="card hidden" id="quizBox">
-<h2 id="quizTitle">Quiz</h2>
-<p id="timerText" style="color:red;font-weight:bold">Time: 15:00</p>
-<p id="qCount"></p>
-<h3 id="question"></h3>
-<div id="options"></div>
-<div id="explainBox" class="hidden" style="background:#fff3cd;padding:12px;border-radius:10px;margin-top:12px">
-<b>💡 Explanation:</b><p id="explainText" style="margin:5px 0"></p>
-</div>
-<button class="btn hidden" id="nextBtn" onclick="nextQ()">Next ➡</button>
-</div>
+<!-- RESULT -->
+<div class="card hidden" id="resultBox"><h2 id="scoreText"></h2><p id="scoreMsg"></p><p id="scoreDetail"></p><div id="weakBox" style="background:#FEF3C7;padding:14px;border-radius:12px;margin-top:10px"></div><button class="btn btn-navy" onclick="backHome()">🏠 Home</button><button class="btn" onclick="startQuiz()">🔁 Try Again</button></div>
 
-<!-- ========== PAGE 3: RESULT PAGE ========== -->
-<div class="card hidden" id="resultBox">
-<h2 id="scoreText">Result</h2>
-<p id="scoreMsg"></p>
-<p id="scoreDetail"></p>
-<button class="btn" onclick="backHome()">🏠 Home</button>
-<button class="btn btn2" onclick="startQuiz()">🔁 Try Again</button>
-</div>
+<!-- MY NOTES -->
+<div class="card hidden" id="myNotesBox"><h2>📝 My Notes</h2><label>Subject</label><select id="myNoteSubject"></select><label>Topic</label><input id="myNoteTopic" placeholder="e.g. Cell Division"><textarea id="myNoteText" placeholder="Write your short note..."></textarea><button class="btn" onclick="saveMyNote()">💾 Save My Note</button><div id="myNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
-<!-- ========== PAGE 3: NOTES PAGE ========== -->
-<div class="card hidden" id="notesBox">
-<h2>📝 My Notes</h2>
-<div id="notesList"></div>
-<input id="noteInput" placeholder="Write a quick note... e.g. Mitochondria = powerhouse">
-<button class="btn" onclick="saveNote()">💾 Save Note</button>
-<button class="btn btn2" onclick="backHome()">🏠 Home</button>
-</div>
+<!-- STUDY NOTES -->
+<div class="card hidden" id="studyNotesBox"><h2>📚 Study Notes</h2><label>Category</label><select id="studyCat" onchange="renderStudyNotes()"><option>Science</option><option>Arts</option><option>Social Science</option><option>Commercial</option></select><label>Subject</label><select id="studySub" onchange="renderStudyNotes()"></select><div id="studyNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
-<script>
-let currentExam='WAEC';
-let currentSubject='Biology';
-let quiz=[]; let qIndex=0; let score=0; let timerInt=null; let timeLeft=900;
+<!-- REVIEW -->
+<div class="card hidden" id="reviewBox"><h2>📊 Last Review</h2><p id="reviewText">No quiz yet.</p><div id="weakReview"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
-const questions={
-Biology:[
-{q:"What is the powerhouse of the cell?",o:["Nucleus","Mitochondria","Ribosome","Golgi body"],a:1,ex:"Mitochondria produces energy for the cell."},
-{q:"Which organ pumps blood?",o:["Liver","Lung","Heart","Kidney"],a:2,ex:"Heart pumps blood around the body."},
-{q:"Photosynthesis occurs in?",o:["Mitochondria","Chloroplast","Nucleus","Vacuole"],a:1,ex:"Chloroplast has chlorophyll for photosynthesis."},
-{q:"How many legs does an insect have?",o:["4","6","8","10"],a:1,ex:"Insects have 6 legs."},
-{q:"Largest organ in human body?",o:["Heart","Liver","Skin","Lung"],a:2,ex:"Skin is the largest organ."},
-{q:"Which blood cells fight infection?",o:["Red cells","White cells","Platelets","Plasma"],a:1,ex:"White blood cells defend the body."},
-{q:"Where does digestion start?",o:["Stomach","Mouth","Small intestine","Liver"],a:1,ex:"Digestion starts in the mouth with saliva."},
-{q:"Energy currency of cell?",o:["ADP","ATP","DNA","RNA"],a:1,ex:"ATP is the energy currency."},
-{q:"Chromosomes in human?",o:["23","46","92","12"],a:1,ex:"Humans have 46 chromosomes."},
-{q:"Process that releases energy from food?",o:["Photosynthesis","Respiration","Digestion","Transpiration"],a:1,ex:"Respiration releases energy from food."}
-],
-Chemistry:[
-{q:"What is H2O?",o:["Water","Salt","Oxygen","Acid"],a:0,ex:"H2O is water."},
-{q:"Chemical symbol for Gold?",o:["Ag","Au","Gd","Go"],a:1,ex:"Au is Gold."},
-{q:"pH of neutral solution?",o:["0","7","14","1"],a:1,ex:"Neutral pH is 7."}
-],
-Physics:[
-{q:"Unit of Force?",o:["Joule","Newton","Watt","Volt"],a:1,ex:"Force is measured in Newton."},
-{q:"Speed of light?",o:["3x10^8 m/s","3x10^6 m/s","1500 m/s","340 m/s"],a:0,ex:"Speed of light is 3x10^8 m/s."}
-],
-Maths:[
-{q:"What is 12 x 8?",o:["96","84","108","88"],a:0,ex:"12 x 8 = 96."},
-{q:"Square root of 144?",o:["11","12","14","16"],a:1,ex:"12 x 12 = 144."}
-],
-English:[
-{q:"Choose correct: She ___ to school.",o:["go","goes","going","gone"],a:1,ex:"She goes - singular subject."},
-{q:"Synonym of Happy?",o:["Sad","Joyful","Angry","Tired"],a:1,ex:"Joyful means happy."}
-]
-};
+<!-- ADMIN -->
+<div class="card hidden" id="adminBox"><h2>🔐 Admin - Prevail Only</h2><div id="adminLogin"><label>Admin PIN</label><input id="adminPin" type="password" placeholder="Enter PIN"><button class="btn btn-navy" onclick="adminLogin()">Unlock Admin</button></div><div id="adminPanel" class="hidden"><h3>Add Question</h3><label>Subject</label><select id="adminQSub"></select><label>Topic</label><input id="adminQTopic" placeholder="e.g. Cell"><label>Question</label><input id="adminQ"><label>Options (comma separated)</label><input id="adminOpts" placeholder="A,B,C,D"><label>Correct Answer Number (1-4)</label><input id="adminAns" type="number" min="1" max="4" value="1"><label>Explanation</label><input id="adminEx"><button class="btn" onclick="adminAddQ()">Add Question</button><h3 style="margin-top:20px">Add Study Note</h3><label>Category</label><select id="adminNcat"><option>Science</option><option>Arts</option><option>Social Science</option><option>Commercial</option></select><label>Subject</label><select id="adminNsub"></select><label>Topic</label><input id="adminNtopic"><label>Note</label><textarea id="adminNtext"></textarea><button class="btn btn-navy" onclick="adminAddNote()">Add Study Note</button><p id="adminMsg" style="color:green;font-weight:bold"></p><button class="btn-light" onclick="backHome()">🏠 Home</button></div></div>
 
-function goHome(){
-document.getElementById('welcomePage').classList.add('hidden');
-document.getElementById('home').classList.remove('hidden');
-}
-function pickExam(exam,btn){
-currentExam=exam;
-document.querySelectorAll('.exam-btn').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-}
-function renderSubjects(){
-let list=document.getElementById('subjectList'); list.innerHTML='';
-Object.keys(questions).forEach(sub=>{
-let b=document.createElement('button');
-b.className='sub-btn'+(sub===currentSubject?' active':'');
-b.innerText=sub;
-b.onclick=()=>{currentSubject=sub;document.querySelectorAll('.sub-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');};
-list.appendChild(b);
-});
-}
-function startQuiz(){
-let pool=questions[currentSubject]||[];
-if(!pool.length){alert('No questions yet for '+currentSubject);return;}
-quiz=[...pool].sort(()=>Math.random()-0.5); qIndex=0; score=0;
-document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
-document.getElementById('quizBox').classList.remove('hidden');
-document.getElementById('quizTitle').innerText=currentExam+' • '+currentSubject;
-let mins=parseInt(document.getElementById('timerSelect').value); timeLeft=mins*60;
-clearInterval(timerInt); timerInt=setInterval(updateTimer,1000); updateTimer(); loadQ();
-}
-function updateTimer(){
-let m=Math.floor(timeLeft/60); let s=timeLeft%60; if(s<10)s='0'+s;
-document.getElementById('timerText').innerText='Time: '+m+':'+s;
-if(timeLeft<=0){clearInterval(timerInt);finishQuiz();}
-timeLeft--;
-}
-function loadQ(){
-let cur=quiz[qIndex];
-document.getElementById('qCount').innerText='Question '+(qIndex+1)+' / '+quiz.length+' | Score: '+score;
-document.getElementById('question').innerText=cur.q;
-document.getElementById('explainBox').classList.add('hidden');
-document.getElementById('nextBtn').classList.add('hidden');
-let box=document.getElementById('options'); box.innerHTML='';
-cur.o.forEach((opt,i)=>{
-let b=document.createElement('button'); b.className='sub-btn'; b.style.textAlign='left'; b.style.width='100%'; b.innerText=opt;
-b.onclick=()=>{
-box.querySelectorAll('button').forEach(x=>x.disabled=true);
-if(i===cur.a){score++;b.style.background='#d4edda';b.style.borderColor='green';}
-else{b.style.background='#f8d7da';b.style.borderColor='red';}
-document.getElementById('explainText').innerText=cur.ex;
-document.getElementById('explainBox').classList.remove('hidden');
-document.getElementById('nextBtn').classList.remove('hidden');
-};
-box.appendChild(b);
-});
-}
-function nextQ(){if(qIndex<quiz.length-1){qIndex++;loadQ();}else{finishQuiz();}}
-function finishQuiz(){
-clearInterval(timerInt);
-document.getElementById('quizBox').classList.add('hidden');
-document.getElementById('resultBox').classList.remove('hidden');
-document.getElementById('scoreText').innerText='You scored '+score+' / '+quiz.length;
-document.getElementById('scoreDetail').innerText=currentExam+' • '+currentSubject;
-document.getElementById('scoreMsg').innerText=score>=quiz.length*0.8?'Excellent! Exam ready 🔥':score>=quiz.length*0.5?'Good! Keep pushing 💪':'Keep studying 📚';
-let best=parseInt(localStorage.getItem('bestScore')||'0'); if(score>best)localStorage.setItem('bestScore',score);
-let total=parseInt(localStorage.getItem('totalQuiz')||'0')+1; localStorage.setItem('totalQuiz',total);
-updateStats();
-}
-function showNotes(){
-document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
-document.getElementById('notesBox').classList.remove('hidden'); renderNotes();
-}
-function saveNote(){
-let v=document.getElementById('noteInput').value.trim(); if(!v){alert('Write a note first');return;}
-let notes=JSON.parse(localStorage.getItem('myNotes')||'[]'); notes.unshift(v); localStorage.setItem('myNotes',JSON.stringify(notes));
-document.getElementById('noteInput').value=''; renderNotes();
-}
-function renderNotes(){
-let notes=JSON.parse(localStorage.getItem('myNotes')||'[]');
-let el=document.getElementById('notesList');
-if(!notes.length)el.innerHTML='<p style="color:#888">No notes yet.</p>';
-else el.innerHTML=notes.map(n=>'<div style="background:#f3f0ff;padding:10px;border-radius:10px;margin-top:8px">'+n+'</div>').join('');
-}
-function backHome(){
-document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
-document.getElementById('home').classList.remove('hidden'); updateStats();
-}
-function updateStats(){
-document.getElementById('bestScore').innerText=localStorage.getItem('bestScore')||'0';
-document.getElementById('totalQuiz').innerText=localStorage.getItem('totalQuiz')||'0';
-let today=new Date().toDateString(); let last=localStorage.getItem('lastDay'); let streak=parseInt(localStorage.getItem('streak')||'0');
-if(last!==today){streak=(last?streak+1:1);localStorage.setItem('streak',streak);localStorage.setItem('lastDay',today);}
-document.getElementById('streak').innerText=streak+' 🔥';
-}
-renderSubjects(); updateStats();
-</script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>
