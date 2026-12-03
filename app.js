@@ -6,6 +6,7 @@ let selectedSubjects = ['Biology'];
 let jambMode = 'full';
 let jambSelected = ['English'];
 let quiz = [], qIndex = 0, score = 0, timerInt = null, timeLeft = 0, weakStats = {};
+let questionAnswered = false;
 
 function pickExam(e, b){
   currentExam = e;
@@ -129,6 +130,7 @@ function updateTimer(){
 
 function loadQ(){
   let cur = quiz[qIndex];
+  questionAnswered = false;
   document.getElementById('qCount').innerText = 'Question ' + (qIndex+1) + ' / ' + quiz.length + ' | Score: ' + score;
   document.getElementById('question').innerText = cur.q;
   document.getElementById('explainBox').classList.add('hidden');
@@ -140,6 +142,8 @@ function loadQ(){
     b.className = 'opt';
     b.innerText = opt;
     b.onclick = ()=>{
+      if(questionAnswered) return;
+      questionAnswered = true;
       box.querySelectorAll('button').forEach(x=>x.disabled = true);
       let topic = cur.topic || 'General';
       if(!weakStats[topic]) weakStats[topic] = {total:0, correct:0};
@@ -155,39 +159,71 @@ function loadQ(){
 }
 
 function nextQ(){
+  // FIX: If user clicks Next without answering, count it as wrong
+  if(!questionAnswered){
+    let cur = quiz[qIndex];
+    let topic = cur.topic || 'General';
+    if(!weakStats[topic]) weakStats[topic] = {total:0, correct:0};
+    weakStats[topic].total++;
+    questionAnswered = true;
+  }
   if(qIndex < quiz.length-1){ qIndex++; loadQ(); }
   else finishQuiz();
 }
 
 function finishQuiz(){
   clearInterval(timerInt);
+  // FIX: If user finishes on last question without answering it, count it as wrong
+  if(!questionAnswered && quiz.length > 0){
+    let cur = quiz[qIndex];
+    if(cur){
+      let topic = cur.topic || 'General';
+      if(!weakStats[topic]) weakStats[topic] = {total:0, correct:0};
+      weakStats[topic].total++;
+    }
+  }
   document.getElementById('quizBox').classList.add('hidden');
   document.getElementById('resultBox').classList.remove('hidden');
   document.getElementById('scoreText').innerText = 'You scored ' + score + ' / ' + quiz.length;
   document.getElementById('scoreDetail').innerText = currentExam + ' • ' + (currentExam==='JAMB' ? jambSelected.join(', ') : selectedSubjects.join(', '));
   document.getElementById('scoreMsg').innerText = score >= quiz.length*0.8 ? 'Excellent! Exam ready 🔥' : score >= quiz.length*0.5 ? 'Good! Keep pushing 💪' : 'Keep studying 📚';
 
-  // FIX: Weak Points - Count Wrong OR Not Answered
-let weakTopics = [];
-
-quizQuestions.forEach((q, i) => {
-  let userAnswer = userAnswers[i];
-  let isCorrect = (userAnswer === q.answer);
-
-  if (!isCorrect) {
-    let topic = q.topic || q.subject || "General";
-    if (!weakTopics.includes(topic)) {
-      weakTopics.push(topic);
+  // FIX: Weak Points - Uses YOUR weakStats, not quizQuestions / userAnswers
+  let weakList = [];
+  for(let t in weakStats){
+    let pct = weakStats[t].total > 0 ? (weakStats[t].correct / weakStats[t].total * 100) : 0;
+    if(pct < 100){
+      weakList.push(t + ' — You got ' + Math.round(pct) + '% in this topic');
     }
   }
-});
 
-// Show Weak Points
-let weakBox = document.getElementById('weakBox');
-if (weakTopics.length === 0) {
-  weakBox.innerHTML = "<b>Great! No weak point found.</b>";
-} else {
-  weakBox.innerHTML = "<b>Weak Points to Review:</b><br>• " + weakTopics.join("<br>• ") + "<br><br><span>Go to Study Notes and review these topics.</span>";
+  let weakest = '';
+  let low = 101;
+  for(let t in weakStats){
+    let pct = weakStats[t].total > 0 ? (weakStats[t].correct / weakStats[t].total * 100) : 0;
+    if(pct < low){ low = pct; weakest = t; }
+  }
+
+  let weakBox = document.getElementById('weakBox');
+  let weakHtml = '';
+  if(score === quiz.length){
+    weakHtml = '<b>Great!</b> No weak point found.';
+  } else if(weakList.length > 0){
+    weakHtml = '<b>Weak Points to Review:</b><br>• ' + weakList.join('<br>• ') + '<br><br><span>Go to Study Notes and revise these topics.</span>';
+  } else {
+    // Fallback: failed but no topic was recorded - never say "Great"
+    let fallbackTopics = currentExam === 'JAMB' ? jambSelected.join(', ') : selectedSubjects.join(', ');
+    weakHtml = '<b>Weak Points to Review:</b><br>• ' + fallbackTopics + ' — You got ' + score + '/' + quiz.length + '. Review all topics in Study Notes.';
+  }
+  weakBox.innerHTML = weakHtml;
+
+  let best = parseInt(localStorage.getItem('bestScore')||'0');
+  if(score > best) localStorage.setItem('bestScore', score);
+  localStorage.setItem('lastReview', currentExam + ' — ' + score + '/' + quiz.length + ' on ' + new Date().toLocaleDateString() + ' | Weak: ' + (weakest||'None'));
+  localStorage.setItem('lastWeak', weakest||'None');
+  let attempted = parseInt(localStorage.getItem('attempted')||'0') + quiz.length;
+  localStorage.setItem('attempted', attempted);
+  updateStats();
 }
 
 // MY NOTES
