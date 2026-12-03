@@ -8,70 +8,86 @@ let jambSelected = ['English'];
 let quiz = [], qIndex = 0, score = 0, timerInt = null, timeLeft = 0, weakStats = {};
 let questionAnswered = false;
 
+// SAFE HELPER: returns element or null, never crashes
+function el(id){ return document.getElementById(id); }
+function safeToggle(id, hide){
+  let e = el(id);
+  if(e) e.classList.toggle('hidden', hide);
+}
+
 function pickExam(e, b){
   currentExam = e;
   document.querySelectorAll('.exam-btn').forEach(x=>x.classList.remove('active'));
   if(b) b.classList.add('active');
-  document.getElementById('waecNecоArea').classList.toggle('hidden', e==='JAMB');
-  document.getElementById('jambArea').classList.toggle('hidden', e!=='JAMB');
+  // Try both spellings for waec area (one has a special character)
+  let wArea = el('waecNecоArea') || el('waecNecoArea') || el('waecArea');
+  if(wArea) wArea.classList.toggle('hidden', e==='JAMB');
+  safeToggle('jambArea', e!=='JAMB');
 }
 
 function renderSubjects(){
-  let el = document.getElementById('subjectList');
-  el.innerHTML = '';
-  subjects.forEach(s=>{
-    let b = document.createElement('button');
-    b.className = 'sub-btn' + (selectedSubjects.includes(s) ? ' active' : '');
-    b.innerText = s;
-    b.onclick = ()=>{
-      if(selectedSubjects.includes(s)) selectedSubjects = selectedSubjects.filter(x=>x!==s);
-      else selectedSubjects.push(s);
-      renderSubjects();
-    };
-    el.appendChild(b);
-  });
-  let jel = document.getElementById('jambSubjects');
-  jel.innerHTML = '';
-  subjects.forEach(s=>{
-    let b = document.createElement('button');
-    b.className = 'sub-btn' + (jambSelected.includes(s) ? ' active' : '');
-    b.innerText = s;
-    b.onclick = ()=>{
-      if(s==='English') return;
-      if(jambSelected.includes(s)) jambSelected = jambSelected.filter(x=>x!==s);
-      else jambSelected.push(s);
-      renderSubjects();
-    };
-    jel.appendChild(b);
-  });
+  let listEl = el('subjectList');
+  if(listEl){
+    listEl.innerHTML = '';
+    subjects.forEach(s=>{
+      let b = document.createElement('button');
+      b.className = 'sub-btn' + (selectedSubjects.includes(s) ? ' active' : '');
+      b.innerText = s;
+      b.onclick = ()=>{
+        if(selectedSubjects.includes(s)) selectedSubjects = selectedSubjects.filter(x=>x!==s);
+        else selectedSubjects.push(s);
+        renderSubjects();
+      };
+      listEl.appendChild(b);
+    });
+  }
+  let jel = el('jambSubjects');
+  if(jel){
+    jel.innerHTML = '';
+    subjects.forEach(s=>{
+      let b = document.createElement('button');
+      b.className = 'sub-btn' + (jambSelected.includes(s) ? ' active' : '');
+      b.innerText = s;
+      b.onclick = ()=>{
+        if(s==='English') return;
+        if(jambSelected.includes(s)) jambSelected = jambSelected.filter(x=>x!==s);
+        else jambSelected.push(s);
+        renderSubjects();
+      };
+      jel.appendChild(b);
+    });
+  }
 }
 
 function setJambMode(m){
   jambMode = m;
   document.querySelectorAll('#jambArea .cat-btn').forEach(x=>x.classList.remove('active'));
-  if(event.target) event.target.classList.add('active');
-  document.getElementById('jambTimeBox').classList.toggle('hidden', m!=='flex');
+  if(typeof event !== 'undefined' && event && event.target) event.target.classList.add('active');
+  safeToggle('jambTimeBox', m!=='flex');
   if(m==='full') jambSelected = ['English'];
   renderSubjects();
 }
 
 function goToDashboard(){
-  document.getElementById('welcomePage').classList.add('hidden');
-  document.getElementById('dashboard').classList.remove('hidden');
+  safeToggle('welcomePage', true);
+  let d = el('dashboard');
+  if(d) d.classList.remove('hidden');
   updateStats();
-  checkAdmin();
+  if(typeof checkAdmin === 'function') checkAdmin();
 }
 
 function backHome(){
   document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
-  document.getElementById('dashboard').classList.remove('hidden');
+  let d = el('dashboard');
+  if(d) d.classList.remove('hidden');
   updateStats();
 }
 
 function showSection(id){
   document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
-  document.getElementById('welcomePage').classList.add('hidden');
-  document.getElementById(id).classList.remove('hidden');
+  safeToggle('welcomePage', true);
+  let sec = el(id);
+  if(sec) sec.classList.remove('hidden');
   if(id==='myNotesBox') renderMyNotes();
   if(id==='studyNotesBox') renderStudyNotes();
   if(id==='reviewBox') renderReview();
@@ -89,7 +105,7 @@ function startQuiz(){
       jambSelected.filter(s=>s!=='English').forEach(s=>{
         pool.push(...[...(allQ[s]||[])].sort(()=>Math.random()-0.5).slice(0,40));
       });
-      totalTime = jambMode==='full' ? 7200 : parseInt(document.getElementById('jambTime').value||120)*60;
+      totalTime = jambMode==='full' ? 7200 : parseInt((el('jambTime') ? el('jambTime').value : 120)||120)*60;
     } else if(jambMode==='custom'){
       if(jambSelected.length < 2 || jambSelected.length > 4){ alert('Pick 2 to 4 subjects'); return; }
       jambSelected.forEach(s=>{
@@ -97,7 +113,6 @@ function startQuiz(){
       });
       totalTime = 1800;
     } else {
-      // single
       pool = [...(allQ[jambSelected[0]]||[])];
       totalTime = 900;
     }
@@ -112,9 +127,11 @@ function startQuiz(){
   qIndex = 0; score = 0; weakStats = {}; timeLeft = totalTime;
 
   document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
-  document.getElementById('welcomePage').classList.add('hidden');
-  document.getElementById('quizBox').classList.remove('hidden');
-  document.getElementById('quizTitle').innerText = currentExam + ' Quiz';
+  safeToggle('welcomePage', true);
+  let qb = el('quizBox');
+  if(qb) qb.classList.remove('hidden');
+  let qt = el('quizTitle');
+  if(qt) qt.innerText = currentExam + ' Quiz';
   clearInterval(timerInt);
   timerInt = setInterval(updateTimer, 1000);
   updateTimer();
@@ -123,23 +140,29 @@ function startQuiz(){
 
 function updateTimer(){
   let h = Math.floor(timeLeft/3600), m = Math.floor((timeLeft%3600)/60), s = timeLeft%60;
-  document.getElementById('timerText').innerText = 'Time Left: ' + h + ':' + (m<10?'0':'')+m + ':' + (s<10?'0':'')+s;
+  let tt = el('timerText');
+  if(tt) tt.innerText = 'Time Left: ' + h + ':' + (m<10?'0':'')+m + ':' + (s<10?'0':'')+s;
   if(timeLeft <= 0){ clearInterval(timerInt); finishQuiz(); }
   timeLeft--;
 }
 
 function loadQ(){
   let cur = quiz[qIndex];
+  if(!cur) return;
   questionAnswered = false;
-  document.getElementById('qCount').innerText = 'Question ' + (qIndex+1) + ' / ' + quiz.length + ' | Score: ' + score;
-  document.getElementById('question').innerText = cur.q;
-  document.getElementById('explainBox').classList.add('hidden');
-  document.getElementById('nextBtn').classList.add('hidden');
-  let box = document.getElementById('options');
+  let qc = el('qCount');
+  if(qc) qc.innerText = 'Question ' + (qIndex+1) + ' / ' + quiz.length + ' | Score: ' + score;
+  let qEl = el('question');
+  if(qEl) qEl.innerText = cur.q;
+  safeToggle('explainBox', true);
+  safeToggle('nextBtn', true);
+  let box = el('options');
+  if(!box) return;
   box.innerHTML = '';
   cur.o.forEach((opt,i)=>{
     let b = document.createElement('button');
     b.className = 'opt';
+    b.type = 'button';
     b.innerText = opt;
     b.onclick = ()=>{
       if(questionAnswered) return;
@@ -150,22 +173,26 @@ function loadQ(){
       weakStats[topic].total++;
       if(i===cur.a){ score++; weakStats[topic].correct++; b.style.background = '#D1FAE5'; }
       else { b.style.background = '#FEE2E2'; }
-      document.getElementById('explainText').innerText = cur.ex || '';
-      document.getElementById('explainBox').classList.remove('hidden');
-      document.getElementById('nextBtn').classList.remove('hidden');
+      let exT = el('explainText');
+      if(exT) exT.innerText = cur.ex || '';
+      let exB = el('explainBox');
+      if(exB) exB.classList.remove('hidden');
+      let nb = el('nextBtn');
+      if(nb) nb.classList.remove('hidden');
     };
     box.appendChild(b);
   });
 }
 
 function nextQ(){
-  // FIX: If user clicks Next without answering, count it as wrong
   if(!questionAnswered){
     let cur = quiz[qIndex];
-    let topic = cur.topic || 'General';
-    if(!weakStats[topic]) weakStats[topic] = {total:0, correct:0};
-    weakStats[topic].total++;
-    questionAnswered = true;
+    if(cur){
+      let topic = cur.topic || 'General';
+      if(!weakStats[topic]) weakStats[topic] = {total:0, correct:0};
+      weakStats[topic].total++;
+      questionAnswered = true;
+    }
   }
   if(qIndex < quiz.length-1){ qIndex++; loadQ(); }
   else finishQuiz();
@@ -173,7 +200,6 @@ function nextQ(){
 
 function finishQuiz(){
   clearInterval(timerInt);
-  // FIX: If user finishes on last question without answering it, count it as wrong
   if(!questionAnswered && quiz.length > 0){
     let cur = quiz[qIndex];
     if(cur){
@@ -182,13 +208,17 @@ function finishQuiz(){
       weakStats[topic].total++;
     }
   }
-  document.getElementById('quizBox').classList.add('hidden');
-  document.getElementById('resultBox').classList.remove('hidden');
-  document.getElementById('scoreText').innerText = 'You scored ' + score + ' / ' + quiz.length;
-  document.getElementById('scoreDetail').innerText = currentExam + ' • ' + (currentExam==='JAMB' ? jambSelected.join(', ') : selectedSubjects.join(', '));
-  document.getElementById('scoreMsg').innerText = score >= quiz.length*0.8 ? 'Excellent! Exam ready 🔥' : score >= quiz.length*0.5 ? 'Good! Keep pushing 💪' : 'Keep studying 📚';
+  safeToggle('quizBox', true);
+  let rb = el('resultBox');
+  if(rb) rb.classList.remove('hidden');
+  let st = el('scoreText');
+  if(st) st.innerText = 'You scored ' + score + ' / ' + quiz.length;
+  let sd = el('scoreDetail');
+  if(sd) sd.innerText = currentExam + ' • ' + (currentExam==='JAMB' ? jambSelected.join(', ') : selectedSubjects.join(', '));
+  let sm = el('scoreMsg');
+  if(sm) sm.innerText = score >= quiz.length*0.8 ? 'Excellent! Exam ready 🔥' : score >= quiz.length*0.5 ? 'Good! Keep pushing 💪' : 'Keep studying 📚';
 
-  // FIX: Weak Points - Uses YOUR weakStats, not quizQuestions / userAnswers
+  // FIX: Weak Points - Uses YOUR weakStats
   let weakList = [];
   for(let t in weakStats){
     let pct = weakStats[t].total > 0 ? (weakStats[t].correct / weakStats[t].total * 100) : 0;
@@ -204,18 +234,17 @@ function finishQuiz(){
     if(pct < low){ low = pct; weakest = t; }
   }
 
-  let weakBox = document.getElementById('weakBox');
+  let weakBox = el('weakBox');
   let weakHtml = '';
   if(score === quiz.length){
     weakHtml = '<b>Great!</b> No weak point found.';
   } else if(weakList.length > 0){
     weakHtml = '<b>Weak Points to Review:</b><br>• ' + weakList.join('<br>• ') + '<br><br><span>Go to Study Notes and revise these topics.</span>';
   } else {
-    // Fallback: failed but no topic was recorded - never say "Great"
     let fallbackTopics = currentExam === 'JAMB' ? jambSelected.join(', ') : selectedSubjects.join(', ');
     weakHtml = '<b>Weak Points to Review:</b><br>• ' + fallbackTopics + ' — You got ' + score + '/' + quiz.length + '. Review all topics in Study Notes.';
   }
-  weakBox.innerHTML = weakHtml;
+  if(weakBox) weakBox.innerHTML = weakHtml;
 
   let best = parseInt(localStorage.getItem('bestScore')||'0');
   if(score > best) localStorage.setItem('bestScore', score);
@@ -228,36 +257,48 @@ function finishQuiz(){
 
 // MY NOTES
 function saveMyNote(){
-  let sub = document.getElementById('myNoteSubject').value;
-  let topic = document.getElementById('myNoteTopic').value.trim();
-  let txt = document.getElementById('myNoteText').value.trim();
+  let subEl = el('myNoteSubject');
+  let topicEl = el('myNoteTopic');
+  let txtEl = el('myNoteText');
+  if(!subEl || !topicEl || !txtEl) return;
+  let sub = subEl.value;
+  let topic = topicEl.value.trim();
+  let txt = txtEl.value.trim();
   if(!txt){ alert('Write a note'); return; }
   let n = getMyNotes();
   n.unshift({sub, topic, txt});
   localStorage.setItem('prevailMyNotes', JSON.stringify(n));
-  document.getElementById('myNoteText').value = '';
+  txtEl.value = '';
   renderMyNotes(); updateStats();
 }
 
 function renderMyNotes(){
+  let list = el('myNotesList');
+  if(!list) return;
   let n = getMyNotes();
-  document.getElementById('myNotesList').innerHTML = !n.length ? '<p style="color:#888">No notes yet.</p>' : n.map(x=>'<div class="note-item"><b>'+x.sub+' • '+x.topic+'</b><br>'+x.txt+'</div>').join('');
+  list.innerHTML = !n.length ? '<p style="color:#888">No notes yet.</p>' : n.map(x=>'<div class="note-item"><b>'+x.sub+' • '+x.topic+'</b><br>'+x.txt+'</div>').join('');
 }
 
 // STUDY NOTES
 function renderStudyNotes(){
-  let cat = document.getElementById('studyCat').value;
-  let subSel = document.getElementById('studySub');
+  let catEl = el('studyCat');
+  let subSel = el('studySub');
+  let listEl = el('studyNotesList');
+  if(!catEl || !subSel || !listEl) return;
+  let cat = catEl.value;
   let list = cats[cat];
+  if(!list) return;
   subSel.innerHTML = list.map(s=>'<option>'+s+'</option>').join('');
   let sub = subSel.value;
   let notes = getStudy().filter(x=>x.sub===sub);
-  document.getElementById('studyNotesList').innerHTML = !notes.length ? '<p style="color:#888">No study notes yet for '+sub+'. Admin will add soon.</p>' : notes.map(x=>'<div class="note-item"><b>'+x.topic+'</b><br>'+x.text+'</div>').join('');
+  listEl.innerHTML = !notes.length ? '<p style="color:#888">No study notes yet for '+sub+'. Admin will add soon.</p>' : notes.map(x=>'<div class="note-item"><b>'+x.topic+'</b><br>'+x.text+'</div>').join('');
 }
 
 function renderReview(){
-  document.getElementById('reviewText').innerText = localStorage.getItem('lastReview') || 'No quiz yet.';
-  document.getElementById('weakReview').innerHTML = '<div class="note-item"><b>Weak Point:</b> ' + (localStorage.getItem('lastWeak')||'None') + '</div>';
+  let rt = el('reviewText');
+  if(rt) rt.innerText = localStorage.getItem('lastReview') || 'No quiz yet.';
+  let wr = el('weakReview');
+  if(wr) wr.innerHTML = '<div class="note-item"><b>Weak Point:</b> ' + (localStorage.getItem('lastWeak')||'None') + '</div>';
 }
 
 function showStreak(){
@@ -265,18 +306,31 @@ function showStreak(){
 }
 
 function updateStats(){
-  document.getElementById('bestScore').innerText = localStorage.getItem('bestScore') || '0';
-  document.getElementById('notesCount').innerText = getMyNotes().length;
+  let bs = el('bestScore');
+  if(bs) bs.innerText = localStorage.getItem('bestScore') || '0';
+  let nc = el('notesCount');
+  if(nc) nc.innerText = getMyNotes().length;
   let attempted = parseInt(localStorage.getItem('attempted')||'0');
   let pct = Math.min(100, Math.round(attempted/180*100));
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressText').innerText = pct + '% covered';
+  let pf = el('progressFill');
+  if(pf) pf.style.width = pct + '%';
+  let pt = el('progressText');
+  if(pt) pt.innerText = pct + '% covered';
   let streak = localStorage.getItem('streak') || '1';
-  document.getElementById('streakVal').innerText = streak;
+  let sv = el('streakVal');
+  if(sv) sv.innerText = streak;
 }
 
 // INIT - runs when page loads
-document.getElementById('myNoteSubject').innerHTML = subjects.map(s=>'<option>'+s+'</option>').join('');
-renderSubjects();
-updateStats();
-renderStudyNotes();
+function initApp(){
+  let mySub = el('myNoteSubject');
+  if(mySub && typeof subjects !== 'undefined') mySub.innerHTML = subjects.map(s=>'<option>'+s+'</option>').join('');
+  renderSubjects();
+  updateStats();
+  renderStudyNotes();
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
