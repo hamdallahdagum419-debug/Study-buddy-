@@ -19,7 +19,6 @@ function pickExam(e, b){
   currentExam = e;
   document.querySelectorAll('.exam-btn').forEach(x=>x.classList.remove('active'));
   if(b) b.classList.add('active');
-  // Try both spellings for waec area (one has a special character)
   let wArea = el('waecNecоArea') || el('waecNecoArea') || el('waecArea');
   if(wArea) wArea.classList.toggle('hidden', e==='JAMB');
   safeToggle('jambArea', e!=='JAMB');
@@ -96,7 +95,6 @@ function showSection(id){
 function startQuiz(){
   let pool = [], totalTime = 0;
   let allQ = getQ();
-
   if(currentExam==='JAMB'){
     if(jambMode==='full' || jambMode==='flex'){
       if(jambSelected.length < 4){ alert('For Full JAMB pick English + 3 others = 4 subjects'); return; }
@@ -121,11 +119,9 @@ function startQuiz(){
     selectedSubjects.forEach(s=>{ pool.push(...(allQ[s]||[])); });
     totalTime = pool.length * 30;
   }
-
   if(!pool.length){ alert('No questions yet for this subject. Admin will add soon.'); return; }
   quiz = pool.sort(()=>Math.random()-0.5);
   qIndex = 0; score = 0; weakStats = {}; timeLeft = totalTime;
-
   document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
   safeToggle('welcomePage', true);
   let qb = el('quizBox');
@@ -217,23 +213,17 @@ function finishQuiz(){
   if(sd) sd.innerText = currentExam + ' • ' + (currentExam==='JAMB' ? jambSelected.join(', ') : selectedSubjects.join(', '));
   let sm = el('scoreMsg');
   if(sm) sm.innerText = score >= quiz.length*0.8 ? 'Excellent! Exam ready 🔥' : score >= quiz.length*0.5 ? 'Good! Keep pushing 💪' : 'Keep studying 📚';
-
-  // FIX: Weak Points - Uses YOUR weakStats
   let weakList = [];
   for(let t in weakStats){
     let pct = weakStats[t].total > 0 ? (weakStats[t].correct / weakStats[t].total * 100) : 0;
-    if(pct < 100){
-      weakList.push(t + ' — You got ' + Math.round(pct) + '% in this topic');
-    }
+    if(pct < 100) weakList.push(t + ' — You got ' + Math.round(pct) + '% in this topic');
   }
-
   let weakest = '';
   let low = 101;
   for(let t in weakStats){
     let pct = weakStats[t].total > 0 ? (weakStats[t].correct / weakStats[t].total * 100) : 0;
     if(pct < low){ low = pct; weakest = t; }
   }
-
   let weakBox = el('weakBox');
   let weakHtml = '';
   if(score === quiz.length){
@@ -245,7 +235,6 @@ function finishQuiz(){
     weakHtml = '<b>Weak Points to Review:</b><br>• ' + fallbackTopics + ' — You got ' + score + '/' + quiz.length + '. Review all topics in Study Notes.';
   }
   if(weakBox) weakBox.innerHTML = weakHtml;
-
   let best = parseInt(localStorage.getItem('bestScore')||'0');
   if(score > best) localStorage.setItem('bestScore', score);
   localStorage.setItem('lastReview', currentExam + ' — ' + score + '/' + quiz.length + ' on ' + new Date().toLocaleDateString() + ' | Weak: ' + (weakest||'None'));
@@ -255,7 +244,6 @@ function finishQuiz(){
   updateStats();
 }
 
-// MY NOTES
 function saveMyNote(){
   let subEl = el('myNoteSubject');
   let topicEl = el('myNoteTopic');
@@ -279,7 +267,6 @@ function renderMyNotes(){
   list.innerHTML = !n.length ? '<p style="color:#888">No notes yet.</p>' : n.map(x=>'<div class="note-item"><b>'+x.sub+' • '+x.topic+'</b><br>'+x.txt+'</div>').join('');
 }
 
-// STUDY NOTES
 function renderStudyNotes(){
   let catEl = el('studyCat');
   let subSel = el('studySub');
@@ -323,11 +310,13 @@ function updateStats(){
 
 // INIT - runs when page loads
 function initApp(){
-  let mySub = el('myNoteSubject');
-  if(mySub && typeof subjects !== 'undefined') mySub.innerHTML = subjects.map(s=>'<option>'+s+'</option>').join('');
-  renderSubjects();
-  updateStats();
-  renderStudyNotes();
+  try{
+    let mySub = el('myNoteSubject');
+    if(mySub && typeof subjects !== 'undefined') mySub.innerHTML = subjects.map(s=>'<option>'+s+'</option>').join('');
+    renderSubjects();
+    updateStats();
+    renderStudyNotes();
+  }catch(e){ console.log('init error', e); }
 }
 if(document.readyState === 'loading'){
   document.addEventListener('DOMContentLoaded', initApp);
