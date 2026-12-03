@@ -3,200 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Buddy - HREIS</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f2f4f7;color:#111}
-header{background:#111827;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:22px}
-header p{margin:4px 0 0;opacity:.8;font-size:13px}
-.container{padding:14px;max-width:700px;margin:auto}
-.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-h2{margin:0 0 10px;font-size:18px}
-button{border:0;border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
-.btn-dark{background:#111827;color:#fff}
-.btn-green{background:#16a34a;color:#fff}
-.btn-red{background:#ef4444;color:#fff}
-.btn-grey{background:#e5e7eb;color:#111}
-.btn-row{display:flex;gap:8px}
-.btn-row button{flex:1}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:8px;font-size:15px}
-.opt{background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-top:8px;cursor:pointer}
-.opt.selected{background:#dbeafe;border-color:#2563eb}
-.badge{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
-.small{font-size:13px;color:#555}
-.hidden{display:none}
-img.qimg{width:100%;border-radius:12px;margin-top:10px;max-height:320px;object-fit:contain;background:#f8fafc}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.topbar button{width:auto;padding:9px 12px}
-.progress{height:8px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:#16a34a;width:0%}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal.open{display:flex}
-.modal-box{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:380px;text-align:center}
-.footer{text-align:center;padding:18px 12px 28px;color:#6b7280;font-size:13px;line-height:1.6}
-.footer b{color:#111827;font-size:14px;letter-spacing:.5px}
-</style>
+<title>Study Buddy - PREVAIL ACADEMY</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>📚 Study Buddy</h1><p>WAEC • JAMB • NECO • Learn + Quiz + Ask AI</p></header>
+<div class="topbar"><div class="logo">🎓 PREVAIL ACADEMY <span>SHENDAM</span></div><button class="streak-btn" onclick="showStreak()">🔥 <span id="streakVal">1</span> Day Streak</button></div>
 
-<div class="container">
+<!-- WELCOME -->
+<div class="welcome-wrap" id="welcomePage">
+<div class="welcome-top"><div class="brand"><div class="brand-logo">🎓</div><div><b>PREVAIL ACADEMY<br>SHENDAM</b><span>Pleasure After Labour.</span></div></div><div class="top-motto">Learn • Practice • <i>Excel</i></div></div>
+<div class="welcome-main"><div class="welcome-text"><span class="welcome-pill">Welcome to</span><h1>Study<br><span>Buddy</span></h1><h3>Your Personal Learning<br>Companion</h3><p>Learn smarter, practice better,<br>and excel in your studies.</p></div><img src="robot.png.jpg" class="robot-img" alt="Study Buddy"></div>
+<div class="features"><div>📚<span>Study<br>Resources</span></div><div>📋<span>Practice<br>Quizzes</span></div><div>📈<span>Track<br>Progress</span></div><div>🏆<span>Achieve<br>More</span></div></div>
+<button class="btn" onclick="goToDashboard()">Let's Get Started →</button>
+<p class="welcome-foot">Together Towards Academic Excellence</p>
+</div>
 
-<!-- HOME -->
-<div id="homePage">
-  <div class="card">
-    <h2>Welcome 👋</h2>
-    <p class="small">Choose subject, pick number of questions, start quiz. Questions go shuffle every time.</p>
-    <label>Subject</label>
-    <select id="subjectSelect"><option value="biology">Biology</option><option value="chemistry">Chemistry</option><option value="physics">Physics</option></select>
-    <label>How many questions?</label>
-    <select id="countSelect"><option value="5">5 Questions</option><option value="10" selected>10 Questions</option><option value="20">20 Questions</option><option value="50">50 Questions</option><option value="all">All Questions</option></select>
-    <button class="btn-green" onclick="startQuiz()">▶ Start Quiz</button>
-    <button class="btn-dark" onclick="showPage('notesPage')">📝 View Notes</button>
-    <button class="btn-grey" onclick="showPage('aiPage')">🤖 Ask AI</button>
-  </div>
-  <div class="card"><h2>🔥 Quick Notes</h2><p><b>Cell:</b> Basic unit of life. Contains nucleus, mitochondria, membrane.</p><button class="btn-grey" onclick="showPage('notesPage')">Open All Notes</button></div>
+<!-- DASHBOARD -->
+<div class="card hidden" id="dashboard">
+<h1>📚 Study Buddy</h1><p>SS3 WAEC / NECO / JAMB Prep</p>
+<p><b>Best:</b> <span id="bestScore">0</span> | <b>Notes:</b> <span id="notesCount">0</span></p>
+<div>Progress<div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div><span id="progressText">0% covered</span></div>
+<label>1. Pick Your Exam</label><div class="exams"><button class="exam-btn active" onclick="pickExam('WAEC',this)">WAEC</button><button class="exam-btn" onclick="pickExam('NECO',this)">NECO</button><button class="exam-btn" onclick="pickExam('JAMB',this)">JAMB</button></div>
+<div id="waecNecоArea"><label>2. Pick Subjects (you can pick many)</label><div class="subjects" id="subjectList"></div></div>
+<div id="jambArea" class="hidden"><label>2. JAMB Mode</label><button class="cat-btn" onclick="setJambMode('full')">🎯 Full JAMB Mode - Original (180Q / 2hrs)</button><button class="cat-btn" onclick="setJambMode('flex')">⏱️ Flexible JAMB - Same 180Q, Set Your Time</button><button class="cat-btn" onclick="setJambMode('custom')">🧩 Custom Combination - Pick 2-4 Subjects</button><button class="cat-btn" onclick="setJambMode('single')">📖 Practice Single Subject</button><div id="jambTimeBox" class="hidden"><label>Set Your Time (minutes)</label><input id="jambTime" type="number" value="120" min="30" max="180"></div><label>Pick JAMB Subjects</label><div class="subjects" id="jambSubjects"></div></div>
 
-  <!-- HREIS FOOTER UNDER HOME PAGE -->
-  <div class="footer">
-    <b>Developed by HREIS</b><br>
-    Hamdallah's Royal Empire Intelligence Systems<br>
-    <span style="font-size:11px;opacity:.7">© 2026 HREIS • Study Buddy • Learn • Quiz • Grow</span>
-  </div>
+<!-- NEW: CHOOSE NUMBER OF QUESTIONS -->
+<label>3. Number of Questions</label>
+<select id="questionCount" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;">
+<option value="5">5 Questions</option>
+<option value="10" selected>10 Questions</option>
+<option value="20">20 Questions</option>
+<option value="50">50 Questions</option>
+<option value="all">All Questions</option>
+</select>
+<p class="small" style="margin-top:4px;">Questions are shuffled every time you start a quiz.</p>
+
+<button class="btn" onclick="startQuiz()">▶ Start Quiz</button>
+<button class="btn-light" onclick="showSection('myNotesBox')">📝 My Notes</button>
+<button class="btn-light" onclick="showSection('studyNotesBox')">📚 Study Notes</button>
+<button class="btn-light" onclick="showSection('reviewBox')">📊 Last Review & Weak Points</button>
+<p class="small">Prevail Academy • Shendam • Plateau State</p>
+
+<!-- HREIS FOOTER -->
+<div style="text-align:center;padding:16px 8px 4px;color:#6b7280;font-size:13px;line-height:1.6;border-top:1px solid #eee;margin-top:12px;">
+<b style="color:#111827;font-size:14px;">Developed by HREIS</b><br>
+Hamdallah's Royal Empire Intelligence Systems<br>
+<span style="font-size:11px;opacity:.7;">© 2026 HREIS • Study Buddy</span>
+</div>
 </div>
 
 <!-- QUIZ -->
-<div id="quizPage" class="hidden">
-  <div class="card">
-    <div class="topbar">
-      <button class="btn-grey" onclick="goHome()">🏠 Home</button>
-      <span class="badge" id="qProgress">Q 1 / 10</span>
-      <button class="btn-red" onclick="openQuit()">✕ Quit</button>
-    </div>
-    <div class="progress"><div id="bar"></div></div>
-    <h2 id="qText"></h2>
-    <img id="qImage" class="qimg hidden">
-    <div id="options"></div>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="prevQ()">⬅ Back</button>
-      <button class="btn-dark" onclick="nextQ()">Next ➡</button>
-    </div>
-    <button class="btn-green" onclick="finishQuiz()">✅ Submit / Finish</button>
-  </div>
+<div class="card hidden" id="quizBox">
+<!-- NEW: QUIZ TOP BAR - HOME + QUIT -->
+<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;">
+<button class="btn-light" style="width:auto;padding:10px 14px;" onclick="backHome()">🏠 Home</button>
+<button class="btn-light" style="width:auto;padding:10px 14px;color:#DC2626;" onclick="openQuitModal()">✕ Quit</button>
 </div>
+<h2 id="quizTitle">Quiz</h2><p id="timerText" style="color:#DC2626;font-weight:bold"></p><p id="qCount"></p>
+<h3 id="question"></h3>
+<!-- NEW: IMAGE FOR DIAGRAM / GRAPH QUESTIONS -->
+<img id="qImage" style="width:100%;border-radius:12px;margin-top:10px;max-height:320px;object-fit:contain;display:none;" alt="Question diagram">
+<div id="options"></div><div id="explainBox" class="hidden" style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:12px"><b>💡 Explanation:</b><p id="explainText"></p></div><button class="btn btn-navy hidden" id="nextBtn" onclick="nextQ()">Next ➡</button></div>
 
 <!-- RESULT -->
-<div id="resultPage" class="hidden">
-  <div class="card" style="text-align:center">
-    <h2>🎉 Result</h2><h1 id="scoreText"></h1><p id="scoreMsg" class="small"></p>
-    <div id="review"></div>
-    <button class="btn-green" onclick="startQuiz()">🔁 Retry</button>
-    <button class="btn-dark" onclick="goHome()">🏠 Back to Home</button>
-  </div>
-</div>
+<div class="card hidden" id="resultBox"><h2 id="scoreText"></h2><p id="scoreMsg"></p><p id="scoreDetail"></p><div id="weakBox" style="background:#FEF3C7;padding:14px;border-radius:12px;margin-top:10px"></div><button class="btn btn-navy" onclick="backHome()">🏠 Home</button><button class="btn" onclick="startQuiz()">🔁 Try Again</button></div>
 
-<!-- NOTES -->
-<div id="notesPage" class="hidden">
-  <div class="card"><div class="topbar"><h2>📝 Notes</h2><button class="btn-grey" onclick="goHome()">🏠 Home</button></div>
-  <input id="noteSearch" placeholder="Search notes e.g cell, kidney..." oninput="renderNotes()">
-  <div id="notesList"></div></div>
-</div>
+<!-- MY NOTES -->
+<div class="card hidden" id="myNotesBox"><h2>📝 My Notes</h2><label>Subject</label><select id="myNoteSubject"></select><label>Topic</label><input id="myNoteTopic" placeholder="e.g. Cell Division"><textarea id="myNoteText" placeholder="Write your short note..."></textarea><button class="btn" onclick="saveMyNote()">💾 Save My Note</button><div id="myNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
-<!-- AI -->
-<div id="aiPage" class="hidden">
-  <div class="card"><div class="topbar"><h2>🤖 Ask AI</h2><button class="btn-grey" onclick="goHome()">🏠 Home</button></div>
-  <p class="small">Type e.g <b>cell</b>, <b>mitochondria</b>, <b>kidney</b>. AI go bring note + related concepts + image if e dey.</p>
-  <input id="aiInput" placeholder="Ask anything..."><button class="btn-dark" onclick="askAI()">Ask</button>
-  <div id="aiAnswer" style="margin-top:12px"></div></div>
-</div>
+<!-- STUDY NOTES -->
+<div class="card hidden" id="studyNotesBox"><h2>📚 Study Notes</h2><label>Category</label><select id="studyCat" onchange="renderStudyNotes()"><option>Science</option><option>Arts</option><option>Social Science</option><option>Commercial</option></select><label>Subject</label><select id="studySub" onchange="renderStudyNotes()"></select><div id="studyNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
-</div>
+<!-- REVIEW -->
+<div class="card hidden" id="reviewBox"><h2>📊 Last Review</h2><p id="reviewText">No quiz yet.</p><div id="weakReview"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
+
+<!-- ADMIN -->
+<div class="card hidden" id="adminBox"><h2>🔐 Admin - Prevail Only</h2><div id="adminLogin"><label>Admin PIN</label><input id="adminPin" type="password" placeholder="Enter PIN"><button class="btn btn-navy" onclick="adminLogin()">Unlock Admin</button></div><div id="adminPanel" class="hidden"><h3>Add Question</h3><label>Subject</label><select id="adminQSub"></select><label>Topic</label><input id="adminQTopic" placeholder="e.g. Cell"><label>Question</label><input id="adminQ"><label>Options (comma separated)</label><input id="adminOpts" placeholder="A,B,C,D"><label>Correct Answer Number (1-4)</label><input id="adminAns" type="number" min="1" max="4" value="1"><label>Explanation</label><input id="adminEx"><label>Image URL (Optional - for diagram / graph)</label><input id="adminQImg" placeholder="e.g. images/kidney.jpg"><button class="btn" onclick="adminAddQ()">Add Question</button><h3 style="margin-top:20px">Add Study Note</h3><label>Category</label><select id="adminNcat"><option>Science</option><option>Arts</option><option>Social Science</option><option>Commercial</option></select><label>Subject</label><select id="adminNsub"></select><label>Topic</label><input id="adminNtopic"><label>Note</label><textarea id="adminNtext"></textarea><button class="btn btn-navy" onclick="adminAddNote()">Add Study Note</button><p id="adminMsg" style="color:green;font-weight:bold"></p><button class="btn-light" onclick="backHome()">🏠 Home</button></div></div>
 
 <!-- QUIT MODAL -->
-<div id="quitModal" class="modal"><div class="modal-box">
-<h2>Do you want to quit?</h2><p class="small">Your quiz go end and you go see result.</p>
-<button class="btn-red" onclick="confirmQuit()">Quit</button>
-<button class="btn-grey" onclick="closeQuit()">Continue</button>
-</div></div>
+<div id="quitModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:100;">
+<div style="background:#fff;border-radius:16px;padding:22px;width:100%;max-width:380px;text-align:center;">
+<h2>Do you want to quit?</h2>
+<p>Your quiz will end and your result will be shown.</p>
+<button class="btn" style="background:#DC2626;" onclick="confirmQuit()">Quit</button>
+<button class="btn-light" onclick="closeQuitModal()">Continue</button>
+</div>
+</div>
 
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
 <script>
-const QUESTIONS = {
-biology:[
-{q:"What is the basic unit of life?",img:"",options:["Cell","Tissue","Organ","Atom"],answer:0,explain:"Cell is basic unit of life."},
-{q:"Identify the part labelled X in the kidney diagram",img:"images/kidney.jpg",options:["Nephron","Ureter","Glomerulus","Bladder"],answer:2,explain:"Glomerulus filters blood in kidney."},
-{q:"Which organelle produces energy?",img:"",options:["Nucleus","Mitochondria","Ribosome","Vacuole"],answer:1,explain:"Mitochondria = powerhouse of cell."},
-{q:"Photosynthesis occurs in?",img:"",options:["Mitochondria","Chloroplast","Nucleus","Golgi body"],answer:1,explain:"Chloroplast contains chlorophyll."}
-],
-chemistry:[
-{q:"What is pH of neutral solution?",img:"",options:["0","7","14","1"],answer:1,explain:"Neutral = 7."},
-{q:"Study the graph, what is the rate?",img:"images/graph.jpg",options:["Increasing","Decreasing","Constant","Zero"],answer:0,explain:"Graph dey go up, so increasing."}
-],
-physics:[
-{q:"Unit of force?",img:"",options:["Joule","Newton","Watt","Pascal"],answer:1,explain:"Force = Newton."}
-]
-};
-
-const NOTES = [
-{title:"Cell",keywords:["cell","mitochondria","nucleus","membrane"],related:["Tissue","Organ"],img:"",text:"Cell is the basic unit of life. It has nucleus (controls cell), mitochondria (produces energy), and cell membrane (controls what enters)."},
-{title:"Kidney",keywords:["kidney","nephron","glomerulus","urine"],related:["Excretion","Urinary System"],img:"images/kidney.jpg",text:"Kidney filters blood and produces urine. Glomerulus filters, nephron is the functional unit."},
-{title:"Photosynthesis",keywords:["photosynthesis","chloroplast","plant"],related:["Cell","Respiration"],img:"",text:"Photosynthesis is how plants make food using sunlight, water and carbon dioxide in chloroplast."}
-];
-
-function showPage(id){["homePage","quizPage","resultPage","notesPage","aiPage"].forEach(p=>document.getElementById(p).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0)}
-function goHome(){showPage("homePage")}
-let quiz=[],current=0,answers={};
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startQuiz(){
-  let subj=document.getElementById("subjectSelect").value;
-  let count=document.getElementById("countSelect").value;
-  let pool=[...QUESTIONS[subj]||[]];
-  shuffle(pool);
-  if(count!=="all") pool=pool.slice(0,parseInt(count));
-  if(pool.length===0){alert("No questions for this subject yet");return}
-  quiz=pool; current=0; answers={};
-  showPage("quizPage"); renderQ();
-}
-function renderQ(){
-  let q=quiz[current];
-  document.getElementById("qProgress").innerText=`Q ${current+1} / ${quiz.length}`;
-  document.getElementById("bar").style.width=((current+1)/quiz.length*100)+"%";
-  document.getElementById("qText").innerText=q.q;
-  let im=document.getElementById("qImage");
-  if(q.img){im.src=q.img;im.classList.remove("hidden")}else{im.classList.add("hidden")}
-  let box=document.getElementById("options"); box.innerHTML="";
-  q.options.forEach((op,i)=>{
-    let d=document.createElement("div"); d.className="opt"+(answers[current]===i?" selected":""); d.innerText=String.fromCharCode(65+i)+". "+op;
-    d.onclick=()=>{answers[current]=i;renderQ()}; box.appendChild(d);
-  });
-}
-function nextQ(){if(current<quiz.length-1){current++;renderQ()}}
-function prevQ(){if(current>0){current--;renderQ()}}
-function finishQuiz(){
-  let score=0, html="";
-  quiz.forEach((q,i)=>{let correct=answers[i]===q.answer; if(correct)score++; html+=`<div style="text-align:left;background:#f8fafc;padding:10px;border-radius:10px;margin-top:8px"><b>Q${i+1}: ${q.q}</b><br>Your answer: ${answers[i]!==undefined?q.options[answers[i]]:"No answer"} ${correct?"✅":"❌"}<br>Correct: ${q.options[q.answer]}<br><span class="small">${q.explain}</span></div>`});
-  document.getElementById("scoreText").innerText=`${score} / ${quiz.length}`;
-  document.getElementById("scoreMsg").innerText=score===quiz.length?"Perfect! You sabi am 🔥":score>=quiz.length/2?"Good, keep going 💪":"No wahala, read notes and try again 📝";
-  document.getElementById("review").innerHTML=html;
-  showPage("resultPage");
-}
-function openQuit(){document.getElementById("quitModal").classList.add("open")}
-function closeQuit(){document.getElementById("quitModal").classList.remove("open")}
-function confirmQuit(){closeQuit(); finishQuiz()}
-function renderNotes(){
-  let s=(document.getElementById("noteSearch").value||"").toLowerCase();
-  let list=document.getElementById("notesList");
-  list.innerHTML=NOTES.filter(n=>!s||n.title.toLowerCase().includes(s)||n.keywords.join(" ").includes(s)).map(n=>`<div style="border-top:1px solid #eee;padding:12px 0"><b>${n.title}</b><p class="small">${n.text}</p>${n.img?`<img src="${n.img}" class="qimg">`:""}<span class="badge">Related: ${n.related.join(", ")}</span></div>`).join("")||"<p>No note found</p>";
-}
-renderNotes();
-function askAI(){
-  let q=(document.getElementById("aiInput").value||"").toLowerCase().trim();
-  let box=document.getElementById("aiAnswer");
-  if(!q){box.innerHTML="Type something first";return}
-  let found=NOTES.find(n=>n.keywords.some(k=>q.includes(k))||q.includes(n.title.toLowerCase()));
-  if(!found){box.innerHTML=`<b>No note found for "${q}"</b><br><span class="small">Try: cell, kidney, photosynthesis</span>`;return}
-  box.innerHTML=`<div class="card" style="margin:0"><b>${found.title}</b><p>${found.text}</p>${found.img?`<img src="${found.img}" class="qimg">`:""}<p><span class="badge">Related: ${found.related.join(", ")}</span></p><p class="small">Keywords: ${found.keywords.join(", ")}</p></div>`;
-}
+// Quit Modal Logic - Correct English Only
+function openQuitModal(){ var m=document.getElementById('quitModal'); m.classList.remove('hidden'); m.style.display='flex'; }
+function closeQuitModal(){ var m=document.getElementById('quitModal'); m.classList.add('hidden'); m.style.display='none'; }
+function confirmQuit(){ closeQuitModal(); if(typeof finishQuiz === 'function'){ finishQuiz(); } else { backHome(); } }
 </script>
 </body>
 </html>
