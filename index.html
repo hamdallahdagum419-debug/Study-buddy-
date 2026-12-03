@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -10,6 +11,7 @@
 <div class="topbar"><div class="logo">🎓 PREVAIL ACADEMY <span>SHENDAM</span></div><button class="streak-btn" onclick="showStreak()">🔥 <span id="streakVal">1</span> Day Streak</button></div>
 
 <!-- WELCOME -->
+
 <div class="welcome-wrap" id="welcomePage">
 <div class="welcome-top"><div class="brand"><div class="brand-logo">🎓</div><div><b>PREVAIL ACADEMY<br>SHENDAM</b><span>Pleasure After Labour.</span></div></div><div class="top-motto">Learn • Practice • <i>Excel</i></div></div>
 <div class="welcome-main"><div class="welcome-text"><span class="welcome-pill">Welcome to</span><h1>Study<br><span>Buddy</span></h1><h3>Your Personal Learning<br>Companion</h3><p>Learn smarter, practice better,<br>and excel in your studies.</p></div><img src="robot.png.jpg" class="robot-img" alt="Study Buddy"></div>
@@ -19,17 +21,20 @@
 </div>
 
 <!-- DASHBOARD -->
+
 <div class="card hidden" id="dashboard">
 <h1>📚 Study Buddy</h1><p>SS3 WAEC / NECO / JAMB Prep</p>
 <p><b>Best:</b> <span id="bestScore">0</span> | <b>Notes:</b> <span id="notesCount">0</span></p>
 <div>Progress<div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div><span id="progressText">0% covered</span></div>
 <label>1. Pick Your Exam</label><div class="exams"><button class="exam-btn active" onclick="pickExam('WAEC',this)">WAEC</button><button class="exam-btn" onclick="pickExam('NECO',this)">NECO</button><button class="exam-btn" onclick="pickExam('JAMB',this)">JAMB</button></div>
-<div id="waecNecоArea"><label>2. Pick Subjects (you can pick many)</label><div class="subjects" id="subjectList"></div></div>
+<div id="waecNecoArea"><label>2. Pick Subjects (you can pick many)</label><div class="subjects" id="subjectList"></div></div>
 <div id="jambArea" class="hidden"><label>2. JAMB Mode</label><button class="cat-btn" onclick="setJambMode('full')">🎯 Full JAMB Mode - Original (180Q / 2hrs)</button><button class="cat-btn" onclick="setJambMode('flex')">⏱️ Flexible JAMB - Same 180Q, Set Your Time</button><button class="cat-btn" onclick="setJambMode('custom')">🧩 Custom Combination - Pick 2-4 Subjects</button><button class="cat-btn" onclick="setJambMode('single')">📖 Practice Single Subject</button><div id="jambTimeBox" class="hidden"><label>Set Your Time (minutes)</label><input id="jambTime" type="number" value="120" min="30" max="180"></div><label>Pick JAMB Subjects</label><div class="subjects" id="jambSubjects"></div></div>
 
-<!-- NEW: CHOOSE NUMBER OF QUESTIONS -->
+<!-- CHOOSE NUMBER OF QUESTIONS -->
+
 <label>3. Number of Questions</label>
 <select id="questionCount" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;">
+
 <option value="5">5 Questions</option>
 <option value="10" selected>10 Questions</option>
 <option value="20">20 Questions</option>
@@ -42,9 +47,12 @@
 <button class="btn-light" onclick="showSection('myNotesBox')">📝 My Notes</button>
 <button class="btn-light" onclick="showSection('studyNotesBox')">📚 Study Notes</button>
 <button class="btn-light" onclick="showSection('reviewBox')">📊 Last Review & Weak Points</button>
+<button class="btn-light" onclick="showSection('careerCompassBox')">🧭 Career Compass - Discover Your Future</button>
+
 <p class="small">Prevail Academy • Shendam • Plateau State</p>
 
 <!-- HREIS FOOTER -->
+
 <div style="text-align:center;padding:16px 8px 4px;color:#6b7280;font-size:13px;line-height:1.6;border-top:1px solid #eee;margin-top:12px;">
 <b style="color:#111827;font-size:14px;">Developed by HREIS</b><br>
 Hamdallah's Royal Empire Intelligence Systems<br>
@@ -53,48 +61,155 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- QUIZ -->
+
 <div class="card hidden" id="quizBox">
-<!-- NEW: QUIZ TOP BAR - HOME + QUIT -->
+<!-- QUIZ TOP BAR - HOME + QUIT -->
 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;">
 <button class="btn-light" style="width:auto;padding:10px 14px;" onclick="backHome()">🏠 Home</button>
 <button class="btn-light" style="width:auto;padding:10px 14px;color:#DC2626;" onclick="openQuitModal()">✕ Quit</button>
 </div>
 <h2 id="quizTitle">Quiz</h2><p id="timerText" style="color:#DC2626;font-weight:bold"></p><p id="qCount"></p>
 <h3 id="question"></h3>
-<!-- NEW: IMAGE FOR DIAGRAM / GRAPH QUESTIONS -->
+<!-- IMAGE FOR DIAGRAM / GRAPH QUESTIONS -->
 <img id="qImage" style="width:100%;border-radius:12px;margin-top:10px;max-height:320px;object-fit:contain;display:none;" alt="Question diagram">
 <div id="options"></div><div id="explainBox" class="hidden" style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:12px"><b>💡 Explanation:</b><p id="explainText"></p></div><button class="btn btn-navy hidden" id="nextBtn" onclick="nextQ()">Next ➡</button></div>
 
 <!-- RESULT -->
+
 <div class="card hidden" id="resultBox"><h2 id="scoreText"></h2><p id="scoreMsg"></p><p id="scoreDetail"></p><div id="weakBox" style="background:#FEF3C7;padding:14px;border-radius:12px;margin-top:10px"></div><button class="btn btn-navy" onclick="backHome()">🏠 Home</button><button class="btn" onclick="startQuiz()">🔁 Try Again</button></div>
 
 <!-- MY NOTES -->
+
 <div class="card hidden" id="myNotesBox"><h2>📝 My Notes</h2><label>Subject</label><select id="myNoteSubject"></select><label>Topic</label><input id="myNoteTopic" placeholder="e.g. Cell Division"><textarea id="myNoteText" placeholder="Write your short note..."></textarea><button class="btn" onclick="saveMyNote()">💾 Save My Note</button><div id="myNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
 <!-- STUDY NOTES -->
+
 <div class="card hidden" id="studyNotesBox"><h2>📚 Study Notes</h2><label>Category</label><select id="studyCat" onchange="renderStudyNotes()"><option>Science</option><option>Arts</option><option>Social Science</option><option>Commercial</option></select><label>Subject</label><select id="studySub" onchange="renderStudyNotes()"></select><div id="studyNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
 <!-- REVIEW -->
+
 <div class="card hidden" id="reviewBox"><h2>📊 Last Review</h2><p id="reviewText">No quiz yet.</p><div id="weakReview"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
+<!-- CAREER COMPASS HOME -->
+
+<div class="card hidden" id="careerCompassBox">
+<h2>🧭 Career Compass</h2>
+<p><b>Welcome to Career Compass.</b><br>Discover the courses and careers that match your interests.</p>
+<p>Your interests. Your possibilities. Your future.</p>
+<button class="btn" onclick="startCareerDiscovery()">▶ START MY CAREER DISCOVERY</button>
+<button class="btn-light" onclick="startCareerDiscovery()">🔍 Discover My Career</button>
+<button class="btn-light" onclick="showSection('careerLibraryBox'); renderCareerLibrary();">📚 Explore Courses</button>
+<button class="btn-light" onclick="showSection('careerLibraryBox'); renderCareerLibrary();">🏛️ Career Library</button>
+<button class="btn-light" onclick="showSection('careerRoadmapBox'); renderRoadmap();">🗺️ My Career Roadmap</button>
+<button class="btn-light" onclick="showSection('careerAIBox')">💬 Ask Career AI</button>
+<button class="btn-light" onclick="backHome()">🏠 Home</button>
+<p class="small">Prevail Academy • Shendam • Plateau State</p>
+</div>
+
+<!-- CAREER DISCOVERY - 4 STEPS -->
+
+<div class="card hidden" id="careerDiscoveryBox">
+<h2>🔍 Discover My Career</h2>
+<p id="discoveryStepText">Step 1 of 4: Favourite Subjects</p>
+<div id="discoveryContent"></div>
+<button class="btn btn-navy hidden" id="discoveryNextBtn" onclick="nextDiscoveryStep()">Next ➡</button>
+<button class="btn-light" onclick="showSection('careerCompassBox')">⬅ Back to Career Compass</button>
+</div>
+
+<!-- CAREER RECOMMENDATIONS -->
+
+<div class="card hidden" id="careerResultBox">
+<h2>🎯 Your Career Recommendations</h2>
+<p>Based on your subjects, interests, strengths and goals:</p>
+<div id="careerRecommendations"></div>
+<button class="btn-light" onclick="showSection('careerCompassBox')">🧭 Career Compass</button>
+<button class="btn-light" onclick="backHome()">🏠 Home</button>
+</div>
+
+<!-- CAREER LIBRARY -->
+
+<div class="card hidden" id="careerLibraryBox">
+<h2>📚 Explore Careers &amp; Courses</h2>
+<input id="careerSearch" placeholder="Search e.g. Medicine, Law, Computer..." oninput="renderCareerLibrary()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
+<label>Category</label>
+<select id="careerCategory" onchange="renderCareerLibrary()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
+<option value="All">All Categories</option>
+<option value="Science &amp; Health">Science &amp; Health</option>
+<option value="Engineering &amp; Technology">Engineering &amp; Technology</option>
+<option value="Business &amp; Management">Business &amp; Management</option>
+<option value="Arts &amp; Humanities">Arts &amp; Humanities</option>
+<option value="Education">Education</option>
+<option value="Agriculture &amp; Environment">Agriculture &amp; Environment</option>
+</select>
+<div id="careerLibraryList" style="margin-top:12px;"></div>
+<button class="btn-light" onclick="showSection('careerCompassBox')">⬅ Back</button>
+</div>
+
+<!-- CAREER DETAILS -->
+
+<div class="card hidden" id="careerDetailBox">
+<h2 id="careerDetailTitle">Career Details</h2>
+<div id="careerDetailContent"></div>
+<button class="btn" onclick="askCareerAI()">💬 ASK AI ABOUT THIS CAREER</button>
+<button class="btn-light" onclick="showSection('careerLibraryBox')">⬅ Back to Library</button>
+<button class="btn-light" onclick="showSection('careerCompassBox')">🧭 Career Compass</button>
+</div>
+
+<!-- CAREER ROADMAP -->
+
+<div class="card hidden" id="careerRoadmapBox">
+<h2>🗺️ My Career Roadmap</h2>
+<label>Your Level</label>
+<select id="roadmapLevel" onchange="renderRoadmap()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
+<option value="JSS1 - JSS3">JSS1 - JSS3</option>
+<option value="SS1">SS1</option>
+<option value="SS2">SS2</option>
+<option value="SS3" selected>SS3</option>
+<option value="Post-Secondary">Post-Secondary</option>
+</select>
+<label>Your Goal Career</label>
+<select id="roadmapCareer" onchange="renderRoadmap()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;"></select>
+<div id="roadmapContent" style="margin-top:12px;"></div>
+<button class="btn-light" onclick="showSection('careerCompassBox')">⬅ Back</button>
+</div>
+
+<!-- ASK CAREER AI -->
+
+<div class="card hidden" id="careerAIBox">
+<h2>💬 Ask Career AI</h2>
+<p id="careerAIContext">Ask about any career, course or admission requirement.</p>
+<div id="careerAIChat" style="background:#f5f7fa;padding:12px;border-radius:12px;min-height:120px;margin:10px 0;"></div>
+<input id="careerAIInput" placeholder="e.g. Can I study Medicine with D7 in Physics?" onkeydown="if(event.key==='Enter'){sendCareerAIMessage();}" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
+<button class="btn" onclick="sendCareerAIMessage()">Send</button>
+<button class="btn-light" onclick="showSection('careerCompassBox')">⬅ Back</button>
+</div>
+
 <!-- ADMIN -->
+
 <div class="card hidden" id="adminBox"><h2>🔐 Admin - Prevail Only</h2><div id="adminLogin"><label>Admin PIN</label><input id="adminPin" type="password" placeholder="Enter PIN"><button class="btn btn-navy" onclick="adminLogin()">Unlock Admin</button></div><div id="adminPanel" class="hidden"><h3>Add Question</h3><label>Subject</label><select id="adminQSub"></select><label>Topic</label><input id="adminQTopic" placeholder="e.g. Cell"><label>Question</label><input id="adminQ"><label>Options (comma separated)</label><input id="adminOpts" placeholder="A,B,C,D"><label>Correct Answer Number (1-4)</label><input id="adminAns" type="number" min="1" max="4" value="1"><label>Explanation</label><input id="adminEx"><label>Image URL (Optional - for diagram / graph)</label><input id="adminQImg" placeholder="e.g. images/kidney.jpg"><button class="btn" onclick="adminAddQ()">Add Question</button><h3 style="margin-top:20px">Add Study Note</h3><label>Category</label><select id="adminNcat"><option>Science</option><option>Arts</option><option>Social Science</option><option>Commercial</option></select><label>Subject</label><select id="adminNsub"></select><label>Topic</label><input id="adminNtopic"><label>Note</label><textarea id="adminNtext"></textarea><button class="btn btn-navy" onclick="adminAddNote()">Add Study Note</button><p id="adminMsg" style="color:green;font-weight:bold"></p><button class="btn-light" onclick="backHome()">🏠 Home</button></div></div>
 
 <!-- QUIT MODAL -->
-<div id="quitModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:100;">
-<div style="background:#fff;border-radius:16px;padding:22px;width:100%;max-width:380px;text-align:center;">
-<h2>Do you want to quit?</h2>
-<p>Your quiz will end and your result will be shown.</p>
-<button class="btn" style="background:#DC2626;" onclick="confirmQuit()">Quit</button>
-<button class="btn-light" onclick="closeQuitModal()">Continue</button>
-</div>
-</div>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
-<script src="admin.js"></script>
+<script src="data.js?v=4"></script>
+<script src="app.js?v=4"></script>
+<script src="careerData.js?v=4"></script>
+<script src="career.js?v=4"></script>
+<script src="admin.js?v=4"></script>
+
 <script>
-// Quit Modal Logic - Correct English Only
+// SAFETY NET - if any file fails to load, buttons STILL work
+if(typeof checkAdmin !== 'function'){ function checkAdmin(){} }
+if(typeof adminLogin !== 'function'){ function adminLogin(){ alert('Admin not loaded. Re-upload admin.js'); } }
+if(typeof adminAddQ !== 'function'){ function adminAddQ(){} }
+if(typeof adminAddNote !== 'function'){ function adminAddNote(){} }
+
+if(typeof startCareerDiscovery !== 'function'){ function startCareerDiscovery(){ alert('Career file not loaded. Re-upload career.js'); } }
+if(typeof nextDiscoveryStep !== 'function'){ function nextDiscoveryStep(){} }
+if(typeof renderCareerLibrary !== 'function'){ function renderCareerLibrary(){} }
+if(typeof renderRoadmap !== 'function'){ function renderRoadmap(){} }
+if(typeof sendCareerAIMessage !== 'function'){ function sendCareerAIMessage(){} }
+if(typeof askCareerAI !== 'function'){ function askCareerAI(){} }
+
 function openQuitModal(){ var m=document.getElementById('quitModal'); m.classList.remove('hidden'); m.style.display='flex'; }
 function closeQuitModal(){ var m=document.getElementById('quitModal'); m.classList.add('hidden'); m.style.display='none'; }
 function confirmQuit(){ closeQuitModal(); if(typeof finishQuiz === 'function'){ finishQuiz(); } else { backHome(); } }
