@@ -167,21 +167,27 @@ function finishQuiz(){
   document.getElementById('scoreDetail').innerText = currentExam + ' • ' + (currentExam==='JAMB' ? jambSelected.join(', ') : selectedSubjects.join(', '));
   document.getElementById('scoreMsg').innerText = score >= quiz.length*0.8 ? 'Excellent! Exam ready 🔥' : score >= quiz.length*0.5 ? 'Good! Keep pushing 💪' : 'Keep studying 📚';
 
-  let weakest = '', low = 101;
-  for(let t in weakStats){
-    let pct = weakStats[t].correct / weakStats[t].total * 100;
-    if(pct < low){ low = pct; weakest = t; }
-  }
-  let weakHtml = weakest ? '<b>⚠️ Your Weak Point:</b> ' + weakest + ' — You got ' + Math.round(low) + '% in this topic. Revise it in Study Notes.' : '<b>Great!</b> No weak point found.';
-  document.getElementById('weakBox').innerHTML = weakHtml;
+  // FIX: Weak Points - Count Wrong OR Not Answered
+let weakTopics = [];
 
-  let best = parseInt(localStorage.getItem('bestScore')||'0');
-  if(score > best) localStorage.setItem('bestScore', score);
-  localStorage.setItem('lastReview', currentExam + ' — ' + score + '/' + quiz.length + ' on ' + new Date().toLocaleDateString() + ' | Weak: ' + (weakest||'None'));
-  localStorage.setItem('lastWeak', weakest||'None');
-  let attempted = parseInt(localStorage.getItem('attempted')||'0') + quiz.length;
-  localStorage.setItem('attempted', attempted);
-  updateStats();
+quizQuestions.forEach((q, i) => {
+  let userAnswer = userAnswers[i];
+  let isCorrect = (userAnswer === q.answer);
+
+  if (!isCorrect) {
+    let topic = q.topic || q.subject || "General";
+    if (!weakTopics.includes(topic)) {
+      weakTopics.push(topic);
+    }
+  }
+});
+
+// Show Weak Points
+let weakBox = document.getElementById('weakBox');
+if (weakTopics.length === 0) {
+  weakBox.innerHTML = "<b>Great! No weak point found.</b>";
+} else {
+  weakBox.innerHTML = "<b>Weak Points to Review:</b><br>• " + weakTopics.join("<br>• ") + "<br><br><span>Go to Study Notes and review these topics.</span>";
 }
 
 // MY NOTES
