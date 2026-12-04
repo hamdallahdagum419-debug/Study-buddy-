@@ -120,7 +120,24 @@ function startQuiz(){
     totalTime = pool.length * 30;
   }
   if(!pool.length){ alert('No questions yet for this subject. Admin will add soon.'); return; }
-  quiz = pool.sort(()=>Math.random()-0.5);
+
+  // FIX: Shuffle questions AND shuffle options inside each question
+  quiz = pool.sort(()=>Math.random()-0.5).map(q=>{
+    let opts = q.o.map((text, idx) => ({text: text, correct: idx === q.a}));
+    for(let i = opts.length - 1; i > 0; i--){
+      let j = Math.floor(Math.random() * (i + 1));
+      let tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp;
+    }
+    return {
+      q: q.q,
+      o: opts.map(x=>x.text),
+      a: opts.findIndex(x=>x.correct),
+      ex: q.ex,
+      topic: q.topic,
+      img: q.img
+    };
+  });
+
   qIndex = 0; score = 0; weakStats = {}; timeLeft = totalTime;
   document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
   safeToggle('welcomePage', true);
