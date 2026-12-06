@@ -315,5 +315,13 @@ function syncProgressBox(){
   var pt=document.getElementById('progressText2'); if(pt) pt.innerText=pct+'% covered';
 }
 </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js');
+  });
+}
+</script>
+  
 </body>
 </html>
