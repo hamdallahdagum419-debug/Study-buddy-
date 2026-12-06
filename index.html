@@ -31,6 +31,9 @@ body{padding-bottom:74px}
 <button class="btn" onclick="goToDashboard()">Let's Get Started →</button>
 <p class="welcome-foot">Together Towards Academic Excellence</p>
 </div>
+  <button id="installBtn" class="install-btn">
+  📲 Install App
+</button>
 
 <!-- DASHBOARD = HOME -->
 <div class="card hidden" id="dashboard">
@@ -322,6 +325,56 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-  
+
+  <style>
+.install-btn{
+  background:#111827;
+  color:#fff;
+  border:none;
+  padding:12px 20px;
+  border-radius:16px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  width:100%;
+  margin-top:12px;
+}
+.install-btn:active{ transform:scale(0.98); }
+</style>
+
+<script>
+let deferredPrompt = null;
+const installBtn = document.getElementById('installBtn');
+
+// Chrome / Android will fire this when app is installable
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if(installBtn) installBtn.style.display = 'block';
+});
+
+if(installBtn){
+  installBtn.addEventListener('click', async () => {
+    // If Chrome prompt is ready
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if(choice.outcome === 'accepted'){
+        installBtn.style.display = 'none';
+      }
+      deferredPrompt = null;
+    } else {
+      // For iPhone / Safari - no automatic prompt
+      alert('To install:\n\nOn iPhone: Tap Share ⬆️ then Add to Home Screen\n\nOn Android Chrome: Tap 3 dots ⋮ then Add to Home Screen / Install App');
+    }
+  });
+}
+
+// Hide button if already installed
+window.addEventListener('appinstalled', () => {
+  if(installBtn) installBtn.style.display = 'none';
+  deferredPrompt = null;
+});
+</script>
 </body>
 </html>
