@@ -1,0 +1,33 @@
+// careerData.js - Career Library - PREVAIL ACADEMY
+// Categories: Science & Health, Engineering & Technology, Business & Management, Arts & Humanities, Education, Agriculture & Environment
+
+let careers = [
+  {name:"Medicine", cat:"Science & Health", desc:"Doctor, treat patients and save lives", subjects:"Biology, Chemistry, Physics", jamb:"English, Biology, Chemistry, Physics", jobs:"Doctor, Surgeon, Physician"},
+  {name:"Nursing", cat:"Science & Health", desc:"Care for patients in hospitals and clinics", subjects:"Biology, Chemistry, English", jamb:"English, Biology, Chemistry, Physics", jobs:"Nurse, Midwife, Community Nurse"},
+  {name:"Pharmacy", cat:"Science & Health", desc:"Prepare and dispense medicines", subjects:"Biology, Chemistry, Physics", jamb:"English, Biology, Chemistry, Physics", jobs:"Pharmacist, Drug Researcher"},
+  {name:"Medical Laboratory Science", cat:"Science & Health", desc:"Test blood and samples to diagnose diseases", subjects:"Biology, Chemistry, Physics", jamb:"English, Biology, Chemistry, Physics", jobs:"Laboratory Scientist, Lab Technologist"},
+  {name:"Dentistry", cat:"Science & Health", desc:"Treat teeth and oral health", subjects:"Biology, Chemistry, Physics", jamb:"English, Biology, Chemistry, Physics", jobs:"Dentist, Dental Surgeon"},
+  {name:"Physiotherapy", cat:"Science & Health", desc:"Help patients recover movement and strength", subjects:"Biology, Chemistry, Physics", jamb:"English, Biology, Chemistry, Physics", jobs:"Physiotherapist, Sports Therapist"},
+  {name:"Law", cat:"Arts & Humanities", desc:"Lawyer, defend justice and interpret the law", subjects:"English, Literature, Government, CRS", jamb:"English, Literature, Government, CRS", jobs:"Lawyer, Judge, Legal Adviser"},
+  {name:"English Language", cat:"Arts & Humanities", desc:"Study language, writing and communication", subjects:"English, Literature, Government", jamb:"English, Literature, Government, CRS", jobs:"Writer, Editor, Teacher"},
+  {name:"History", cat:"Arts & Humanities", desc:"Study past events and societies", subjects:"English, History, Government", jamb:"English, History, Government, Literature", jobs:"Historian, Archivist, Teacher"},
+  {name:"Mass Communication", cat:"Arts & Humanities", desc:"Journalism, broadcasting and media", subjects:"English, Literature, Government", jamb:"English, Literature, Government, Economics", jobs:"Journalist, Broadcaster, Content Creator"},
+  {name:"Computer Science", cat:"Engineering & Technology", desc:"Build apps, software and systems", subjects:"Mathematics, Physics, English", jamb:"English, Mathematics, Physics, Chemistry", jobs:"Software Developer, Data Analyst, IT Support"},
+  {name:"Engineering - Civil", cat:"Engineering & Technology", desc:"Build roads, bridges and structures", subjects:"Mathematics, Physics, Chemistry", jamb:"English, Mathematics, Physics, Chemistry", jobs:"Civil Engineer, Site Engineer"},
+  {name:"Engineering - Electrical", cat:"Engineering & Technology", desc:"Work with power, circuits and electronics", subjects:"Mathematics, Physics, Chemistry", jamb:"English, Mathematics, Physics, Chemistry", jobs:"Electrical Engineer, Electronics Engineer"},
+  {name:"Engineering - Mechanical", cat:"Engineering & Technology", desc:"Build and maintain machines", subjects:"Mathematics, Physics, Chemistry", jamb:"English, Mathematics, Physics, Chemistry", jobs:"Mechanical Engineer, Maintenance Engineer"},
+  {name:"Architecture", cat:"Engineering & Technology", desc:"Design buildings and spaces", subjects:"Mathematics, Physics, Technical Drawing", jamb:"English, Mathematics, Physics, Chemistry", jobs:"Architect, Building Designer"},
+  {name:"Accounting", cat:"Business & Management", desc:"Manage money, records and business finance", subjects:"Mathematics, Economics, Commerce", jamb:"English, Mathematics, Economics, Government", jobs:"Accountant, Auditor, Finance Officer"},
+  {name:"Business Administration", cat:"Business & Management", desc:"Manage businesses and organisations", subjects:"Economics, Commerce, Mathematics", jamb:"English, Mathematics, Economics, Government", jobs:"Manager, Business Owner, Administrator"},
+  {name:"Marketing", cat:"Business & Management", desc:"Promote products and grow businesses", subjects:"Economics, Commerce, English", jamb:"English, Mathematics, Economics, Commerce", jobs:"Marketer, Sales Manager, Brand Manager"},
+  {name:"Economics", cat:"Business & Management", desc:"Study money, markets and national income", subjects:"Mathematics, Economics, Government", jamb:"English, Mathematics, Economics, Government", jobs:"Economist, Banker, Analyst"},
+  {name:"Banking and Finance", cat:"Business & Management", desc:"Work in banks and financial services", subjects:"Mathematics, Economics, Commerce", jamb:"English, Mathematics, Economics, Government", jobs:"Banker, Financial Analyst"},
+  {name:"Education - Biology", cat:"Education", desc:"Teach Biology in schools", subjects:"Biology, Chemistry, English", jamb:"English, Biology, Chemistry, Physics", jobs:"Biology Teacher, Lecturer"},
+  {name:"Education - English", cat:"Education", desc:"Teach English in schools", subjects:"English, Literature", jamb:"English, Literature, Government, CRS", jobs:"English Teacher, Lecturer"},
+  {name:"Education - Mathematics", cat:"Education", desc:"Teach Mathematics in schools", subjects:"Mathematics, Physics", jamb:"English, Mathematics, Physics, Chemistry", jobs:"Mathematics Teacher, Lecturer"},
+  {name:"Agriculture", cat:"Agriculture & Environment", desc:"Farming, crops, animals and food production", subjects:"Agricultural Science, Biology, Chemistry", jamb:"English, Biology, Chemistry, Physics", jobs:"Farmer, Agricultural Officer, Agronomist"},
+  {name:"Animal Science", cat:"Agriculture & Environment", desc:"Care and management of animals", subjects:"Agricultural Science, Biology, Chemistry", jamb:"English, Biology, Chemistry, Physics", jobs:"Animal Scientist, Livestock Officer"},
+  {name:"Fashion Design", cat:"Arts & Humanities", desc:"Design clothes and fashion products", subjects:"English, Home Management, Arts", jamb:"English, Literature, Government, Economics", jobs:"Fashion Designer, Tailor, Stylist"},
+  {name:"Catering and Hotel Management", cat:"Business & Management", desc:"Food, hospitality and hotel services", subjects:"Foods and Nutrition, English", jamb:"English, Economics, Government, Commerce", jobs:"Chef, Hotel Manager, Caterer"},
+  {name:"Computer Studies / ICT", cat:"Engineering & Technology", desc:"Computers, networks and digital skills", subjects:"Computer Studies, Mathematics, English", jamb:"English, Mathematics, Physics, Chemistry", jobs:"IT Technician, Web Developer, Network Support"}
+];
