@@ -1,13 +1,16 @@
 // data.js - QUESTIONS + STUDY NOTES ONLY
-// 8 Subjects: Biology, Chemistry, Physics, Maths, English, Economics, Government, CRS / IRS
+// PREVAIL ACADEMY - New Categories
+// Science, Arts, Commercial, Languages, Technology, Vocational
 
-let subjects = ['Biology','Chemistry','Physics','Maths','English','Economics','Government','CRS / IRS'];
+let subjects = ['Biology','Chemistry','Physics','Agricultural Science','Mathematics','Further Mathematics','Literature','Government','CRS','IRS','History','French','Arabic','Accounting','Commerce','Economics','Marketing','English','Hausa','Igbo','Yoruba','Computer Studies','Technical Drawing','Electrical Work','Foods and Nutrition','Home Management','Fashion Design','Catering Craft','Cosmetology'];
 
 let cats = {
-  Science: ['Biology','Chemistry','Physics','Maths'],
-  Arts: ['English','CRS / IRS','Government'],
-  'Social Science': ['Economics','Government'],
-  Commercial: ['Economics']
+  "Science": ["Biology","Chemistry","Physics","Agricultural Science","Mathematics","Further Mathematics"],
+  "Arts": ["Literature","Government","CRS","IRS","History","French","Arabic"],
+  "Commercial": ["Accounting","Commerce","Economics","Marketing"],
+  "Languages": ["English","Hausa","Igbo","Yoruba","French","Arabic"],
+  "Technology": ["Computer Studies","Technical Drawing","Electrical Work"],
+  "Vocational": ["Foods and Nutrition","Home Management","Fashion Design","Catering Craft","Cosmetology"]
 };
 
 let defaultQ = {
@@ -137,7 +140,7 @@ Physics: [
 {q:"Unit of Energy?",o:["Watt","Joule","Newton","Volt"],a:1,ex:"Energy in Joule.",topic:"Energy"},
 {q:"A lens that converges light is?",o:["Concave","Convex","Plane","Diverging"],a:1,ex:"Convex lens converges.",topic:"Light"}
 ],
-Maths: [
+Mathematics: [
 {q:"12 x 8 = ?",o:["96","84","108","88"],a:0,ex:"12 x 8 = 96.",topic:"Arithmetic"},
 {q:"Square root of 144?",o:["11","12","14","16"],a:1,ex:"12 x 12 = 144.",topic:"Numbers"},
 {q:"What is 25% of 200?",o:["25","50","75","100"],a:1,ex:"25% of 200 = 50.",topic:"Percentage"},
@@ -185,7 +188,7 @@ Government: [
 {q:"Vote is a?",o:["Duty","Right","Privilege","Gift"],a:1,ex:"Voting is a right.",topic:"Democracy"},
 {q:"Federalism means?",o:["Power in one place","Power shared between centre and states","Military rule","Monarchy"],a:1,ex:"Power shared.",topic:"Federalism"}
 ],
-'CRS / IRS': [
+CRS: [
 {q:"First book of the Bible?",o:["Exodus","Genesis","Psalms","Matthew"],a:1,ex:"Genesis.",topic:"Bible"},
 {q:"Who built the Ark?",o:["Moses","Noah","Abraham","David"],a:1,ex:"Noah built the Ark.",topic:"Bible"},
 {q:"How many disciples did Jesus have?",o:["10","12","11","7"],a:1,ex:"12 disciples.",topic:"Bible"},
@@ -196,14 +199,18 @@ Government: [
 {q:"Who denied Jesus 3 times?",o:["Judas","Peter","John","Thomas"],a:1,ex:"Peter.",topic:"Bible"},
 {q:"Creation took how many days?",o:["6","7","5","10"],a:0,ex:"6 days, rested 7th.",topic:"Bible"},
 {q:"Adam and Eve lived in?",o:["Egypt","Garden of Eden","Babylon","Canaan"],a:1,ex:"Garden of Eden.",topic:"Bible"}
+],
+IRS: [
+{q:"The first Surah of the Quran is?",o:["Al-Baqarah","Al-Fatiha","Yasin","Al-Ikhlas"],a:1,ex:"Al-Fatiha is the first Surah.",topic:"Quran"},
+{q:"How many pillars of Islam are there?",o:["4","5","6","7"],a:1,ex:"There are 5 pillars of Islam.",topic:"Pillars"},
+{q:"The first prophet in Islam is?",o:["Adam","Moses","Abraham","Muhammad"],a:0,ex:"Adam is the first prophet.",topic:"Prophets"},
+{q:"The holy month of fasting is?",o:["Shawwal","Ramadan","Muharram","Dhul-Hijjah"],a:1,ex:"Ramadan is the month of fasting.",topic:"Fasting"},
+{q:"The Quran was revealed to which prophet?",o:["Moses","Jesus","Muhammad","Abraham"],a:2,ex:"The Quran was revealed to Prophet Muhammad.",topic:"Quran"}
 ]
 };
 
 let defaultStudyNotes = [
-
   // ================= SCIENCE =================
-
-  // ----- Biology -----
   {cat:"Science",sub:"Biology",topic:"The Cell",text:`1. Meaning of a Cell
 
 A cell is the smallest structural and functional unit of life. This means that all living organisms are made up of cells, and cells carry out the basic activities needed to keep organisms alive.
@@ -264,115 +271,55 @@ Quick Question
 3. Which organelle is known as the powerhouse of the cell?
 4. What is the function of the nucleus?`},
   {cat:"Science",sub:"Biology",topic:"Cell - Powerhouse",text:"Mitochondria is the powerhouse. It produces energy (ATP) for the cell. Nucleus controls the cell."},
-  // 👇 PASTE NEW BIOLOGY NOTE HERE
-
-  // ----- Chemistry -----
+  // PASTE NEW BIOLOGY NOTE HERE
   {cat:"Science",sub:"Chemistry",topic:"Acids & Bases",text:"pH 0-6 = Acid, pH 7 = Neutral, pH 8-14 = Base. HCl is acid, NaOH is base."},
-  // 👇 PASTE NEW CHEMISTRY NOTE HERE
-
-  // ----- Physics -----
+  // PASTE NEW CHEMISTRY NOTE HERE
   {cat:"Science",sub:"Physics",topic:"Ohm's Law",text:"V = IR. V = Voltage, I = Current, R = Resistance. Power P = VI."},
-  // 👇 PASTE NEW PHYSICS NOTE HERE
-
-  // ----- Agricultural Science -----
-  // 👇 PASTE NEW AGRICULTURAL SCIENCE NOTE HERE
-
-  // ----- Mathematics -----
+  // PASTE NEW PHYSICS NOTE HERE
+  {cat:"Science",sub:"Agricultural Science",topic:"Introduction",text:"Agricultural Science is the study of farming, crops, animals and soil management."},
+  // PASTE NEW AGRICULTURAL SCIENCE NOTE HERE
   {cat:"Science",sub:"Mathematics",topic:"BODMAS",text:"Brackets, Of, Division, Multiplication, Addition, Subtraction. Always follow this order."},
-  // 👇 PASTE NEW MATHEMATICS NOTE HERE
-
-  // ----- Further Mathematics -----
-  // 👇 PASTE NEW FURTHER MATHEMATICS NOTE HERE
+  // PASTE NEW MATHEMATICS NOTE HERE
+  // PASTE NEW FURTHER MATHEMATICS NOTE HERE
 
   // ================= ARTS =================
-
-  // ----- Literature -----
-  // 👇 PASTE NEW LITERATURE NOTE HERE
-
-  // ----- Government -----
+  // PASTE NEW LITERATURE NOTE HERE
   {cat:"Arts",sub:"Government",topic:"Arms of Government",text:"1. Executive - President/Governor 2. Legislature - Senate/House 3. Judiciary - Courts."},
-  // 👇 PASTE NEW GOVERNMENT NOTE HERE
-
-  // ----- CRS -----
-  // 👇 PASTE NEW CRS NOTE HERE
-
-  // ----- IRS -----
-  // 👇 PASTE NEW IRS NOTE HERE
-
-  // ----- History -----
-  // 👇 PASTE NEW HISTORY NOTE HERE
-
-  // ----- French (Arts) -----
-  // 👇 PASTE NEW FRENCH (ARTS) NOTE HERE
-
-  // ----- Arabic (Arts) -----
-  // 👇 PASTE NEW ARABIC (ARTS) NOTE HERE
+  // PASTE NEW GOVERNMENT NOTE HERE
+  // PASTE NEW CRS NOTE HERE
+  // PASTE NEW IRS NOTE HERE
+  // PASTE NEW HISTORY NOTE HERE
+  // PASTE NEW FRENCH (ARTS) NOTE HERE
+  // PASTE NEW ARABIC (ARTS) NOTE HERE
 
   // ================= COMMERCIAL =================
-
-  // ----- Accounting -----
-  // 👇 PASTE NEW ACCOUNTING NOTE HERE
-
-  // ----- Commerce -----
-  // 👇 PASTE NEW COMMERCE NOTE HERE
-
-  // ----- Economics -----
+  // PASTE NEW ACCOUNTING NOTE HERE
+  // PASTE NEW COMMERCE NOTE HERE
   {cat:"Commercial",sub:"Economics",topic:"Demand Law",text:"When price rises, quantity demanded falls. When price falls, quantity demanded rises."},
   {cat:"Commercial",sub:"Economics",topic:"Opportunity Cost",text:"Opportunity cost is the next best alternative forgone when you make a choice."},
-  // 👇 PASTE NEW ECONOMICS NOTE HERE
-
-  // ----- Marketing -----
-  // 👇 PASTE NEW MARKETING NOTE HERE
+  // PASTE NEW ECONOMICS NOTE HERE
+  // PASTE NEW MARKETING NOTE HERE
 
   // ================= LANGUAGES =================
-
-  // ----- English -----
   {cat:"Languages",sub:"English",topic:"Grammar - Concord",text:"Singular subject takes singular verb: She goes, He plays. Plural: They go, They play."},
-  // 👇 PASTE NEW ENGLISH NOTE HERE
-
-  // ----- Hausa -----
-  // 👇 PASTE NEW HAUSA NOTE HERE
-
-  // ----- Igbo -----
-  // 👇 PASTE NEW IGBO NOTE HERE
-
-  // ----- Yoruba -----
-  // 👇 PASTE NEW YORUBA NOTE HERE
-
-  // ----- French (Languages) -----
-  // 👇 PASTE NEW FRENCH (LANGUAGES) NOTE HERE
-
-  // ----- Arabic (Languages) -----
-  // 👇 PASTE NEW ARABIC (LANGUAGES) NOTE HERE
+  // PASTE NEW ENGLISH NOTE HERE
+  // PASTE NEW HAUSA NOTE HERE
+  // PASTE NEW IGBO NOTE HERE
+  // PASTE NEW YORUBA NOTE HERE
+  // PASTE NEW FRENCH (LANGUAGES) NOTE HERE
+  // PASTE NEW ARABIC (LANGUAGES) NOTE HERE
 
   // ================= TECHNOLOGY =================
-
-  // ----- Computer Studies -----
-  // 👇 PASTE NEW COMPUTER STUDIES NOTE HERE
-
-  // ----- Technical Drawing -----
-  // 👇 PASTE NEW TECHNICAL DRAWING NOTE HERE
-
-  // ----- Electrical Work -----
-  // 👇 PASTE NEW ELECTRICAL WORK NOTE HERE
+  // PASTE NEW COMPUTER STUDIES NOTE HERE
+  // PASTE NEW TECHNICAL DRAWING NOTE HERE
+  // PASTE NEW ELECTRICAL WORK NOTE HERE
 
   // ================= VOCATIONAL =================
-
-  // ----- Foods and Nutrition -----
-  // 👇 PASTE NEW FOODS AND NUTRITION NOTE HERE
-
-  // ----- Home Management -----
-  // 👇 PASTE NEW HOME MANAGEMENT NOTE HERE
-
-  // ----- Fashion Design -----
-  // 👇 PASTE NEW FASHION DESIGN NOTE HERE
-
-  // ----- Catering Craft -----
-  // 👇 PASTE NEW CATERING CRAFT NOTE HERE
-
-  // ----- Cosmetology -----
-  // 👇 PASTE NEW COSMETOLOGY NOTE HERE
-
+  // PASTE NEW FOODS AND NUTRITION NOTE HERE
+  // PASTE NEW HOME MANAGEMENT NOTE HERE
+  // PASTE NEW FASHION DESIGN NOTE HERE
+  // PASTE NEW CATERING CRAFT NOTE HERE
+  // PASTE NEW COSMETOLOGY NOTE HERE
 ];
 
 function getQ(){
