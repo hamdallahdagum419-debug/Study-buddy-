@@ -174,7 +174,92 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- ADMIN -->
-<div class="card hidden" id="adminBox"><h2>🔐 Admin - Prevail Only</h2><div id="adminLogin"><label>Admin PIN</label><input id="adminPin" type="password" placeholder="Enter PIN"><button class="btn btn-navy" onclick="adminLogin()">Unlock Admin</button></div><div id="adminPanel" class="hidden"><h3>Add Question</h3><label>Subject</label><select id="adminQSub"></select><label>Topic</label><input id="adminQTopic" placeholder="e.g. Cell"><label>Question</label><input id="adminQ"><label>Options (comma separated)</label><input id="adminOpts" placeholder="A,B,C,D"><label>Correct Answer Number (1-4)</label><input id="adminAns" type="number" min="1" max="4" value="1"><label>Explanation</label><input id="adminEx"><label>Image URL (Optional - for diagram / graph)</label><input id="adminQImg" placeholder="e.g. images/kidney.jpg"><button class="btn" onclick="adminAddQ()">Add Question</button><h3 style="margin-top:20px">Add Study Note</h3><label>Category</label><select id="adminNcat"><option>Science</option><option>Arts</option><option>Commercial</option><option>Languages</option><option>Technology</option><option>Vocational</option></select><label>Subject</label><select id="adminNsub"></select><label>Topic</label><input id="adminNtopic"><label>Note</label><textarea id="adminNtext"></textarea><button class="btn btn-navy" onclick="adminAddNote()">Add Study Note</button><p id="adminMsg" style="color:green;font-weight:bold"></p><button class="btn-light" onclick="backHome()">🏠 Home</button></div></div>
+<!-- ADMIN -->
+<div id="adminBox" class="card hidden">
+  <h2>Admin Panel</h2>
+  <p class="small" style="text-align:left;margin:0;">Manage questions and study notes. Only admin can see this.</p>
+
+  <p id="adminQCount" style="font-weight:bold;margin-top:14px;">Total Questions: 0</p>
+
+  <!-- Admin Actions -->
+  <div style="display:flex;gap:8px;margin:10px 0;">
+    <button class="btn-light" style="flex:1;" onclick="adminChangePassword()">Change Password</button>
+    <button class="btn-light" style="flex:1;background:#FEE2E2;color:#991B1B;" onclick="adminLogout()">Logout</button>
+  </div>
+
+  <!-- ADD QUESTION -->
+  <h3 style="margin-top:20px;">Add Question</h3>
+  <label>Subject</label>
+  <select id="adminSub"></select>
+
+  <label>Topic</label>
+  <input id="adminTopic" placeholder="e.g. Cell, Nutrition, Algebra">
+
+  <label>Question</label>
+  <textarea id="adminQ" rows="2" placeholder="Type question here"></textarea>
+
+  <label>Option A</label>
+  <input id="adminO1" placeholder="Option A">
+  <label>Option B</label>
+  <input id="adminO2" placeholder="Option B">
+  <label>Option C</label>
+  <input id="adminO3" placeholder="Option C">
+  <label>Option D</label>
+  <input id="adminO4" placeholder="Option D">
+
+  <label>Correct Answer</label>
+  <select id="adminCorrect">
+    <option value="0">A - Option A is correct</option>
+    <option value="1">B - Option B is correct</option>
+    <option value="2">C - Option C is correct</option>
+    <option value="3">D - Option D is correct</option>
+  </select>
+
+  <label>Explanation</label>
+  <textarea id="adminEx" rows="2" placeholder="Why is this answer correct?"></textarea>
+
+  <button class="btn" onclick="adminAddQuestion()">Add Question</button>
+
+  <h3 style="margin-top:20px;">Questions (Latest 20)</h3>
+  <div id="adminQList"></div>
+
+  <hr style="margin:24px 0;border:none;border-top:1px solid #E5E7EB;">
+
+  <!-- ADD STUDY NOTE -->
+  <h3>Add Study Note</h3>
+  <label>Category</label>
+  <select id="adminNoteCat">
+    <option>Science</option>
+    <option>Arts</option>
+    <option>Commercial</option>
+    <option>Languages</option>
+    <option>Technology</option>
+    <option>Vocational</option>
+  </select>
+
+  <label>Subject</label>
+  <select id="adminNoteSub"></select>
+
+  <label>Topic</label>
+  <input id="adminNoteTopic" placeholder="e.g. The Cell">
+
+  <label>Note Text</label>
+  <textarea id="adminNoteText" rows="6" placeholder="Type the full note here. Use line breaks for each point."></textarea>
+
+  <button class="btn btn-navy" onclick="adminAddNote()">Add Study Note</button>
+
+  <h3 style="margin-top:20px;">Study Notes (Latest 20)</h3>
+  <div id="adminNoteList"></div>
+
+  <hr style="margin:24px 0;border:none;border-top:1px solid #E5E7EB;">
+
+  <!-- DANGER ZONE -->
+  <h3 style="color:#991B1B;">Danger Zone</h3>
+  <button class="btn-light" style="background:#FEE2E2;color:#991B1B;" onclick="adminClearNotes()">Clear Custom Study Notes</button>
+  <button class="btn-light" style="background:#FEE2E2;color:#991B1B;" onclick="adminResetAll()">Reset All Data</button>
+
+  <button class="btn-light" onclick="backHome()">Back Home</button>
+</div>
 
 <!-- QUIT MODAL -->
 <div id="quitModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000;"><div style="background:#fff;padding:20px;border-radius:16px;width:90%;max-width:320px;text-align:center;"><h3>Quit Quiz?</h3><p>Your current quiz will end.</p><div style="display:flex;gap:8px;"><button class="btn-light" style="flex:1" onclick="closeQuitModal()">Cancel</button><button class="btn" style="flex:1;background:#DC2626;" onclick="confirmQuit()">Quit</button></div></div></div>
