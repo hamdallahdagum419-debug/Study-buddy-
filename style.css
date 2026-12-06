@@ -74,3 +74,6 @@ select,input,textarea{width:100%;padding:13px;border-radius:12px;border:1px soli
 .features{grid-template-columns:1fr 1fr}
 .welcome-text h1{font-size:44px}
 }
+.robot-img{
+  border-radius: 16px;
+}
