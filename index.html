@@ -1,17 +1,26 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Study Buddy - PREVAIL ACADEMY</title>
 <link rel="stylesheet" href="style.css">
+<style>
+/* PREVAIL - Refined: readability + bottom nav - colours unchanged */
+.note-item{white-space:pre-line;line-height:1.8;font-size:16px;background:#fffdf2;padding:16px;border-radius:12px;word-spacing:1px}
+.note-item b{color:#111}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#fff;border-top:1px solid #eee;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:999}
+.nav-btn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;cursor:pointer;color:#6b7280;padding:4px 6px}
+.nav-btn span{font-size:11px;font-weight:600}
+.nav-btn.active{color:#111827}
+body{padding-bottom:74px}
+#welcomePage{padding-bottom:0}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="logo">🎓 PREVAIL ACADEMY <span>SHENDAM</span></div><button class="streak-btn" onclick="showStreak()">🔥 <span id="streakVal">1</span> Day Streak</button></div>
 
-<!-- WELCOME -->
-
+<!-- WELCOME - KEPT, NO REGISTER -->
 <div class="welcome-wrap" id="welcomePage">
 <div class="welcome-top"><div class="brand"><div class="brand-logo">🎓</div><div><b>PREVAIL ACADEMY<br>SHENDAM</b><span>Pleasure After Labour.</span></div></div><div class="top-motto">Learn • Practice • <i>Excel</i></div></div>
 <div class="welcome-main"><div class="welcome-text"><span class="welcome-pill">Welcome to</span><h1>Study<br><span>Buddy</span></h1><h3>Your Personal Learning<br>Companion</h3><p>Learn smarter, practice better,<br>and excel in your studies.</p></div><img src="robot.png.jpg" class="robot-img" alt="Study Buddy"></div>
@@ -20,8 +29,7 @@
 <p class="welcome-foot">Together Towards Academic Excellence</p>
 </div>
 
-<!-- DASHBOARD -->
-
+<!-- DASHBOARD = HOME -->
 <div class="card hidden" id="dashboard">
 <h1>📚 Study Buddy</h1><p>SS3 WAEC / NECO / JAMB Prep</p>
 <p><b>Best:</b> <span id="bestScore">0</span> | <b>Notes:</b> <span id="notesCount">0</span></p>
@@ -29,12 +37,8 @@
 <label>1. Pick Your Exam</label><div class="exams"><button class="exam-btn active" onclick="pickExam('WAEC',this)">WAEC</button><button class="exam-btn" onclick="pickExam('NECO',this)">NECO</button><button class="exam-btn" onclick="pickExam('JAMB',this)">JAMB</button></div>
 <div id="waecNecoArea"><label>2. Pick Subjects (you can pick many)</label><div class="subjects" id="subjectList"></div></div>
 <div id="jambArea" class="hidden"><label>2. JAMB Mode</label><button class="cat-btn" onclick="setJambMode('full')">🎯 Full JAMB Mode - Original (180Q / 2hrs)</button><button class="cat-btn" onclick="setJambMode('flex')">⏱️ Flexible JAMB - Same 180Q, Set Your Time</button><button class="cat-btn" onclick="setJambMode('custom')">🧩 Custom Combination - Pick 2-4 Subjects</button><button class="cat-btn" onclick="setJambMode('single')">📖 Practice Single Subject</button><div id="jambTimeBox" class="hidden"><label>Set Your Time (minutes)</label><input id="jambTime" type="number" value="120" min="30" max="180"></div><label>Pick JAMB Subjects</label><div class="subjects" id="jambSubjects"></div></div>
-
-<!-- CHOOSE NUMBER OF QUESTIONS -->
-
 <label>3. Number of Questions</label>
 <select id="questionCount" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;">
-
 <option value="5">5 Questions</option>
 <option value="10" selected>10 Questions</option>
 <option value="20">20 Questions</option>
@@ -42,17 +46,13 @@
 <option value="all">All Questions</option>
 </select>
 <p class="small" style="margin-top:4px;">Questions are shuffled every time you start a quiz.</p>
-
 <button class="btn" onclick="startQuiz()">▶ Start Quiz</button>
 <button class="btn-light" onclick="showSection('myNotesBox')">📝 My Notes</button>
 <button class="btn-light" onclick="showSection('studyNotesBox')">📚 Study Notes</button>
-<button class="btn-light" onclick="showSection('reviewBox')">📊 Last Review & Weak Points</button>
+<button class="btn-light" onclick="showSection('progressBox')">📈 Progress</button>
+<button class="btn-light" onclick="showSection('reviewBox')">⭐ Last Review & Weak Points</button>
 <button class="btn-light" onclick="showSection('careerCompassBox')">🧭 Career Compass - Discover Your Future</button>
-
 <p class="small">Prevail Academy • Shendam • Plateau State</p>
-
-<!-- HREIS FOOTER -->
-
 <div style="text-align:center;padding:16px 8px 4px;color:#6b7280;font-size:13px;line-height:1.6;border-top:1px solid #eee;margin-top:12px;">
 <b style="color:#111827;font-size:14px;">Developed by HREIS</b><br>
 Hamdallah's Royal Empire Intelligence Systems<br>
@@ -61,37 +61,32 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- QUIZ -->
-
 <div class="card hidden" id="quizBox">
-<!-- QUIZ TOP BAR - HOME + QUIT -->
 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;">
 <button class="btn-light" style="width:auto;padding:10px 14px;" onclick="backHome()">🏠 Home</button>
 <button class="btn-light" style="width:auto;padding:10px 14px;color:#DC2626;" onclick="openQuitModal()">✕ Quit</button>
 </div>
 <h2 id="quizTitle">Quiz</h2><p id="timerText" style="color:#DC2626;font-weight:bold"></p><p id="qCount"></p>
 <h3 id="question"></h3>
-<!-- IMAGE FOR DIAGRAM / GRAPH QUESTIONS -->
 <img id="qImage" style="width:100%;border-radius:12px;margin-top:10px;max-height:320px;object-fit:contain;display:none;" alt="Question diagram">
 <div id="options"></div><div id="explainBox" class="hidden" style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:12px"><b>💡 Explanation:</b><p id="explainText"></p></div><button class="btn btn-navy hidden" id="nextBtn" onclick="nextQ()">Next ➡</button></div>
 
 <!-- RESULT -->
-
 <div class="card hidden" id="resultBox"><h2 id="scoreText"></h2><p id="scoreMsg"></p><p id="scoreDetail"></p><div id="weakBox" style="background:#FEF3C7;padding:14px;border-radius:12px;margin-top:10px"></div><button class="btn btn-navy" onclick="backHome()">🏠 Home</button><button class="btn" onclick="startQuiz()">🔁 Try Again</button></div>
 
 <!-- MY NOTES -->
-
 <div class="card hidden" id="myNotesBox"><h2>📝 My Notes</h2><label>Subject</label><select id="myNoteSubject"></select><label>Topic</label><input id="myNoteTopic" placeholder="e.g. Cell Division"><textarea id="myNoteText" placeholder="Write your short note..."></textarea><button class="btn" onclick="saveMyNote()">💾 Save My Note</button><div id="myNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
-<!-- STUDY NOTES -->
+<!-- STUDY NOTES - NEW CATEGORIES -->
+<div class="card hidden" id="studyNotesBox"><h2>📚 Study Notes</h2><label>Category</label><select id="studyCat" onchange="renderStudyNotes()"><option>Science</option><option>Arts</option><option>Commercial</option><option>Languages</option><option>Technology</option><option>Vocational</option></select><label>Subject</label><select id="studySub" onchange="renderStudyNotes()"></select><div id="studyNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
-<div class="card hidden" id="studyNotesBox"><h2>📚 Study Notes</h2><label>Category</label><select id="studyCat" onchange="renderStudyNotes()"><option>Science</option><option>Arts</option><option>Social Science</option><option>Commercial</option></select><label>Subject</label><select id="studySub" onchange="renderStudyNotes()"></select><div id="studyNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
+<!-- PROGRESS - NEW, SEPARATE FROM REVIEW -->
+<div class="card hidden" id="progressBox"><h2>📈 Progress</h2><p><b>Best Score:</b> <span id="bestScore2">0</span></p><p><b>My Notes:</b> <span id="notesCount2">0</span></p><p><b>Streak:</b> 🔥 <span id="streakVal2">1</span> Day</p><div>Coverage<div class="progress-bg"><div class="progress-fill" id="progressFill2"></div></div><span id="progressText2">0% covered</span></div><p class="small">Progress grows as you attempt more questions.</p><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
-<!-- REVIEW -->
-
-<div class="card hidden" id="reviewBox"><h2>📊 Last Review</h2><p id="reviewText">No quiz yet.</p><div id="weakReview"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
+<!-- REVIEW - LAST REVIEW + WEAK POINTS -->
+<div class="card hidden" id="reviewBox"><h2>⭐ Last Review</h2><p id="reviewText">No quiz yet.</p><div id="weakReview"></div><button class="btn" onclick="showSection('studyNotesBox')">📚 Go to Study Notes to Revise</button><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
 <!-- CAREER COMPASS HOME -->
-
 <div class="card hidden" id="careerCompassBox">
 <h2>🧭 Career Compass</h2>
 <p><b>Welcome to Career Compass.</b><br>Discover the courses and careers that match your interests.</p>
@@ -107,7 +102,6 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- CAREER DISCOVERY - 4 STEPS -->
-
 <div class="card hidden" id="careerDiscoveryBox">
 <h2>🔍 Discover My Career</h2>
 <p id="discoveryStepText">Step 1 of 4: Favourite Subjects</p>
@@ -117,7 +111,6 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- CAREER RECOMMENDATIONS -->
-
 <div class="card hidden" id="careerResultBox">
 <h2>🎯 Your Career Recommendations</h2>
 <p>Based on your subjects, interests, strengths and goals:</p>
@@ -127,7 +120,6 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- CAREER LIBRARY -->
-
 <div class="card hidden" id="careerLibraryBox">
 <h2>📚 Explore Careers &amp; Courses</h2>
 <input id="careerSearch" placeholder="Search e.g. Medicine, Law, Computer..." oninput="renderCareerLibrary()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
@@ -146,7 +138,6 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- CAREER DETAILS -->
-
 <div class="card hidden" id="careerDetailBox">
 <h2 id="careerDetailTitle">Career Details</h2>
 <div id="careerDetailContent"></div>
@@ -156,7 +147,6 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- CAREER ROADMAP -->
-
 <div class="card hidden" id="careerRoadmapBox">
 <h2>🗺️ My Career Roadmap</h2>
 <label>Your Level</label>
@@ -174,7 +164,6 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- ASK CAREER AI -->
-
 <div class="card hidden" id="careerAIBox">
 <h2>💬 Ask Career AI</h2>
 <p id="careerAIContext">Ask about any career, course or admission requirement.</p>
@@ -185,34 +174,58 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- ADMIN -->
-
-<div class="card hidden" id="adminBox"><h2>🔐 Admin - Prevail Only</h2><div id="adminLogin"><label>Admin PIN</label><input id="adminPin" type="password" placeholder="Enter PIN"><button class="btn btn-navy" onclick="adminLogin()">Unlock Admin</button></div><div id="adminPanel" class="hidden"><h3>Add Question</h3><label>Subject</label><select id="adminQSub"></select><label>Topic</label><input id="adminQTopic" placeholder="e.g. Cell"><label>Question</label><input id="adminQ"><label>Options (comma separated)</label><input id="adminOpts" placeholder="A,B,C,D"><label>Correct Answer Number (1-4)</label><input id="adminAns" type="number" min="1" max="4" value="1"><label>Explanation</label><input id="adminEx"><label>Image URL (Optional - for diagram / graph)</label><input id="adminQImg" placeholder="e.g. images/kidney.jpg"><button class="btn" onclick="adminAddQ()">Add Question</button><h3 style="margin-top:20px">Add Study Note</h3><label>Category</label><select id="adminNcat"><option>Science</option><option>Arts</option><option>Social Science</option><option>Commercial</option></select><label>Subject</label><select id="adminNsub"></select><label>Topic</label><input id="adminNtopic"><label>Note</label><textarea id="adminNtext"></textarea><button class="btn btn-navy" onclick="adminAddNote()">Add Study Note</button><p id="adminMsg" style="color:green;font-weight:bold"></p><button class="btn-light" onclick="backHome()">🏠 Home</button></div></div>
+<div class="card hidden" id="adminBox"><h2>🔐 Admin - Prevail Only</h2><div id="adminLogin"><label>Admin PIN</label><input id="adminPin" type="password" placeholder="Enter PIN"><button class="btn btn-navy" onclick="adminLogin()">Unlock Admin</button></div><div id="adminPanel" class="hidden"><h3>Add Question</h3><label>Subject</label><select id="adminQSub"></select><label>Topic</label><input id="adminQTopic" placeholder="e.g. Cell"><label>Question</label><input id="adminQ"><label>Options (comma separated)</label><input id="adminOpts" placeholder="A,B,C,D"><label>Correct Answer Number (1-4)</label><input id="adminAns" type="number" min="1" max="4" value="1"><label>Explanation</label><input id="adminEx"><label>Image URL (Optional - for diagram / graph)</label><input id="adminQImg" placeholder="e.g. images/kidney.jpg"><button class="btn" onclick="adminAddQ()">Add Question</button><h3 style="margin-top:20px">Add Study Note</h3><label>Category</label><select id="adminNcat"><option>Science</option><option>Arts</option><option>Commercial</option><option>Languages</option><option>Technology</option><option>Vocational</option></select><label>Subject</label><select id="adminNsub"></select><label>Topic</label><input id="adminNtopic"><label>Note</label><textarea id="adminNtext"></textarea><button class="btn btn-navy" onclick="adminAddNote()">Add Study Note</button><p id="adminMsg" style="color:green;font-weight:bold"></p><button class="btn-light" onclick="backHome()">🏠 Home</button></div></div>
 
 <!-- QUIT MODAL -->
+<div id="quitModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000;"><div style="background:#fff;padding:20px;border-radius:16px;width:90%;max-width:320px;text-align:center;"><h3>Quit Quiz?</h3><p>Your current quiz will end.</p><div style="display:flex;gap:8px;"><button class="btn-light" style="flex:1" onclick="closeQuitModal()">Cancel</button><button class="btn" style="flex:1;background:#DC2626;" onclick="confirmQuit()">Quit</button></div></div></div>
 
-<script src="data.js?v=4"></script>
-<script src="app.js?v=4"></script>
-<script src="careerData.js?v=4"></script>
-<script src="career.js?v=4"></script>
-<script src="admin.js?v=4"></script>
+<!-- BOTTOM NAV - Home / Quiz / Career / Progress / Review -->
+<nav class="bottom-nav hidden" id="bottomNav">
+<button class="nav-btn active" data-nav="home" onclick="navGo('home')">🏠<span>Home</span></button>
+<button class="nav-btn" data-nav="quiz" onclick="navGo('quiz')">📋<span>Quiz</span></button>
+<button class="nav-btn" data-nav="career" onclick="navGo('career')">🧭<span>Career</span></button>
+<button class="nav-btn" data-nav="progress" onclick="navGo('progress')">📈<span>Progress</span></button>
+<button class="nav-btn" data-nav="review" onclick="navGo('review')">⭐<span>Review</span></button>
+</nav>
 
+<script src="data.js?v=5"></script>
+<script src="app.js?v=5"></script>
+<script src="careerData.js?v=5"></script>
+<script src="career.js?v=5"></script>
+<script src="admin.js?v=5"></script>
 <script>
-// SAFETY NET - if any file fails to load, buttons STILL work
+// SAFETY NET
 if(typeof checkAdmin !== 'function'){ function checkAdmin(){} }
 if(typeof adminLogin !== 'function'){ function adminLogin(){ alert('Admin not loaded. Re-upload admin.js'); } }
 if(typeof adminAddQ !== 'function'){ function adminAddQ(){} }
 if(typeof adminAddNote !== 'function'){ function adminAddNote(){} }
-
 if(typeof startCareerDiscovery !== 'function'){ function startCareerDiscovery(){ alert('Career file not loaded. Re-upload career.js'); } }
 if(typeof nextDiscoveryStep !== 'function'){ function nextDiscoveryStep(){} }
 if(typeof renderCareerLibrary !== 'function'){ function renderCareerLibrary(){} }
 if(typeof renderRoadmap !== 'function'){ function renderRoadmap(){} }
 if(typeof sendCareerAIMessage !== 'function'){ function sendCareerAIMessage(){} }
 if(typeof askCareerAI !== 'function'){ function askCareerAI(){} }
-
 function openQuitModal(){ var m=document.getElementById('quitModal'); m.classList.remove('hidden'); m.style.display='flex'; }
 function closeQuitModal(){ var m=document.getElementById('quitModal'); m.classList.add('hidden'); m.style.display='none'; }
 function confirmQuit(){ closeQuitModal(); if(typeof finishQuiz === 'function'){ finishQuiz(); } else { backHome(); } }
+// BOTTOM NAV LOGIC - Prevail
+function setNavActive(name){ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.nav===name)); }
+function showBottomNav(show){ var n=document.getElementById('bottomNav'); if(n) n.classList.toggle('hidden', !show); }
+function navGo(where){
+  if(where==='home'){ backHome(); setNavActive('home'); return; }
+  if(where==='quiz'){ setNavActive('quiz'); if(typeof startQuiz==='function' && document.getElementById('dashboard') && !document.getElementById('dashboard').classList.contains('hidden')){ startQuiz(); } else { backHome(); alert('Pick your subjects first, then press Start Quiz'); } return; }
+  if(where==='career'){ setNavActive('career'); showSection('careerCompassBox'); return; }
+  if(where==='progress'){ setNavActive('progress'); if(typeof updateStats==='function') updateStats(); showSection('progressBox'); syncProgressBox(); return; }
+  if(where==='review'){ setNavActive('review'); if(typeof renderReview==='function') renderReview(); showSection('reviewBox'); return; }
+}
+function syncProgressBox(){
+  var bs=document.getElementById('bestScore2'); if(bs) bs.innerText=localStorage.getItem('bestScore')||'0';
+  var nc=document.getElementById('notesCount2'); if(nc) nc.innerText=(typeof getMyNotes==='function'?getMyNotes().length:0);
+  var sv=document.getElementById('streakVal2'); if(sv) sv.innerText=localStorage.getItem('streak')||'1';
+  var attempted=parseInt(localStorage.getItem('attempted')||'0'); var pct=Math.min(100,Math.round(attempted/180*100));
+  var pf=document.getElementById('progressFill2'); if(pf) pf.style.width=pct+'%';
+  var pt=document.getElementById('progressText2'); if(pt) pt.innerText=pct+'% covered';
+}
 </script>
 </body>
 </html>
