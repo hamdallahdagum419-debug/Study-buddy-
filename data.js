@@ -200,14 +200,179 @@ Government: [
 };
 
 let defaultStudyNotes = [
-{cat:"Science",sub:"Biology",topic:"Cell - Powerhouse",text:"Mitochondria is the powerhouse. It produces energy (ATP) for the cell. Nucleus controls the cell."},
-{cat:"Science",sub:"Chemistry",topic:"Acids & Bases",text:"pH 0-6 = Acid, pH 7 = Neutral, pH 8-14 = Base. HCl is acid, NaOH is base."},
-{cat:"Science",sub:"Physics",topic:"Ohm's Law",text:"V = IR. V = Voltage, I = Current, R = Resistance. Power P = VI."},
-{cat:"Science",sub:"Maths",topic:"BODMAS",text:"Brackets, Of, Division, Multiplication, Addition, Subtraction. Always follow this order."},
-{cat:"Arts",sub:"English",topic:"Grammar - Concord",text:"Singular subject takes singular verb: She goes, He plays. Plural: They go, They play."},
-{cat:"Social Science",sub:"Economics",topic:"Demand Law",text:"When price rises, quantity demanded falls. When price falls, quantity demanded rises."},
-{cat:"Social Science",sub:"Government",topic:"Arms of Government",text:"1. Executive - President/Governor 2. Legislature - Senate/House 3. Judiciary - Courts."},
-{cat:"Commercial",sub:"Economics",topic:"Opportunity Cost",text:"Opportunity cost is the next best alternative forgone when you make a choice."}
+
+  // ================= SCIENCE =================
+
+  // ----- Biology -----
+  {cat:"Science",sub:"Biology",topic:"The Cell",text:`1. Meaning of a Cell
+
+A cell is the smallest structural and functional unit of life. This means that all living organisms are made up of cells, and cells carry out the basic activities needed to keep organisms alive.
+
+Some organisms consist of only one cell, while others are made up of millions or billions of cells.
+
+Examples:
+- Unicellular organisms: Amoeba, bacteria and Paramecium.
+- Multicellular organisms: Humans, goats, trees and fish.
+
+2. Types of Cells
+
+There are two major types of cells based on their structure:
+- Prokaryotic cells: These cells do not have a true nucleus. Their genetic material is found freely in the cytoplasm. Example: Bacteria.
+- Eukaryotic cells: These cells have a well-defined nucleus surrounded by a nuclear membrane. Examples: Plant and animal cells.
+
+3. Structure and Functions of Cell Parts
+
+The cell contains different structures called organelles. Each organelle performs a particular function.
+1. Cell membrane: Controls the movement of substances into and out of the cell.
+2. Cytoplasm: A jelly-like substance where most chemical activities of the cell take place.
+3. Nucleus: Controls the activities of the cell and contains genetic information (DNA).
+4. Mitochondria: Produces energy through cellular respiration. It is known as the powerhouse of the cell.
+5. Vacuole: Stores water, food and waste materials.
+6. Cell wall: A rigid outer covering that supports and protects plant cells.
+7. Chloroplast: Contains chlorophyll, which absorbs sunlight for photosynthesis.
+
+4. Differences Between Plant and Animal Cells
+
+Plant cells:
+- Have a cell wall.
+- Contain chloroplasts in photosynthetic cells.
+- Usually have a large permanent vacuole.
+- Often have a regular shape.
+
+Animal cells:
+- Do not have a cell wall.
+- Do not have chloroplasts.
+- Usually have small temporary vacuoles or none.
+- Often have irregular or rounded shapes.
+
+5. Importance of Cells
+
+Cells are important because they:
+- Carry out respiration to release energy.
+- Help organisms grow and develop.
+- Remove waste products.
+- Reproduce to form new cells.
+- Perform specialised functions in living organisms.
+
+Example
+
+A human being is made up of millions of cells. Muscle cells help the body move, while red blood cells transport oxygen around the body.
+
+Quick Question
+1. What is a cell?
+2. State three differences between plant and animal cells.
+3. Which organelle is known as the powerhouse of the cell?
+4. What is the function of the nucleus?`},
+  {cat:"Science",sub:"Biology",topic:"Cell - Powerhouse",text:"Mitochondria is the powerhouse. It produces energy (ATP) for the cell. Nucleus controls the cell."},
+  // 👇 PASTE NEW BIOLOGY NOTE HERE
+
+  // ----- Chemistry -----
+  {cat:"Science",sub:"Chemistry",topic:"Acids & Bases",text:"pH 0-6 = Acid, pH 7 = Neutral, pH 8-14 = Base. HCl is acid, NaOH is base."},
+  // 👇 PASTE NEW CHEMISTRY NOTE HERE
+
+  // ----- Physics -----
+  {cat:"Science",sub:"Physics",topic:"Ohm's Law",text:"V = IR. V = Voltage, I = Current, R = Resistance. Power P = VI."},
+  // 👇 PASTE NEW PHYSICS NOTE HERE
+
+  // ----- Agricultural Science -----
+  // 👇 PASTE NEW AGRICULTURAL SCIENCE NOTE HERE
+
+  // ----- Mathematics -----
+  {cat:"Science",sub:"Mathematics",topic:"BODMAS",text:"Brackets, Of, Division, Multiplication, Addition, Subtraction. Always follow this order."},
+  // 👇 PASTE NEW MATHEMATICS NOTE HERE
+
+  // ----- Further Mathematics -----
+  // 👇 PASTE NEW FURTHER MATHEMATICS NOTE HERE
+
+  // ================= ARTS =================
+
+  // ----- Literature -----
+  // 👇 PASTE NEW LITERATURE NOTE HERE
+
+  // ----- Government -----
+  {cat:"Arts",sub:"Government",topic:"Arms of Government",text:"1. Executive - President/Governor 2. Legislature - Senate/House 3. Judiciary - Courts."},
+  // 👇 PASTE NEW GOVERNMENT NOTE HERE
+
+  // ----- CRS -----
+  // 👇 PASTE NEW CRS NOTE HERE
+
+  // ----- IRS -----
+  // 👇 PASTE NEW IRS NOTE HERE
+
+  // ----- History -----
+  // 👇 PASTE NEW HISTORY NOTE HERE
+
+  // ----- French (Arts) -----
+  // 👇 PASTE NEW FRENCH (ARTS) NOTE HERE
+
+  // ----- Arabic (Arts) -----
+  // 👇 PASTE NEW ARABIC (ARTS) NOTE HERE
+
+  // ================= COMMERCIAL =================
+
+  // ----- Accounting -----
+  // 👇 PASTE NEW ACCOUNTING NOTE HERE
+
+  // ----- Commerce -----
+  // 👇 PASTE NEW COMMERCE NOTE HERE
+
+  // ----- Economics -----
+  {cat:"Commercial",sub:"Economics",topic:"Demand Law",text:"When price rises, quantity demanded falls. When price falls, quantity demanded rises."},
+  {cat:"Commercial",sub:"Economics",topic:"Opportunity Cost",text:"Opportunity cost is the next best alternative forgone when you make a choice."},
+  // 👇 PASTE NEW ECONOMICS NOTE HERE
+
+  // ----- Marketing -----
+  // 👇 PASTE NEW MARKETING NOTE HERE
+
+  // ================= LANGUAGES =================
+
+  // ----- English -----
+  {cat:"Languages",sub:"English",topic:"Grammar - Concord",text:"Singular subject takes singular verb: She goes, He plays. Plural: They go, They play."},
+  // 👇 PASTE NEW ENGLISH NOTE HERE
+
+  // ----- Hausa -----
+  // 👇 PASTE NEW HAUSA NOTE HERE
+
+  // ----- Igbo -----
+  // 👇 PASTE NEW IGBO NOTE HERE
+
+  // ----- Yoruba -----
+  // 👇 PASTE NEW YORUBA NOTE HERE
+
+  // ----- French (Languages) -----
+  // 👇 PASTE NEW FRENCH (LANGUAGES) NOTE HERE
+
+  // ----- Arabic (Languages) -----
+  // 👇 PASTE NEW ARABIC (LANGUAGES) NOTE HERE
+
+  // ================= TECHNOLOGY =================
+
+  // ----- Computer Studies -----
+  // 👇 PASTE NEW COMPUTER STUDIES NOTE HERE
+
+  // ----- Technical Drawing -----
+  // 👇 PASTE NEW TECHNICAL DRAWING NOTE HERE
+
+  // ----- Electrical Work -----
+  // 👇 PASTE NEW ELECTRICAL WORK NOTE HERE
+
+  // ================= VOCATIONAL =================
+
+  // ----- Foods and Nutrition -----
+  // 👇 PASTE NEW FOODS AND NUTRITION NOTE HERE
+
+  // ----- Home Management -----
+  // 👇 PASTE NEW HOME MANAGEMENT NOTE HERE
+
+  // ----- Fashion Design -----
+  // 👇 PASTE NEW FASHION DESIGN NOTE HERE
+
+  // ----- Catering Craft -----
+  // 👇 PASTE NEW CATERING CRAFT NOTE HERE
+
+  // ----- Cosmetology -----
+  // 👇 PASTE NEW COSMETOLOGY NOTE HERE
+
 ];
 
 function getQ(){
