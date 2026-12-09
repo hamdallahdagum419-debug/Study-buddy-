@@ -4,62 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#070D2A">
 <link rel="apple-touch-icon" href="robot.jpg">
 <title>Study Buddy - PREVAIL ACADEMY</title>
-<link rel="stylesheet" href="style.css?v=1006">
+<link rel="stylesheet" href="style.css?v=1007">
 <style>
-.note-item{white-space:pre-line;line-height:1.8;font-size:16px;background:#fffdf2;padding:16px;border-radius:12px;word-spacing:1px}
-.note-item b{color:#111}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#fff;border-top:1px solid #eee;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:999}
-.nav-btn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;cursor:pointer;color:#6b7280;padding:4px 6px}
-.nav-btn span{font-size:11px;font-weight:600}
-.nav-btn.active{color:#111827}
-body{padding-bottom:74px}
-#welcomePage{padding-bottom:0}
-.opt-btn{width:100%;text-align:left;padding:14px;border:1px solid #ddd;border-radius:12px;background:#fff;margin-top:8px;cursor:pointer;font-size:15px}
-.opt-btn.active{border-color:#111827;background:#111827;color:#fff;font-weight:700}
+/* PREMIUM - Inline helpers only, no white overrides that break glass */
+.opt-btn{width:100%;text-align:left;padding:14px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;margin-top:8px;cursor:pointer;font-size:15px;font-weight:600}
+.opt-btn.active{border-color:#FFB800;background:linear-gradient(135deg,#FFB800,#F59E0B);color:#0A1A5C;font-weight:700}
 .chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .chip-row .opt-btn{width:auto;flex:1;text-align:center;padding:12px 8px;margin-top:0}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;background:#F9FAFB;padding:14px;border-radius:12px;margin-top:10px}
-.toggle-btn{padding:8px 14px;border-radius:20px;border:1px solid #111827;background:#fff;cursor:pointer;font-weight:700}
-.toggle-btn.on{background:#111827;color:#fff}
-.step-badge{background:#111827;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:14px;border-radius:14px;margin-top:10px}
+.toggle-btn{padding:8px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-weight:700}
+.toggle-btn.on{background:#FFB800;color:#0A1A5C;border-color:#FFB800}
+.step-badge{background:linear-gradient(135deg,#FFB800,#F59E0B);color:#0A1A5C;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:800}
+body{padding-bottom:90px}
+#welcomePage{padding-bottom:0}
+.install-btn{background:linear-gradient(135deg,#1B3AB8,#3B82F6);color:#fff;border:none;padding:13px 20px;border-radius:16px;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-top:12px;box-shadow:0 10px 20px rgba(59,130,246,.35)}
+.install-btn:active{transform:scale(.98)}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="logo">🎓 PREVAIL ACADEMY <span>SHENDAM</span></div><button class="streak-btn" onclick="showStreak()">🔥 <span id="streakVal">1</span> Day Streak</button></div>
 
-<!-- WELCOME -->
+<!-- HERO / WELCOME - PREMIUM -->
 <div class="welcome-wrap" id="welcomePage">
 <div class="welcome-top"><div class="brand"><div class="brand-logo">🎓</div><div><b>PREVAIL ACADEMY<br>SHENDAM</b><span>Pleasure After Labour.</span></div></div><div class="top-motto">Learn • Practice • <i>Excel</i></div></div>
-<div class="welcome-main"><div class="welcome-text"><span class="welcome-pill">Welcome to</span><h1>Study<br><span>Buddy</span></h1><h3>Your Personal Learning<br>Companion</h3><p>Learn smarter, practice better,<br>and excel in your studies.</p></div><img src="robot.png.png" class="robot-img" alt="Study Buddy"></div>
+<div class="welcome-main"><div class="welcome-text"><span class="welcome-pill">PREVAIL ACADEMY</span><h1>Welcome to<br><span>Study Buddy</span></h1><h3>Your Personal Learning Companion.</h3><p>Learn smarter, practice better,<br>and excel in your studies.</p>
+<button class="btn-get-started" onclick="goToDashboard()">Get Started →</button>
+<button class="btn-explore" onclick="showSection('divisionsBox'); renderDivisions('notes')">Explore Learning</button>
+</div><img src="robot.png.png" class="robot-img" alt="Study Buddy"></div>
 <div class="features"><div>📚<span>Study<br>Resources</span></div><div>📋<span>Practice<br>Quizzes</span></div><div>📈<span>Track<br>Progress</span></div><div>🏆<span>Achieve<br>More</span></div></div>
-<button class="btn" onclick="goToDashboard()">Let's Get Started →</button>
 <p class="welcome-foot">Together Towards Academic Excellence</p>
 </div>
 <button id="installBtn" class="install-btn">📲 Install App</button>
 
-<!-- HOME - WAEC NECO JAMB AS TEXT ONLY, NOT LINK -->
+<!-- HOME - CUBIC GLASS GRID -->
 <div class="card hidden" id="dashboard">
 <h1>📚 Study Buddy</h1>
-<p style="font-size:18px;font-weight:700;">Learn Smart. Pass Better.</p>
+<p style="font-size:18px;font-weight:700;color:#fff;">Learn Smart. Pass Better.</p>
 <p class="small" style="font-weight:700;letter-spacing:1px;">WAEC • NECO • JAMB</p>
 <p class="small">Notes, Topics and Quizzes arranged by Division — Science, Arts, Commercial, Technology & General.</p>
 <p><b>Best:</b> <span id="bestScore">0</span> | <b>Notes:</b> <span id="notesCount">0</span> | <b>Exam:</b> <span id="homeExamLabel">WAEC</span> | <b>Mode:</b> <span id="homeMode">Medium</span></p>
 <div>Progress<div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div><span id="progressText">0% covered</span></div>
 
-<button class="btn btn-navy" onclick="showSection('selectExamBox')">▶ Start Exams</button>
-<button class="btn" onclick="showSection('divisionsBox'); renderDivisions('notes')">📚 Browse Notes</button>
-<button class="btn-light" onclick="showSection('divisionsBox'); renderDivisions('notes')">📖 My Divisions</button>
-<button class="btn-light" onclick="showSection('settingsBox'); renderSettings()">⚙️ Settings</button>
-<button class="btn-light" onclick="showSection('myNotesBox')">📝 My Notes</button>
-<button class="btn-light" onclick="showSection('progressBox')">📈 Progress</button>
-<button class="btn-light" onclick="showSection('reviewBox')">⭐ Last Review & Weak Points</button>
-<button class="btn-light" onclick="showSection('careerCompassBox')">🧭 Career Compass - Discover Your Future</button>
+<div class="home-grid">
+  <div class="home-tile primary" onclick="showSection('selectExamBox')"><div class="tile-icon">▶</div><div class="tile-text">Start<br>Exams</div></div>
+  <div class="home-tile yellow" onclick="showSection('divisionsBox'); renderDivisions('notes')"><div class="tile-icon">📚</div><div class="tile-text">Browse<br>Notes</div></div>
+  <div class="home-tile" onclick="showSection('divisionsBox'); renderDivisions('notes')"><div class="tile-icon">📖</div><div class="tile-text">My<br>Divisions</div></div>
+  <div class="home-tile" onclick="showSection('settingsBox'); renderSettings()"><div class="tile-icon">⚙️</div><div class="tile-text">Settings</div></div>
+  <div class="home-tile" onclick="showSection('myNotesBox')"><div class="tile-icon">📝</div><div class="tile-text">My<br>Notes</div></div>
+  <div class="home-tile" onclick="showSection('progressBox')"><div class="tile-icon">📈</div><div class="tile-text">Progress</div></div>
+  <div class="home-tile wide" onclick="showSection('reviewBox')"><div class="tile-icon">⭐</div><div class="tile-text">Last Review & Weak Points</div></div>
+  <div class="home-tile wide career" onclick="showSection('careerCompassBox')"><div class="tile-icon">🧭</div><div class="tile-text">Career Compass - Discover Your Future</div></div>
+</div>
 <p class="small">Prevail Academy • Shendam • Plateau State</p>
-<div style="text-align:center;padding:16px 8px 4px;color:#6b7280;font-size:13px;line-height:1.6;border-top:1px solid #eee;margin-top:12px;">
-<b style="color:#111827;font-size:14px;">Developed by HREIS</b><br>
+<div style="text-align:center;padding:16px 8px 4px;color:#94A3B8;font-size:13px;line-height:1.6;border-top:1px solid rgba(255,255,255,.14);margin-top:12px;">
+<b style="color:#fff;font-size:14px;">Developed by HREIS</b><br>
 Hamdallah's Royal Empire Intelligence Systems<br>
 <span style="font-size:11px;opacity:.7;">© 2026 HREIS • Study Buddy</span>
 </div>
@@ -87,7 +88,7 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <button class="opt-btn" data-jamb="single" onclick="setJambMode('single')">📖 Practice Single Subject</button>
 <div id="jambTimeBox" class="hidden" style="margin-top:10px;">
   <label>Set Your Time (minutes)</label>
-  <input id="jambTime" type="number" value="120" min="30" max="180" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
+  <input id="jambTime" type="number" value="120" min="30" max="180">
 </div>
 <p style="margin-top:14px;"><b>Pick JAMB Subjects</b> <small>(English locked)</small></p>
 <div id="jambSubjects"></div>
@@ -96,7 +97,7 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <button class="btn-light" onclick="showSection('selectExamBox')">⬅ Back to Exam</button>
 </div>
 
-<!-- PAGE 2: SELECT DIVISION - BUTTONS, NO DROPDOWN -->
+<!-- PAGE 2: SELECT DIVISION -->
 <div class="card hidden" id="selectDivisionFlowBox">
 <span class="step-badge">STEP 2 OF 5</span>
 <h2>Select Division</h2>
@@ -140,16 +141,16 @@ Hamdallah's Royal Empire Intelligence Systems<br>
   <button class="opt-btn" data-timer="0" onclick="selectTimerFlow(0)">No Timer</button>
 </div>
 <label style="margin-top:12px;display:block;">Custom Time (minutes)</label>
-<input id="customTimerInput" type="number" value="30" min="5" max="180" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;" oninput="selectTimerFlow(Number(this.value))">
-<div style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:14px;">
-  <b>Summary:</b>
-  <p id="flowFinalSummary" style="margin:6px 0 0;">WAEC • Science • Biology • Medium • 30 mins</p>
+<input id="customTimerInput" type="number" value="30" min="5" max="180" oninput="selectTimerFlow(Number(this.value))">
+<div style="background:rgba(255,255,255,.95);padding:12px;border-radius:12px;margin-top:14px;color:#222;">
+  <b style="color:#0A1A5C;">Summary:</b>
+  <p id="flowFinalSummary" style="margin:6px 0 0;color:#334155;">WAEC • Science • Biology • Medium • 30 mins</p>
 </div>
 <button class="btn btn-navy" onclick="proceedToExams()">▶ Proceed to Exams</button>
 <button class="btn-light" onclick="showSection('selectDifficultyBox')">⬅ Back to Difficulty</button>
 </div>
 
-<!-- DIVISIONS - FOR NOTES -->
+<!-- DIVISIONS -->
 <div class="card hidden" id="divisionsBox">
 <h2>📖 Choose Division</h2>
 <p class="small" id="divisionsHint">Pick one division to continue.</p>
@@ -157,7 +158,7 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <button class="btn-light" onclick="backHome()">🏠 Home</button>
 </div>
 
-<!-- SUBJECTS - FOR NOTES -->
+<!-- SUBJECTS -->
 <div class="card hidden" id="subjectsBox">
 <h2 id="subjectsTitle">Subjects</h2>
 <p class="small" id="subjectsHint">Pick ONE subject. Picking a new one will replace the old one.</p>
@@ -187,7 +188,7 @@ Hamdallah's Royal Empire Intelligence Systems<br>
   <button class="opt-btn" data-exam="NECO" onclick="setExamType('NECO')">NECO</button>
   <button class="opt-btn" data-exam="JAMB" onclick="setExamType('JAMB')">JAMB</button>
 </div>
-<div id="jambModeBoxSettings" class="hidden" style="margin-top:12px;background:#F9FAFB;padding:12px;border-radius:12px;">
+<div id="jambModeBoxSettings" class="hidden" style="margin-top:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:12px;border-radius:12px;">
   <p><b>JAMB Mode</b></p>
   <button class="opt-btn" onclick="setJambMode('full')">🎯 Full - 180Q / 2hrs</button>
   <button class="opt-btn" onclick="setJambMode('flex')">⏱️ Flexible - 180Q, Set Time</button>
@@ -216,7 +217,7 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 <div class="toggle-row"><span><b>4. Show Explanation for Answers?</b><br><small>ON = show why answer is correct. OFF = only Correct / Wrong.</small></span><button class="toggle-btn on" id="explainToggle" onclick="toggleExplain()">ON</button></div>
 <div class="toggle-row"><span><b>5. Notes View</b><br><small>Page-wise or Full Length</small></span><button class="toggle-btn on" id="notesViewToggle" onclick="toggleNotesView()">Page-wise</button></div>
-<div style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:14px;">
+<div style="background:rgba(255,184,0,.14);border:1px solid rgba(255,184,0,.35);padding:12px;border-radius:12px;margin-top:14px;">
 <b>Your Current Settings:</b>
 <p id="settingsSummary" style="margin:6px 0 0;">Exam: WAEC • Mode: Medium • Subjects: 1 • Questions: 10 • Explanation: ON • Notes: Page-wise</p>
 </div>
@@ -230,21 +231,21 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <div class="card hidden" id="quizBox">
 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;">
 <button class="btn-light" style="width:auto;padding:10px 14px;" onclick="backHome()">🏠 Home</button>
-<button class="btn-light" style="width:auto;padding:10px 14px;color:#DC2626;" onclick="openQuitModal()">✕ Quit</button>
+<button class="btn-light" style="width:auto;padding:10px 14px;color:#FCA5A5;" onclick="openQuitModal()">✕ Quit</button>
 </div>
 <h2 id="quizTitle">Quiz</h2>
 <p id="quizPath" class="small"></p>
 <p class="small">Exam: <b id="quizExamLabel">WAEC</b> • Mode: <b id="quizModeLabel">Medium</b> • Questions: <b id="quizCountLabel">10</b> • Subjects: <b id="quizSubjectLabel">1</b></p>
-<p id="timerText" style="color:#DC2626;font-weight:bold"></p><p id="qCount"></p>
+<p id="timerText" style="color:#FCA5A5;font-weight:bold"></p><p id="qCount"></p>
 <div class="toggle-row"><span><b>Show Explanation:</b> <span id="quizExplainLabel">ON</span></span><button class="toggle-btn on" id="quizExplainToggle" onclick="toggleExplainFromQuiz()">ON</button></div>
-<h3 id="question"></h3>
+<h3 id="question" style="color:#fff;"></h3>
 <img id="qImage" style="width:100%;border-radius:12px;margin-top:10px;max-height:320px;object-fit:contain;display:none;" alt="Question diagram">
 <div id="options"></div>
-<div id="explainBox" class="hidden" style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:12px"><b>💡 Explanation:</b><p id="explainText"></p></div>
+<div id="explainBox" class="hidden" style="background:rgba(255,184,0,.14);border:1px solid rgba(255,184,0,.35);padding:12px;border-radius:12px;margin-top:12px"><b>💡 Explanation:</b><p id="explainText"></p></div>
 <button class="btn btn-navy hidden" id="nextBtn" onclick="nextQ()">Next ➡</button></div>
 
 <!-- RESULT -->
-<div class="card hidden" id="resultBox"><h2 id="scoreText"></h2><p id="scoreMsg"></p><p id="scoreDetail"></p><div id="weakBox" style="background:#FEF3C7;padding:14px;border-radius:12px;margin-top:10px"></div><button class="btn btn-navy" onclick="backHome()">🏠 Home</button><button class="btn" onclick="startQuiz()">🔁 Try Again</button></div>
+<div class="card hidden" id="resultBox"><h2 id="scoreText"></h2><p id="scoreMsg"></p><p id="scoreDetail"></p><div id="weakBox" style="background:rgba(255,184,0,.14);border:1px solid rgba(255,184,0,.35);padding:14px;border-radius:12px;margin-top:10px"></div><button class="btn btn-navy" onclick="backHome()">🏠 Home</button><button class="btn" onclick="startQuiz()">🔁 Try Again</button></div>
 
 <!-- MY NOTES -->
 <div class="card hidden" id="myNotesBox"><h2>📝 My Notes</h2><p class="small" id="myNotePath">Pick Division → Subject → Topic from Study Notes first.</p><label>Topic</label><input id="myNoteTopic" placeholder="e.g. Cell Division"><textarea id="myNoteText" placeholder="Write your short note..."></textarea><button class="btn" onclick="saveMyNote()">💾 Save My Note</button><div id="myNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
@@ -303,7 +304,7 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <!-- CAREER LIBRARY -->
 <div class="card hidden" id="careerLibraryBox">
 <h2>📚 Explore Careers &amp; Courses</h2>
-<input id="careerSearch" placeholder="Search e.g. Medicine, Law, Computer..." oninput="renderCareerLibrary()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
+<input id="careerSearch" placeholder="Search e.g. Medicine, Law, Computer..." oninput="renderCareerLibrary()">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;" id="careerCategoryBtns"></div>
 <div id="careerLibraryList" style="margin-top:12px;"></div>
 <button class="btn-light" onclick="showSection('careerCompassBox')">⬅ Back</button>
@@ -332,14 +333,14 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <div class="card hidden" id="careerAIBox">
 <h2>💬 Ask Career AI</h2>
 <p id="careerAIContext">Ask about any career, course or admission requirement.</p>
-<div id="careerAIChat" style="background:#f5f7fa;padding:12px;border-radius:12px;min-height:120px;margin:10px 0;"></div>
-<input id="careerAIInput" placeholder="e.g. Can I study Medicine with D7 in Physics?" onkeydown="if(event.key==='Enter'){sendCareerAIMessage();}" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
+<div id="careerAIChat" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:12px;border-radius:12px;min-height:120px;margin:10px 0;"></div>
+<input id="careerAIInput" placeholder="e.g. Can I study Medicine with D7 in Physics?" onkeydown="if(event.key==='Enter'){sendCareerAIMessage();}">
 <button class="btn" onclick="sendCareerAIMessage()">Send</button>
 <button class="btn-light" onclick="showSection('careerCompassBox')">⬅ Back</button>
 </div>
 
 <!-- QUIT MODAL -->
-<div id="quitModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000;"><div style="background:#fff;padding:20px;border-radius:16px;width:90%;max-width:320px;text-align:center;"><h3>Quit Quiz?</h3><p>Your current quiz will end.</p><div style="display:flex;gap:8px;"><button class="btn-light" style="flex:1" onclick="closeQuitModal()">Cancel</button><button class="btn" style="flex:1;background:#DC2626;" onclick="confirmQuit()">Quit</button></div></div></div>
+<div id="quitModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000;"><div style="background:#0E1A4D;border:1px solid rgba(255,255,255,.18);padding:20px;border-radius:20px;width:90%;max-width:320px;text-align:center;color:#fff;"><h3>Quit Quiz?</h3><p>Your current quiz will end.</p><div style="display:flex;gap:8px;"><button class="btn-light" style="flex:1" onclick="closeQuitModal()">Cancel</button><button class="btn" style="flex:1;background:#DC2626;" onclick="confirmQuit()">Quit</button></div></div></div>
 
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav hidden" id="bottomNav">
@@ -354,7 +355,6 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <script src="app.js?v=10"></script>
 <script src="careerData.js?v=10"></script>
 <script src="career.js?v=10"></script>
-<!-- NO admin.js - Admin separate -->
 <script>
 if(typeof startCareerDiscovery !== 'function'){ function startCareerDiscovery(){ alert('Career file not loaded. Re-upload career.js'); } }
 if(typeof nextDiscoveryStep !== 'function'){ function nextDiscoveryStep(){} }
@@ -388,10 +388,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js'); });
 }
 </script>
-<style>
-.install-btn{ background:#111827; color:#fff; border:none; padding:12px 20px; border-radius:16px; font-size:15px; font-weight:600; cursor:pointer; width:100%; margin-top:12px; }
-.install-btn:active{ transform:scale(0.98); }
-</style>
 <script>
 let deferredPrompt = null;
 const installBtn = document.getElementById('installBtn');
