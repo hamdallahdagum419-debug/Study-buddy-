@@ -1,6 +1,6 @@
-// data.js - QUESTIONS + STUDY NOTES ONLY
-// PREVAIL ACADEMY - New Categories
-// Science, Arts, Commercial, Languages, Technology, Vocational
+// data.js - QUESTIONS + STUDY NOTES ONLY - FULL BACKUP
+// PREVAIL ACADEMY - Science, Arts, Commercial, Languages, Technology, Vocational
+// NO ADMIN INSIDE
 
 let subjects = ['Biology','Chemistry','Physics','Agricultural Science','Mathematics','Further Mathematics','Literature','Government','CRS','IRS','History','French','Arabic','Accounting','Commerce','Economics','Marketing','English','Hausa','Igbo','Yoruba','Computer Studies','Technical Drawing','Electrical Work','Foods and Nutrition','Home Management','Fashion Design','Catering Craft','Cosmetology'];
 
@@ -210,125 +210,71 @@ IRS: [
 };
 
 let defaultStudyNotes = [
-  // ================= SCIENCE =================
   {cat:"Science",sub:"Biology",topic:"The Cell",text:`1. Meaning of a Cell
 
-A cell is the smallest structural and functional unit of life. This means that all living organisms are made up of cells, and cells carry out the basic activities needed to keep organisms alive.
-
-Some organisms consist of only one cell, while others are made up of millions or billions of cells.
+A cell is the smallest structural and functional unit of life.
 
 Examples:
-- Unicellular organisms: Amoeba, bacteria and Paramecium.
-- Multicellular organisms: Humans, goats, trees and fish.
+- Unicellular: Amoeba, bacteria
+- Multicellular: Humans, goats, trees
 
 2. Types of Cells
+- Prokaryotic: No true nucleus. Example: Bacteria.
+- Eukaryotic: True nucleus. Examples: Plant and animal cells.
 
-There are two major types of cells based on their structure:
-- Prokaryotic cells: These cells do not have a true nucleus. Their genetic material is found freely in the cytoplasm. Example: Bacteria.
-- Eukaryotic cells: These cells have a well-defined nucleus surrounded by a nuclear membrane. Examples: Plant and animal cells.
+3. Organelles
+1. Cell membrane: Controls movement in/out.
+2. Cytoplasm: Jelly-like, chemical activities happen here.
+3. Nucleus: Controls cell, contains DNA.
+4. Mitochondria: Produces energy. Powerhouse of cell.
+5. Vacuole: Stores water, food, waste.
+6. Cell wall: Supports plant cells.
+7. Chloroplast: Contains chlorophyll for photosynthesis.
 
-3. Structure and Functions of Cell Parts
-
-The cell contains different structures called organelles. Each organelle performs a particular function.
-1. Cell membrane: Controls the movement of substances into and out of the cell.
-2. Cytoplasm: A jelly-like substance where most chemical activities of the cell take place.
-3. Nucleus: Controls the activities of the cell and contains genetic information (DNA).
-4. Mitochondria: Produces energy through cellular respiration. It is known as the powerhouse of the cell.
-5. Vacuole: Stores water, food and waste materials.
-6. Cell wall: A rigid outer covering that supports and protects plant cells.
-7. Chloroplast: Contains chlorophyll, which absorbs sunlight for photosynthesis.
-
-4. Differences Between Plant and Animal Cells
-
-Plant cells:
-- Have a cell wall.
-- Contain chloroplasts in photosynthetic cells.
-- Usually have a large permanent vacuole.
-- Often have a regular shape.
-
-Animal cells:
-- Do not have a cell wall.
-- Do not have chloroplasts.
-- Usually have small temporary vacuoles or none.
-- Often have irregular or rounded shapes.
-
-5. Importance of Cells
-
-Cells are important because they:
-- Carry out respiration to release energy.
-- Help organisms grow and develop.
-- Remove waste products.
-- Reproduce to form new cells.
-- Perform specialised functions in living organisms.
-
-Example
-
-A human being is made up of millions of cells. Muscle cells help the body move, while red blood cells transport oxygen around the body.
+4. Plant vs Animal Cells
+Plant: Has cell wall, chloroplast, large vacuole, regular shape.
+Animal: No cell wall, no chloroplast, small vacuole, irregular shape.
 
 Quick Question
 1. What is a cell?
 2. State three differences between plant and animal cells.
-3. Which organelle is known as the powerhouse of the cell?
-4. What is the function of the nucleus?`},
+3. Which organelle is powerhouse?
+4. What is function of nucleus?`},
   {cat:"Science",sub:"Biology",topic:"Cell - Powerhouse",text:"Mitochondria is the powerhouse. It produces energy (ATP) for the cell. Nucleus controls the cell."},
-  // PASTE NEW BIOLOGY NOTE HERE
   {cat:"Science",sub:"Chemistry",topic:"Acids & Bases",text:"pH 0-6 = Acid, pH 7 = Neutral, pH 8-14 = Base. HCl is acid, NaOH is base."},
-  // PASTE NEW CHEMISTRY NOTE HERE
   {cat:"Science",sub:"Physics",topic:"Ohm's Law",text:"V = IR. V = Voltage, I = Current, R = Resistance. Power P = VI."},
-  // PASTE NEW PHYSICS NOTE HERE
   {cat:"Science",sub:"Agricultural Science",topic:"Introduction",text:"Agricultural Science is the study of farming, crops, animals and soil management."},
-  // PASTE NEW AGRICULTURAL SCIENCE NOTE HERE
   {cat:"Science",sub:"Mathematics",topic:"BODMAS",text:"Brackets, Of, Division, Multiplication, Addition, Subtraction. Always follow this order."},
-  // PASTE NEW MATHEMATICS NOTE HERE
-  // PASTE NEW FURTHER MATHEMATICS NOTE HERE
-
-  // ================= ARTS =================
-  // PASTE NEW LITERATURE NOTE HERE
   {cat:"Arts",sub:"Government",topic:"Arms of Government",text:"1. Executive - President/Governor 2. Legislature - Senate/House 3. Judiciary - Courts."},
-  // PASTE NEW GOVERNMENT NOTE HERE
-  // PASTE NEW CRS NOTE HERE
-  // PASTE NEW IRS NOTE HERE
-  // PASTE NEW HISTORY NOTE HERE
-  // PASTE NEW FRENCH (ARTS) NOTE HERE
-  // PASTE NEW ARABIC (ARTS) NOTE HERE
-
-  // ================= COMMERCIAL =================
-  // PASTE NEW ACCOUNTING NOTE HERE
-  // PASTE NEW COMMERCE NOTE HERE
   {cat:"Commercial",sub:"Economics",topic:"Demand Law",text:"When price rises, quantity demanded falls. When price falls, quantity demanded rises."},
   {cat:"Commercial",sub:"Economics",topic:"Opportunity Cost",text:"Opportunity cost is the next best alternative forgone when you make a choice."},
-  // PASTE NEW ECONOMICS NOTE HERE
-  // PASTE NEW MARKETING NOTE HERE
-
-  // ================= LANGUAGES =================
-  {cat:"Languages",sub:"English",topic:"Grammar - Concord",text:"Singular subject takes singular verb: She goes, He plays. Plural: They go, They play."},
-  // PASTE NEW ENGLISH NOTE HERE
-  // PASTE NEW HAUSA NOTE HERE
-  // PASTE NEW IGBO NOTE HERE
-  // PASTE NEW YORUBA NOTE HERE
-  // PASTE NEW FRENCH (LANGUAGES) NOTE HERE
-  // PASTE NEW ARABIC (LANGUAGES) NOTE HERE
-
-  // ================= TECHNOLOGY =================
-  // PASTE NEW COMPUTER STUDIES NOTE HERE
-  // PASTE NEW TECHNICAL DRAWING NOTE HERE
-  // PASTE NEW ELECTRICAL WORK NOTE HERE
-
-  // ================= VOCATIONAL =================
-  // PASTE NEW FOODS AND NUTRITION NOTE HERE
-  // PASTE NEW HOME MANAGEMENT NOTE HERE
-  // PASTE NEW FASHION DESIGN NOTE HERE
-  // PASTE NEW CATERING CRAFT NOTE HERE
-  // PASTE NEW COSMETOLOGY NOTE HERE
+  {cat:"Languages",sub:"English",topic:"Grammar - Concord",text:"Singular subject takes singular verb: She goes, He plays. Plural: They go, They play."}
 ];
 
-function getQ(){
-  let s = JSON.parse(localStorage.getItem('prevailQs')||'null');
-  return s || defaultQ;
+// ===== NEW - PLACE TO ADD NEW QUESTIONS PER TOPIC + DIFFICULTY =====
+let NEW_QUESTIONS = [
+  // { subject: "Biology", topic: "Cell", difficulty: "easy", q: "Your question?", o: ["A","B","C","D"], a: 0, ex: "Why A is correct" },
+];
+
+function buildDB(){
+  const divisions=[{id:1,name:"Science"},{id:2,name:"Arts"},{id:3,name:"Commercial"},{id:4,name:"Technology"},{id:5,name:"General"},{id:6,name:"Languages"},{id:7,name:"Vocational"}];
+  const subToDiv={}; Object.keys(cats).forEach(cat=>{ const div=divisions.find(d=>d.name===cat)||divisions.find(d=>d.name==="General"); cats[cat].forEach(s=>{ if(!subToDiv[s]) subToDiv[s]=div.id; }); });
+  const subjectsDB=subjects.map((name,i)=>({id:i+1,division_id:subToDiv[name]||5,name}));
+  const subNameToId={}; subjectsDB.forEach(s=>subNameToId[s.name]=s.id);
+  const topicMap={}; let topicId=1;
+  function getTopicId(subName,title){ const sid=subNameToId[subName]; if(!sid) return 1; const key=sid+"|"+title; if(!topicMap[key]) topicMap[key]={id:topicId++,subject_id:sid,title}; return topicMap[key].id; }
+  Object.keys(defaultQ).forEach(sub=>{ (defaultQ[sub]||[]).forEach(q=>getTopicId(sub,q.topic||"General")); });
+  defaultStudyNotes.forEach(n=>getTopicId(n.sub,n.topic));
+  NEW_QUESTIONS.forEach(q=>getTopicId(q.subject,q.topic));
+  const topicsDB=Object.values(topicMap);
+  const notesDB=defaultStudyNotes.map((n,i)=>{ const tid=getTopicId(n.sub,n.topic); const pages=n.text.split("\n\n").filter(p=>p.trim().length>0); return {id:i+1,topic_id:tid,title:n.topic,pages:pages.length?pages:[n.text],full_text:n.text}; });
+  const diffCycle=["easy","medium","hard"]; let qId=1; const questionsDB=[];
+  Object.keys(defaultQ).forEach(sub=>{ (defaultQ[sub]||[]).forEach((q,idx)=>{ const tid=getTopicId(sub,q.topic||"General"); questionsDB.push({id:qId++,topic_id:tid,subject:sub,topic:q.topic||"General",difficulty:diffCycle[idx%3],question:q.q,options:q.o,correct:q.a,explanation:q.ex}); }); });
+  NEW_QUESTIONS.forEach(q=>{ const tid=getTopicId(q.subject,q.topic); questionsDB.push({id:qId++,topic_id:tid,subject:q.subject,topic:q.topic,difficulty:q.difficulty||"medium",question:q.q,options:q.o,correct:q.a,explanation:q.ex}); });
+  return {divisions,subjects:subjectsDB,topics:topicsDB,notes:notesDB,questions:questionsDB};
 }
-function getStudy(){
-  let saved = JSON.parse(localStorage.getItem('prevailStudy')||'null');
-  if(saved && saved.length) return saved;
-  return defaultStudyNotes;
-}
+const DB = buildDB();
+
+function getQ(){ let s=JSON.parse(localStorage.getItem('prevailQs')||'null'); return s||defaultQ; }
+function getStudy(){ let saved=JSON.parse(localStorage.getItem('prevailStudy')||'null'); if(saved&&saved.length) return saved; return defaultStudyNotes; }
 function getMyNotes(){ return JSON.parse(localStorage.getItem('prevailMyNotes')||'[]'); }
