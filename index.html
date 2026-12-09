@@ -24,6 +24,7 @@ body{padding-bottom:74px}
 .toggle-row{display:flex;justify-content:space-between;align-items:center;background:#F9FAFB;padding:14px;border-radius:12px;margin-top:10px}
 .toggle-btn{padding:8px 14px;border-radius:20px;border:1px solid #111827;background:#fff;cursor:pointer;font-weight:700}
 .toggle-btn.on{background:#111827;color:#fff}
+.step-badge{background:#111827;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
@@ -39,15 +40,17 @@ body{padding-bottom:74px}
 </div>
 <button id="installBtn" class="install-btn">📲 Install App</button>
 
-<!-- HOME - LINKS ONLY -->
+<!-- HOME - WAEC NECO JAMB AS TEXT ONLY, NOT LINK -->
 <div class="card hidden" id="dashboard">
 <h1>📚 Study Buddy</h1>
 <p style="font-size:18px;font-weight:700;">Learn Smart. Pass Better.</p>
+<p class="small" style="font-weight:700;letter-spacing:1px;">WAEC • NECO • JAMB</p>
 <p class="small">Notes, Topics and Quizzes arranged by Division — Science, Arts, Commercial, Technology & General.</p>
-<p><b>Best:</b> <span id="bestScore">0</span> | <b>Notes:</b> <span id="notesCount">0</span> | <b>Mode:</b> <span id="homeMode">Medium</span></p>
+<p><b>Best:</b> <span id="bestScore">0</span> | <b>Notes:</b> <span id="notesCount">0</span> | <b>Exam:</b> <span id="homeExamLabel">WAEC</span> | <b>Mode:</b> <span id="homeMode">Medium</span></p>
 <div>Progress<div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div><span id="progressText">0% covered</span></div>
+
+<button class="btn btn-navy" onclick="showSection('selectExamBox')">▶ Start Exams</button>
 <button class="btn" onclick="showSection('divisionsBox'); renderDivisions('notes')">📚 Browse Notes</button>
-<button class="btn btn-navy" onclick="showSection('divisionsBox'); renderDivisions('quiz')">📝 Take Quiz</button>
 <button class="btn-light" onclick="showSection('divisionsBox'); renderDivisions('notes')">📖 My Divisions</button>
 <button class="btn-light" onclick="showSection('settingsBox'); renderSettings()">⚙️ Settings</button>
 <button class="btn-light" onclick="showSection('myNotesBox')">📝 My Notes</button>
@@ -62,7 +65,91 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 </div>
 
-<!-- DIVISIONS -->
+<!-- START EXAMS - PAGE 1: SELECT EXAM -->
+<div class="card hidden" id="selectExamBox">
+<span class="step-badge">STEP 1 OF 5</span>
+<h2>▶ Start Exams</h2>
+<p class="small">Select the exam you want to write.</p>
+<button class="opt-btn" onclick="selectExamFlow('WAEC')">WAEC</button>
+<button class="opt-btn" onclick="selectExamFlow('NECO')">NECO</button>
+<button class="opt-btn" onclick="selectExamFlow('JAMB')">JAMB</button>
+<button class="btn-light" onclick="backHome()">🏠 Home</button>
+</div>
+
+<!-- JAMB MODE - IF JAMB SELECTED -->
+<div class="card hidden" id="jambBox">
+<span class="step-badge">JAMB MODE</span>
+<h2>🎯 JAMB Mode</h2>
+<p class="small">Choose how you want to write JAMB. English is compulsory.</p>
+<button class="opt-btn" data-jamb="full" onclick="setJambMode('full')">🎯 Full JAMB Mode - Original (180Q / 2hrs)</button>
+<button class="opt-btn" data-jamb="flex" onclick="setJambMode('flex')">⏱️ Flexible JAMB - Same 180Q, Set Your Time</button>
+<button class="opt-btn" data-jamb="custom" onclick="setJambMode('custom')">🧩 Custom Combination - Pick 2-4 Subjects</button>
+<button class="opt-btn" data-jamb="single" onclick="setJambMode('single')">📖 Practice Single Subject</button>
+<div id="jambTimeBox" class="hidden" style="margin-top:10px;">
+  <label>Set Your Time (minutes)</label>
+  <input id="jambTime" type="number" value="120" min="30" max="180" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
+</div>
+<p style="margin-top:14px;"><b>Pick JAMB Subjects</b> <small>(English locked)</small></p>
+<div id="jambSubjects"></div>
+<p class="small" id="jambSubjectsHint">Pick English + 3 others = 4 subjects for Full JAMB.</p>
+<button class="btn btn-navy" onclick="goToJambDifficulty()">Continue to Difficulty →</button>
+<button class="btn-light" onclick="showSection('selectExamBox')">⬅ Back to Exam</button>
+</div>
+
+<!-- PAGE 2: SELECT DIVISION - BUTTONS, NO DROPDOWN -->
+<div class="card hidden" id="selectDivisionFlowBox">
+<span class="step-badge">STEP 2 OF 5</span>
+<h2>Select Division</h2>
+<p class="small" id="flowExamLabel">Exam: WAEC</p>
+<div id="flowDivisionsList"></div>
+<button class="btn-light" onclick="showSection('selectExamBox')">⬅ Back to Exam</button>
+</div>
+
+<!-- PAGE 3: SELECT SUBJECT -->
+<div class="card hidden" id="selectSubjectFlowBox">
+<span class="step-badge">STEP 3 OF 5</span>
+<h2>Select Subject</h2>
+<p class="small" id="flowDivisionLabel"></p>
+<p class="small">Selected: <b id="flowSelectedCount">0</b></p>
+<div id="flowSubjectsList"></div>
+<button class="btn btn-navy" onclick="goToDifficultyFlow()">Continue to Difficulty →</button>
+<button class="btn-light" onclick="showSection('selectDivisionFlowBox')">⬅ Back to Division</button>
+</div>
+
+<!-- PAGE 4: SELECT DIFFICULTY -->
+<div class="card hidden" id="selectDifficultyBox">
+<span class="step-badge">STEP 4 OF 5</span>
+<h2>Select Difficulty</h2>
+<p class="small" id="flowSubjectLabel"></p>
+<button class="opt-btn" data-diff="easy" onclick="selectDifficultyFlow('easy')">Easy - Simple questions</button>
+<button class="opt-btn active" data-diff="medium" onclick="selectDifficultyFlow('medium')">Medium - Normal</button>
+<button class="opt-btn" data-diff="hard" onclick="selectDifficultyFlow('hard')">Hard - Challenging</button>
+<button class="btn btn-navy" onclick="goToTimerFlow()">Continue to Timer →</button>
+<button class="btn-light" onclick="showSection('selectSubjectFlowBox')">⬅ Back to Subject</button>
+</div>
+
+<!-- PAGE 5: SELECT TIMER + PROCEED -->
+<div class="card hidden" id="selectTimerBox">
+<span class="step-badge">STEP 5 OF 5</span>
+<h2>Select Timer</h2>
+<p class="small" id="flowSummary"></p>
+<div class="chip-row">
+  <button class="opt-btn" data-timer="10" onclick="selectTimerFlow(10)">10 mins</button>
+  <button class="opt-btn" data-timer="20" onclick="selectTimerFlow(20)">20 mins</button>
+  <button class="opt-btn active" data-timer="30" onclick="selectTimerFlow(30)">30 mins</button>
+  <button class="opt-btn" data-timer="0" onclick="selectTimerFlow(0)">No Timer</button>
+</div>
+<label style="margin-top:12px;display:block;">Custom Time (minutes)</label>
+<input id="customTimerInput" type="number" value="30" min="5" max="180" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;" oninput="selectTimerFlow(Number(this.value))">
+<div style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:14px;">
+  <b>Summary:</b>
+  <p id="flowFinalSummary" style="margin:6px 0 0;">WAEC • Science • Biology • Medium • 30 mins</p>
+</div>
+<button class="btn btn-navy" onclick="proceedToExams()">▶ Proceed to Exams</button>
+<button class="btn-light" onclick="showSection('selectDifficultyBox')">⬅ Back to Difficulty</button>
+</div>
+
+<!-- DIVISIONS - FOR NOTES -->
 <div class="card hidden" id="divisionsBox">
 <h2>📖 Choose Division</h2>
 <p class="small" id="divisionsHint">Pick one division to continue.</p>
@@ -70,7 +157,7 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <button class="btn-light" onclick="backHome()">🏠 Home</button>
 </div>
 
-<!-- SUBJECTS -->
+<!-- SUBJECTS - FOR NOTES -->
 <div class="card hidden" id="subjectsBox">
 <h2 id="subjectsTitle">Subjects</h2>
 <p class="small" id="subjectsHint">Pick ONE subject. Picking a new one will replace the old one.</p>
@@ -90,54 +177,51 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <button class="btn-light" onclick="backHome()">🏠 Home</button>
 </div>
 
-<!-- SETTINGS - NEW FIXED VERSION -->
+<!-- SETTINGS -->
 <div class="card hidden" id="settingsBox">
 <h2>⚙️ Settings</h2>
 <p class="small">Choose your preferences. You can restore default anytime.</p>
-
-<!-- MODE -->
-<p><b>1. Mode / Difficulty</b></p>
-<div class="chip-row" id="modeBtns">
-  <button class="opt-btn" data-mode="easy" onclick="setMode('easy',this)">Easy</button>
-  <button class="opt-btn active" data-mode="medium" onclick="setMode('medium',this)">Medium</button>
-  <button class="opt-btn" data-mode="hard" onclick="setMode('hard',this)">Hard</button>
+<p><b>0. Exam Type</b></p>
+<div class="chip-row" id="examTypeBtns">
+  <button class="opt-btn active" data-exam="WAEC" onclick="setExamType('WAEC')">WAEC</button>
+  <button class="opt-btn" data-exam="NECO" onclick="setExamType('NECO')">NECO</button>
+  <button class="opt-btn" data-exam="JAMB" onclick="setExamType('JAMB')">JAMB</button>
 </div>
-<p class="small">Easy = simple questions, Medium = normal, Hard = challenging.</p>
-
-<!-- NUMBER OF SUBJECTS -->
+<div id="jambModeBoxSettings" class="hidden" style="margin-top:12px;background:#F9FAFB;padding:12px;border-radius:12px;">
+  <p><b>JAMB Mode</b></p>
+  <button class="opt-btn" onclick="setJambMode('full')">🎯 Full - 180Q / 2hrs</button>
+  <button class="opt-btn" onclick="setJambMode('flex')">⏱️ Flexible - 180Q, Set Time</button>
+  <button class="opt-btn" onclick="setJambMode('custom')">🧩 Custom - Pick 2-4 Subjects</button>
+  <button class="opt-btn" onclick="setJambMode('single')">📖 Single Subject</button>
+</div>
+<p style="margin-top:14px;"><b>1. Mode / Difficulty</b></p>
+<div class="chip-row" id="modeBtns">
+  <button class="opt-btn" data-mode="easy" onclick="setMode('easy')">Easy</button>
+  <button class="opt-btn active" data-mode="medium" onclick="setMode('medium')">Medium</button>
+  <button class="opt-btn" data-mode="hard" onclick="setMode('hard')">Hard</button>
+</div>
 <p style="margin-top:14px;"><b>2. Number of Subjects</b></p>
 <div class="chip-row" id="subjectCountBtns">
-  <button class="opt-btn active" data-count="1" onclick="setSubjectCount(1,this)">1 Subject</button>
-  <button class="opt-btn" data-count="2" onclick="setSubjectCount(2,this)">2</button>
-  <button class="opt-btn" data-count="3" onclick="setSubjectCount(3,this)">3</button>
-  <button class="opt-btn" data-count="4" onclick="setSubjectCount(4,this)">4</button>
+  <button class="opt-btn active" data-count="1" onclick="setSubjectCount(1)">1 Subject</button>
+  <button class="opt-btn" data-count="2" onclick="setSubjectCount(2)">2</button>
+  <button class="opt-btn" data-count="3" onclick="setSubjectCount(3)">3</button>
+  <button class="opt-btn" data-count="4" onclick="setSubjectCount(4)">4</button>
 </div>
-<p class="small">If 1: picking new subject replaces old one. If 2+: you can pick many subjects up to that number.</p>
-
-<!-- NUMBER OF QUESTIONS -->
 <p style="margin-top:14px;"><b>3. Number of Questions</b></p>
 <div class="chip-row" id="questionCountBtns">
-  <button class="opt-btn" data-q="5" onclick="setQuestionCount(5,this)">5</button>
-  <button class="opt-btn active" data-q="10" onclick="setQuestionCount(10,this)">10</button>
-  <button class="opt-btn" data-q="20" onclick="setQuestionCount(20,this)">20</button>
-  <button class="opt-btn" data-q="all" onclick="setQuestionCount('all',this)">All</button>
+  <button class="opt-btn" data-q="5" onclick="setQuestionCount(5)">5</button>
+  <button class="opt-btn active" data-q="10" onclick="setQuestionCount(10)">10</button>
+  <button class="opt-btn" data-q="20" onclick="setQuestionCount(20)">20</button>
+  <button class="opt-btn" data-q="all" onclick="setQuestionCount('all')">All</button>
 </div>
-<p class="small">How many questions per Topic in Quiz.</p>
-
-<!-- EXPLANATION -->
 <div class="toggle-row"><span><b>4. Show Explanation for Answers?</b><br><small>ON = show why answer is correct. OFF = only Correct / Wrong.</small></span><button class="toggle-btn on" id="explainToggle" onclick="toggleExplain()">ON</button></div>
-
-<!-- NOTES VIEW -->
 <div class="toggle-row"><span><b>5. Notes View</b><br><small>Page-wise or Full Length</small></span><button class="toggle-btn on" id="notesViewToggle" onclick="toggleNotesView()">Page-wise</button></div>
-
-<!-- CURRENT SUMMARY -->
 <div style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:14px;">
 <b>Your Current Settings:</b>
-<p id="settingsSummary" style="margin:6px 0 0;">Mode: Medium • Subjects: 1 • Questions: 10 • Explanation: ON • Notes: Page-wise</p>
+<p id="settingsSummary" style="margin:6px 0 0;">Exam: WAEC • Mode: Medium • Subjects: 1 • Questions: 10 • Explanation: ON • Notes: Page-wise</p>
 </div>
-
 <button class="btn" style="margin-top:16px;" onclick="resetToDefault()">↺ Restore Default Settings</button>
-<p class="small" style="text-align:center;">Default: Medium • 1 Subject • 10 Questions • Explanation ON • Page-wise</p>
+<p class="small" style="text-align:center;">Default: WAEC • Medium • 1 Subject • 10 Questions • Explanation ON • Page-wise</p>
 <button class="btn-light" onclick="backHome()">🏠 Home</button>
 <p class="small">Prevail Academy • Shendam • Plateau State</p>
 </div>
@@ -150,7 +234,7 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 <h2 id="quizTitle">Quiz</h2>
 <p id="quizPath" class="small"></p>
-<p class="small">Mode: <b id="quizModeLabel">Medium</b> • Questions: <b id="quizCountLabel">10</b> • Subjects: <b id="quizSubjectLabel">1</b></p>
+<p class="small">Exam: <b id="quizExamLabel">WAEC</b> • Mode: <b id="quizModeLabel">Medium</b> • Questions: <b id="quizCountLabel">10</b> • Subjects: <b id="quizSubjectLabel">1</b></p>
 <p id="timerText" style="color:#DC2626;font-weight:bold"></p><p id="qCount"></p>
 <div class="toggle-row"><span><b>Show Explanation:</b> <span id="quizExplainLabel">ON</span></span><button class="toggle-btn on" id="quizExplainToggle" onclick="toggleExplainFromQuiz()">ON</button></div>
 <h3 id="question"></h3>
@@ -254,47 +338,6 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <button class="btn-light" onclick="showSection('careerCompassBox')">⬅ Back</button>
 </div>
 
-<!-- ADMIN -->
-<div id="adminBox" class="card hidden">
-  <h2>Admin Panel</h2>
-  <p class="small" style="text-align:left;margin:0;">Manage questions and study notes. Only admin can see this.</p>
-  <p id="adminQCount" style="font-weight:bold;margin-top:14px;">Total Questions: 0</p>
-  <div style="display:flex;gap:8px;margin:10px 0;">
-    <button class="btn-light" style="flex:1;" onclick="adminChangePassword()">Change Password</button>
-    <button class="btn-light" style="flex:1;background:#FEE2E2;color:#991B1B;" onclick="adminLogout()">Logout</button>
-  </div>
-  <h3 style="margin-top:20px;">Add Question</h3>
-  <label>Subject</label><input id="adminSub" placeholder="e.g. Biology">
-  <label>Topic</label><input id="adminTopic" placeholder="e.g. Cell, Nutrition, Algebra">
-  <label>Difficulty - For data.js</label>
-  <div class="chip-row"><button class="opt-btn" data-diff="easy" onclick="setAdminDifficulty('easy',this)">Easy</button><button class="opt-btn active" data-diff="medium" onclick="setAdminDifficulty('medium',this)">Medium</button><button class="opt-btn" data-diff="hard" onclick="setAdminDifficulty('hard',this)">Hard</button></div>
-  <input type="hidden" id="adminDifficulty" value="medium">
-  <label>Question</label><textarea id="adminQ" rows="2" placeholder="Type question here"></textarea>
-  <label>Option A</label><input id="adminO1" placeholder="Option A">
-  <label>Option B</label><input id="adminO2" placeholder="Option B">
-  <label>Option C</label><input id="adminO3" placeholder="Option C">
-  <label>Option D</label><input id="adminO4" placeholder="Option D">
-  <label>Correct Answer</label>
-  <div style="display:flex;gap:8px;"><button class="opt-btn" onclick="setAdminCorrect(0,this)">A</button><button class="opt-btn" onclick="setAdminCorrect(1,this)">B</button><button class="opt-btn" onclick="setAdminCorrect(2,this)">C</button><button class="opt-btn" onclick="setAdminCorrect(3,this)">D</button></div>
-  <input type="hidden" id="adminCorrect" value="0">
-  <label>Explanation</label><textarea id="adminEx" rows="2" placeholder="Why is this answer correct?"></textarea>
-  <button class="btn" onclick="adminAddQuestion()">Add Question</button>
-  <h3 style="margin-top:20px;">Questions (Latest 20)</h3><div id="adminQList"></div>
-  <hr style="margin:24px 0;border:none;border-top:1px solid #E5E7EB;">
-  <h3>Add Study Note</h3>
-  <label>Category</label><div id="adminNoteCatBtns" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
-  <label>Subject</label><input id="adminNoteSub" placeholder="e.g. Biology">
-  <label>Topic</label><input id="adminNoteTopic" placeholder="e.g. The Cell">
-  <label>Note Text</label><textarea id="adminNoteText" rows="6" placeholder="Type the full note here. Use line breaks for each point."></textarea>
-  <button class="btn btn-navy" onclick="adminAddNote()">Add Study Note</button>
-  <h3 style="margin-top:20px;">Study Notes (Latest 20)</h3><div id="adminNoteList"></div>
-  <hr style="margin:24px 0;border:none;border-top:1px solid #E5E7EB;">
-  <h3 style="color:#991B1B;">Danger Zone</h3>
-  <button class="btn-light" style="background:#FEE2E2;color:#991B1B;" onclick="adminClearNotes()">Clear Custom Study Notes</button>
-  <button class="btn-light" style="background:#FEE2E2;color:#991B1B;" onclick="adminResetAll()">Reset All Data</button>
-  <button class="btn-light" onclick="backHome()">Back Home</button>
-</div>
-
 <!-- QUIT MODAL -->
 <div id="quitModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000;"><div style="background:#fff;padding:20px;border-radius:16px;width:90%;max-width:320px;text-align:center;"><h3>Quit Quiz?</h3><p>Your current quiz will end.</p><div style="display:flex;gap:8px;"><button class="btn-light" style="flex:1" onclick="closeQuitModal()">Cancel</button><button class="btn" style="flex:1;background:#DC2626;" onclick="confirmQuit()">Quit</button></div></div></div>
 
@@ -302,19 +345,17 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <nav class="bottom-nav hidden" id="bottomNav">
 <button class="nav-btn active" data-nav="home" onclick="navGo('home')">🏠<span>Home</span></button>
 <button class="nav-btn" data-nav="notes" onclick="navGo('notes')">📚<span>Notes</span></button>
-<button class="nav-btn" data-nav="quiz" onclick="navGo('quiz')">📋<span>Quiz</span></button>
+<button class="nav-btn" data-nav="exams" onclick="navGo('exams')">▶<span>Exams</span></button>
 <button class="nav-btn" data-nav="career" onclick="navGo('career')">🧭<span>Career</span></button>
 <button class="nav-btn" data-nav="settings" onclick="navGo('settings')">⚙️<span>Settings</span></button>
 </nav>
 
-<script src="data.js?v=7"></script>
-<script src="app.js?v=7"></script>
-<script src="careerData.js?v=7"></script>
-<script src="career.js?v=7"></script>
-<script src="admin.js?v=7"></script>
+<script src="data.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="careerData.js?v=10"></script>
+<script src="career.js?v=10"></script>
+<!-- NO admin.js - Admin separate -->
 <script>
-if(typeof checkAdmin !== 'function'){ function checkAdmin(){} }
-if(typeof adminLogin !== 'function'){ function adminLogin(){ alert('Admin not loaded. Re-upload admin.js'); } }
 if(typeof startCareerDiscovery !== 'function'){ function startCareerDiscovery(){ alert('Career file not loaded. Re-upload career.js'); } }
 if(typeof nextDiscoveryStep !== 'function'){ function nextDiscoveryStep(){} }
 if(typeof renderCareerLibrary !== 'function'){ function renderCareerLibrary(){} }
@@ -329,7 +370,7 @@ function showBottomNav(show){ var n=document.getElementById('bottomNav'); if(n) 
 function navGo(where){
   if(where==='home'){ backHome(); setNavActive('home'); return; }
   if(where==='notes'){ setNavActive('notes'); showSection('divisionsBox'); if(typeof renderDivisions==='function') renderDivisions('notes'); return; }
-  if(where==='quiz'){ setNavActive('quiz'); showSection('divisionsBox'); if(typeof renderDivisions==='function') renderDivisions('quiz'); return; }
+  if(where==='exams'){ setNavActive('exams'); showSection('selectExamBox'); return; }
   if(where==='career'){ setNavActive('career'); showSection('careerCompassBox'); return; }
   if(where==='settings'){ setNavActive('settings'); showSection('settingsBox'); if(typeof renderSettings==='function') renderSettings(); return; }
 }
