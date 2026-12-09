@@ -6,10 +6,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#111827">
 <link rel="apple-touch-icon" href="robot.jpg">
-  <title>Study Buddy - PREVAIL ACADEMY</title>
+<title>Study Buddy - PREVAIL ACADEMY</title>
 <link rel="stylesheet" href="style.css">
 <style>
-/* PREVAIL - Refined: readability + bottom nav - colours unchanged */
 .note-item{white-space:pre-line;line-height:1.8;font-size:16px;background:#fffdf2;padding:16px;border-radius:12px;word-spacing:1px}
 .note-item b{color:#111}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#fff;border-top:1px solid #eee;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:999}
@@ -18,12 +17,19 @@
 .nav-btn.active{color:#111827}
 body{padding-bottom:74px}
 #welcomePage{padding-bottom:0}
+.opt-btn{width:100%;text-align:left;padding:14px;border:1px solid #ddd;border-radius:12px;background:#fff;margin-top:8px;cursor:pointer;font-size:15px}
+.opt-btn.active{border-color:#111827;background:#111827;color:#fff;font-weight:700}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip-row .opt-btn{width:auto;flex:1;text-align:center;padding:12px 8px;margin-top:0}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;background:#F9FAFB;padding:14px;border-radius:12px;margin-top:10px}
+.toggle-btn{padding:8px 14px;border-radius:20px;border:1px solid #111827;background:#fff;cursor:pointer;font-weight:700}
+.toggle-btn.on{background:#111827;color:#fff}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="logo">🎓 PREVAIL ACADEMY <span>SHENDAM</span></div><button class="streak-btn" onclick="showStreak()">🔥 <span id="streakVal">1</span> Day Streak</button></div>
 
-<!-- WELCOME - KEPT, NO REGISTER -->
+<!-- WELCOME -->
 <div class="welcome-wrap" id="welcomePage">
 <div class="welcome-top"><div class="brand"><div class="brand-logo">🎓</div><div><b>PREVAIL ACADEMY<br>SHENDAM</b><span>Pleasure After Labour.</span></div></div><div class="top-motto">Learn • Practice • <i>Excel</i></div></div>
 <div class="welcome-main"><div class="welcome-text"><span class="welcome-pill">Welcome to</span><h1>Study<br><span>Buddy</span></h1><h3>Your Personal Learning<br>Companion</h3><p>Learn smarter, practice better,<br>and excel in your studies.</p></div><img src="robot.png.png" class="robot-img" alt="Study Buddy"></div>
@@ -31,30 +37,20 @@ body{padding-bottom:74px}
 <button class="btn" onclick="goToDashboard()">Let's Get Started →</button>
 <p class="welcome-foot">Together Towards Academic Excellence</p>
 </div>
-  <button id="installBtn" class="install-btn">
-  📲 Install App
-</button>
+<button id="installBtn" class="install-btn">📲 Install App</button>
 
-<!-- DASHBOARD = HOME -->
+<!-- HOME - LINKS ONLY -->
 <div class="card hidden" id="dashboard">
-<h1>📚 Study Buddy</h1><p>SS3 WAEC / NECO / JAMB Prep</p>
-<p><b>Best:</b> <span id="bestScore">0</span> | <b>Notes:</b> <span id="notesCount">0</span></p>
+<h1>📚 Study Buddy</h1>
+<p style="font-size:18px;font-weight:700;">Learn Smart. Pass Better.</p>
+<p class="small">Notes, Topics and Quizzes arranged by Division — Science, Arts, Commercial, Technology & General.</p>
+<p><b>Best:</b> <span id="bestScore">0</span> | <b>Notes:</b> <span id="notesCount">0</span> | <b>Mode:</b> <span id="homeMode">Medium</span></p>
 <div>Progress<div class="progress-bg"><div class="progress-fill" id="progressFill"></div></div><span id="progressText">0% covered</span></div>
-<label>1. Pick Your Exam</label><div class="exams"><button class="exam-btn active" onclick="pickExam('WAEC',this)">WAEC</button><button class="exam-btn" onclick="pickExam('NECO',this)">NECO</button><button class="exam-btn" onclick="pickExam('JAMB',this)">JAMB</button></div>
-<div id="waecNecoArea"><label>2. Pick Subjects (you can pick many)</label><div class="subjects" id="subjectList"></div></div>
-<div id="jambArea" class="hidden"><label>2. JAMB Mode</label><button class="cat-btn" onclick="setJambMode('full')">🎯 Full JAMB Mode - Original (180Q / 2hrs)</button><button class="cat-btn" onclick="setJambMode('flex')">⏱️ Flexible JAMB - Same 180Q, Set Your Time</button><button class="cat-btn" onclick="setJambMode('custom')">🧩 Custom Combination - Pick 2-4 Subjects</button><button class="cat-btn" onclick="setJambMode('single')">📖 Practice Single Subject</button><div id="jambTimeBox" class="hidden"><label>Set Your Time (minutes)</label><input id="jambTime" type="number" value="120" min="30" max="180"></div><label>Pick JAMB Subjects</label><div class="subjects" id="jambSubjects"></div></div>
-<label>3. Number of Questions</label>
-<select id="questionCount" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;">
-<option value="5">5 Questions</option>
-<option value="10" selected>10 Questions</option>
-<option value="20">20 Questions</option>
-<option value="50">50 Questions</option>
-<option value="all">All Questions</option>
-</select>
-<p class="small" style="margin-top:4px;">Questions are shuffled every time you start a quiz.</p>
-<button class="btn" onclick="startQuiz()">▶ Start Quiz</button>
+<button class="btn" onclick="showSection('divisionsBox'); renderDivisions('notes')">📚 Browse Notes</button>
+<button class="btn btn-navy" onclick="showSection('divisionsBox'); renderDivisions('quiz')">📝 Take Quiz</button>
+<button class="btn-light" onclick="showSection('divisionsBox'); renderDivisions('notes')">📖 My Divisions</button>
+<button class="btn-light" onclick="showSection('settingsBox'); renderSettings()">⚙️ Settings</button>
 <button class="btn-light" onclick="showSection('myNotesBox')">📝 My Notes</button>
-<button class="btn-light" onclick="showSection('studyNotesBox')">📚 Study Notes</button>
 <button class="btn-light" onclick="showSection('progressBox')">📈 Progress</button>
 <button class="btn-light" onclick="showSection('reviewBox')">⭐ Last Review & Weak Points</button>
 <button class="btn-light" onclick="showSection('careerCompassBox')">🧭 Career Compass - Discover Your Future</button>
@@ -66,31 +62,126 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 </div>
 
+<!-- DIVISIONS -->
+<div class="card hidden" id="divisionsBox">
+<h2>📖 Choose Division</h2>
+<p class="small" id="divisionsHint">Pick one division to continue.</p>
+<div id="divisionsList"></div>
+<button class="btn-light" onclick="backHome()">🏠 Home</button>
+</div>
+
+<!-- SUBJECTS -->
+<div class="card hidden" id="subjectsBox">
+<h2 id="subjectsTitle">Subjects</h2>
+<p class="small" id="subjectsHint">Pick ONE subject. Picking a new one will replace the old one.</p>
+<p class="small">Selected: <b id="selectedSubjectsCount">0</b> / <span id="maxSubjectsCount">1</span></p>
+<div id="subjectsList"></div>
+<button class="btn btn-navy" id="subjectsContinueBtn" onclick="goToTopicsFromSubjects()">Continue →</button>
+<button class="btn-light" onclick="showSection('divisionsBox')">⬅ Back to Divisions</button>
+<button class="btn-light" onclick="backHome()">🏠 Home</button>
+</div>
+
+<!-- TOPICS -->
+<div class="card hidden" id="topicsBox">
+<h2 id="topicsTitle">Topics</h2>
+<p class="small" id="topicsPath"></p>
+<div id="topicsList"></div>
+<button class="btn-light" onclick="showSection('subjectsBox')">⬅ Back to Subjects</button>
+<button class="btn-light" onclick="backHome()">🏠 Home</button>
+</div>
+
+<!-- SETTINGS - NEW FIXED VERSION -->
+<div class="card hidden" id="settingsBox">
+<h2>⚙️ Settings</h2>
+<p class="small">Choose your preferences. You can restore default anytime.</p>
+
+<!-- MODE -->
+<p><b>1. Mode / Difficulty</b></p>
+<div class="chip-row" id="modeBtns">
+  <button class="opt-btn" data-mode="easy" onclick="setMode('easy',this)">Easy</button>
+  <button class="opt-btn active" data-mode="medium" onclick="setMode('medium',this)">Medium</button>
+  <button class="opt-btn" data-mode="hard" onclick="setMode('hard',this)">Hard</button>
+</div>
+<p class="small">Easy = simple questions, Medium = normal, Hard = challenging.</p>
+
+<!-- NUMBER OF SUBJECTS -->
+<p style="margin-top:14px;"><b>2. Number of Subjects</b></p>
+<div class="chip-row" id="subjectCountBtns">
+  <button class="opt-btn active" data-count="1" onclick="setSubjectCount(1,this)">1 Subject</button>
+  <button class="opt-btn" data-count="2" onclick="setSubjectCount(2,this)">2</button>
+  <button class="opt-btn" data-count="3" onclick="setSubjectCount(3,this)">3</button>
+  <button class="opt-btn" data-count="4" onclick="setSubjectCount(4,this)">4</button>
+</div>
+<p class="small">If 1: picking new subject replaces old one. If 2+: you can pick many subjects up to that number.</p>
+
+<!-- NUMBER OF QUESTIONS -->
+<p style="margin-top:14px;"><b>3. Number of Questions</b></p>
+<div class="chip-row" id="questionCountBtns">
+  <button class="opt-btn" data-q="5" onclick="setQuestionCount(5,this)">5</button>
+  <button class="opt-btn active" data-q="10" onclick="setQuestionCount(10,this)">10</button>
+  <button class="opt-btn" data-q="20" onclick="setQuestionCount(20,this)">20</button>
+  <button class="opt-btn" data-q="all" onclick="setQuestionCount('all',this)">All</button>
+</div>
+<p class="small">How many questions per Topic in Quiz.</p>
+
+<!-- EXPLANATION -->
+<div class="toggle-row"><span><b>4. Show Explanation for Answers?</b><br><small>ON = show why answer is correct. OFF = only Correct / Wrong.</small></span><button class="toggle-btn on" id="explainToggle" onclick="toggleExplain()">ON</button></div>
+
+<!-- NOTES VIEW -->
+<div class="toggle-row"><span><b>5. Notes View</b><br><small>Page-wise or Full Length</small></span><button class="toggle-btn on" id="notesViewToggle" onclick="toggleNotesView()">Page-wise</button></div>
+
+<!-- CURRENT SUMMARY -->
+<div style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:14px;">
+<b>Your Current Settings:</b>
+<p id="settingsSummary" style="margin:6px 0 0;">Mode: Medium • Subjects: 1 • Questions: 10 • Explanation: ON • Notes: Page-wise</p>
+</div>
+
+<button class="btn" style="margin-top:16px;" onclick="resetToDefault()">↺ Restore Default Settings</button>
+<p class="small" style="text-align:center;">Default: Medium • 1 Subject • 10 Questions • Explanation ON • Page-wise</p>
+<button class="btn-light" onclick="backHome()">🏠 Home</button>
+<p class="small">Prevail Academy • Shendam • Plateau State</p>
+</div>
+
 <!-- QUIZ -->
 <div class="card hidden" id="quizBox">
 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;">
 <button class="btn-light" style="width:auto;padding:10px 14px;" onclick="backHome()">🏠 Home</button>
 <button class="btn-light" style="width:auto;padding:10px 14px;color:#DC2626;" onclick="openQuitModal()">✕ Quit</button>
 </div>
-<h2 id="quizTitle">Quiz</h2><p id="timerText" style="color:#DC2626;font-weight:bold"></p><p id="qCount"></p>
+<h2 id="quizTitle">Quiz</h2>
+<p id="quizPath" class="small"></p>
+<p class="small">Mode: <b id="quizModeLabel">Medium</b> • Questions: <b id="quizCountLabel">10</b> • Subjects: <b id="quizSubjectLabel">1</b></p>
+<p id="timerText" style="color:#DC2626;font-weight:bold"></p><p id="qCount"></p>
+<div class="toggle-row"><span><b>Show Explanation:</b> <span id="quizExplainLabel">ON</span></span><button class="toggle-btn on" id="quizExplainToggle" onclick="toggleExplainFromQuiz()">ON</button></div>
 <h3 id="question"></h3>
 <img id="qImage" style="width:100%;border-radius:12px;margin-top:10px;max-height:320px;object-fit:contain;display:none;" alt="Question diagram">
-<div id="options"></div><div id="explainBox" class="hidden" style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:12px"><b>💡 Explanation:</b><p id="explainText"></p></div><button class="btn btn-navy hidden" id="nextBtn" onclick="nextQ()">Next ➡</button></div>
+<div id="options"></div>
+<div id="explainBox" class="hidden" style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:12px"><b>💡 Explanation:</b><p id="explainText"></p></div>
+<button class="btn btn-navy hidden" id="nextBtn" onclick="nextQ()">Next ➡</button></div>
 
 <!-- RESULT -->
 <div class="card hidden" id="resultBox"><h2 id="scoreText"></h2><p id="scoreMsg"></p><p id="scoreDetail"></p><div id="weakBox" style="background:#FEF3C7;padding:14px;border-radius:12px;margin-top:10px"></div><button class="btn btn-navy" onclick="backHome()">🏠 Home</button><button class="btn" onclick="startQuiz()">🔁 Try Again</button></div>
 
 <!-- MY NOTES -->
-<div class="card hidden" id="myNotesBox"><h2>📝 My Notes</h2><label>Subject</label><select id="myNoteSubject"></select><label>Topic</label><input id="myNoteTopic" placeholder="e.g. Cell Division"><textarea id="myNoteText" placeholder="Write your short note..."></textarea><button class="btn" onclick="saveMyNote()">💾 Save My Note</button><div id="myNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
+<div class="card hidden" id="myNotesBox"><h2>📝 My Notes</h2><p class="small" id="myNotePath">Pick Division → Subject → Topic from Study Notes first.</p><label>Topic</label><input id="myNoteTopic" placeholder="e.g. Cell Division"><textarea id="myNoteText" placeholder="Write your short note..."></textarea><button class="btn" onclick="saveMyNote()">💾 Save My Note</button><div id="myNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
-<!-- STUDY NOTES - NEW CATEGORIES -->
-<div class="card hidden" id="studyNotesBox"><h2>📚 Study Notes</h2><label>Category</label><select id="studyCat" onchange="renderStudyNotes()"><option>Science</option><option>Arts</option><option>Commercial</option><option>Languages</option><option>Technology</option><option>Vocational</option></select><label>Subject</label><select id="studySub" onchange="renderStudyNotes()"></select><div id="studyNotesList"></div><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
+<!-- STUDY NOTES -->
+<div class="card hidden" id="studyNotesBox">
+<h2>📚 Study Notes</h2>
+<p class="small" id="studyNotesPath"></p>
+<div class="toggle-row"><span><b>View:</b> <span id="studyNotesViewLabel">Page-wise</span></span><button class="toggle-btn on" id="studyNotesViewBtn" onclick="toggleNotesView()">Page-wise</button></div>
+<div id="studyNotesList"></div>
+<div id="studyNotesPager" style="display:flex;gap:8px;margin-top:12px;"><button class="btn-light" onclick="prevNotePage()">⬅ Prev</button><span id="notePageIndicator" style="flex:1;text-align:center;padding:12px;font-weight:700;">Page 1 of 1</span><button class="btn-light" onclick="nextNotePage()">Next ➡</button></div>
+<button class="btn" onclick="startQuizForCurrentTopic()">📝 Take Quiz for this Topic</button>
+<button class="btn-light" onclick="showSection('topicsBox')">⬅ Back to Topics</button>
+<button class="btn-light" onclick="backHome()">🏠 Home</button>
+</div>
 
-<!-- PROGRESS - NEW, SEPARATE FROM REVIEW -->
+<!-- PROGRESS -->
 <div class="card hidden" id="progressBox"><h2>📈 Progress</h2><p><b>Best Score:</b> <span id="bestScore2">0</span></p><p><b>My Notes:</b> <span id="notesCount2">0</span></p><p><b>Streak:</b> 🔥 <span id="streakVal2">1</span> Day</p><div>Coverage<div class="progress-bg"><div class="progress-fill" id="progressFill2"></div></div><span id="progressText2">0% covered</span></div><p class="small">Progress grows as you attempt more questions.</p><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
-<!-- REVIEW - LAST REVIEW + WEAK POINTS -->
-<div class="card hidden" id="reviewBox"><h2>⭐ Last Review</h2><p id="reviewText">No quiz yet.</p><div id="weakReview"></div><button class="btn" onclick="showSection('studyNotesBox')">📚 Go to Study Notes to Revise</button><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
+<!-- REVIEW -->
+<div class="card hidden" id="reviewBox"><h2>⭐ Last Review</h2><p id="reviewText">No quiz yet.</p><div id="weakReview"></div><button class="btn" onclick="showSection('divisionsBox'); renderDivisions('notes')">📚 Go to Study Notes to Revise</button><button class="btn-light" onclick="backHome()">🏠 Home</button></div>
 
 <!-- CAREER COMPASS HOME -->
 <div class="card hidden" id="careerCompassBox">
@@ -107,7 +198,7 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <p class="small">Prevail Academy • Shendam • Plateau State</p>
 </div>
 
-<!-- CAREER DISCOVERY - 4 STEPS -->
+<!-- CAREER DISCOVERY -->
 <div class="card hidden" id="careerDiscoveryBox">
 <h2>🔍 Discover My Career</h2>
 <p id="discoveryStepText">Step 1 of 4: Favourite Subjects</p>
@@ -129,16 +220,7 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <div class="card hidden" id="careerLibraryBox">
 <h2>📚 Explore Careers &amp; Courses</h2>
 <input id="careerSearch" placeholder="Search e.g. Medicine, Law, Computer..." oninput="renderCareerLibrary()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
-<label>Category</label>
-<select id="careerCategory" onchange="renderCareerLibrary()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
-<option value="All">All Categories</option>
-<option value="Science &amp; Health">Science &amp; Health</option>
-<option value="Engineering &amp; Technology">Engineering &amp; Technology</option>
-<option value="Business &amp; Management">Business &amp; Management</option>
-<option value="Arts &amp; Humanities">Arts &amp; Humanities</option>
-<option value="Education">Education</option>
-<option value="Agriculture &amp; Environment">Agriculture &amp; Environment</option>
-</select>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;" id="careerCategoryBtns"></div>
 <div id="careerLibraryList" style="margin-top:12px;"></div>
 <button class="btn-light" onclick="showSection('careerCompassBox')">⬅ Back</button>
 </div>
@@ -155,16 +237,9 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 <!-- CAREER ROADMAP -->
 <div class="card hidden" id="careerRoadmapBox">
 <h2>🗺️ My Career Roadmap</h2>
-<label>Your Level</label>
-<select id="roadmapLevel" onchange="renderRoadmap()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
-<option value="JSS1 - JSS3">JSS1 - JSS3</option>
-<option value="SS1">SS1</option>
-<option value="SS2">SS2</option>
-<option value="SS3" selected>SS3</option>
-<option value="Post-Secondary">Post-Secondary</option>
-</select>
-<label>Your Goal Career</label>
-<select id="roadmapCareer" onchange="renderRoadmap()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;"></select>
+<p class="small">Pick your level and goal career with buttons below.</p>
+<div id="roadmapLevelBtns" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+<div id="roadmapCareerBtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"></div>
 <div id="roadmapContent" style="margin-top:12px;"></div>
 <button class="btn-light" onclick="showSection('careerCompassBox')">⬅ Back</button>
 </div>
@@ -180,116 +255,66 @@ Hamdallah's Royal Empire Intelligence Systems<br>
 </div>
 
 <!-- ADMIN -->
-<!-- ADMIN -->
 <div id="adminBox" class="card hidden">
   <h2>Admin Panel</h2>
   <p class="small" style="text-align:left;margin:0;">Manage questions and study notes. Only admin can see this.</p>
-
   <p id="adminQCount" style="font-weight:bold;margin-top:14px;">Total Questions: 0</p>
-
-  <!-- Admin Actions -->
   <div style="display:flex;gap:8px;margin:10px 0;">
     <button class="btn-light" style="flex:1;" onclick="adminChangePassword()">Change Password</button>
     <button class="btn-light" style="flex:1;background:#FEE2E2;color:#991B1B;" onclick="adminLogout()">Logout</button>
   </div>
-
-  <!-- ADD QUESTION -->
   <h3 style="margin-top:20px;">Add Question</h3>
-  <label>Subject</label>
-  <select id="adminSub"></select>
-
-  <label>Topic</label>
-  <input id="adminTopic" placeholder="e.g. Cell, Nutrition, Algebra">
-
-  <label>Question</label>
-  <textarea id="adminQ" rows="2" placeholder="Type question here"></textarea>
-
-  <label>Option A</label>
-  <input id="adminO1" placeholder="Option A">
-  <label>Option B</label>
-  <input id="adminO2" placeholder="Option B">
-  <label>Option C</label>
-  <input id="adminO3" placeholder="Option C">
-  <label>Option D</label>
-  <input id="adminO4" placeholder="Option D">
-
+  <label>Subject</label><input id="adminSub" placeholder="e.g. Biology">
+  <label>Topic</label><input id="adminTopic" placeholder="e.g. Cell, Nutrition, Algebra">
+  <label>Difficulty - For data.js</label>
+  <div class="chip-row"><button class="opt-btn" data-diff="easy" onclick="setAdminDifficulty('easy',this)">Easy</button><button class="opt-btn active" data-diff="medium" onclick="setAdminDifficulty('medium',this)">Medium</button><button class="opt-btn" data-diff="hard" onclick="setAdminDifficulty('hard',this)">Hard</button></div>
+  <input type="hidden" id="adminDifficulty" value="medium">
+  <label>Question</label><textarea id="adminQ" rows="2" placeholder="Type question here"></textarea>
+  <label>Option A</label><input id="adminO1" placeholder="Option A">
+  <label>Option B</label><input id="adminO2" placeholder="Option B">
+  <label>Option C</label><input id="adminO3" placeholder="Option C">
+  <label>Option D</label><input id="adminO4" placeholder="Option D">
   <label>Correct Answer</label>
-  <select id="adminCorrect">
-    <option value="0">A - Option A is correct</option>
-    <option value="1">B - Option B is correct</option>
-    <option value="2">C - Option C is correct</option>
-    <option value="3">D - Option D is correct</option>
-  </select>
-
-  <label>Explanation</label>
-  <textarea id="adminEx" rows="2" placeholder="Why is this answer correct?"></textarea>
-
+  <div style="display:flex;gap:8px;"><button class="opt-btn" onclick="setAdminCorrect(0,this)">A</button><button class="opt-btn" onclick="setAdminCorrect(1,this)">B</button><button class="opt-btn" onclick="setAdminCorrect(2,this)">C</button><button class="opt-btn" onclick="setAdminCorrect(3,this)">D</button></div>
+  <input type="hidden" id="adminCorrect" value="0">
+  <label>Explanation</label><textarea id="adminEx" rows="2" placeholder="Why is this answer correct?"></textarea>
   <button class="btn" onclick="adminAddQuestion()">Add Question</button>
-
-  <h3 style="margin-top:20px;">Questions (Latest 20)</h3>
-  <div id="adminQList"></div>
-
+  <h3 style="margin-top:20px;">Questions (Latest 20)</h3><div id="adminQList"></div>
   <hr style="margin:24px 0;border:none;border-top:1px solid #E5E7EB;">
-
-  <!-- ADD STUDY NOTE -->
   <h3>Add Study Note</h3>
-  <label>Category</label>
-  <select id="adminNoteCat">
-    <option>Science</option>
-    <option>Arts</option>
-    <option>Commercial</option>
-    <option>Languages</option>
-    <option>Technology</option>
-    <option>Vocational</option>
-  </select>
-
-  <label>Subject</label>
-  <select id="adminNoteSub"></select>
-
-  <label>Topic</label>
-  <input id="adminNoteTopic" placeholder="e.g. The Cell">
-
-  <label>Note Text</label>
-  <textarea id="adminNoteText" rows="6" placeholder="Type the full note here. Use line breaks for each point."></textarea>
-
+  <label>Category</label><div id="adminNoteCatBtns" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+  <label>Subject</label><input id="adminNoteSub" placeholder="e.g. Biology">
+  <label>Topic</label><input id="adminNoteTopic" placeholder="e.g. The Cell">
+  <label>Note Text</label><textarea id="adminNoteText" rows="6" placeholder="Type the full note here. Use line breaks for each point."></textarea>
   <button class="btn btn-navy" onclick="adminAddNote()">Add Study Note</button>
-
-  <h3 style="margin-top:20px;">Study Notes (Latest 20)</h3>
-  <div id="adminNoteList"></div>
-
+  <h3 style="margin-top:20px;">Study Notes (Latest 20)</h3><div id="adminNoteList"></div>
   <hr style="margin:24px 0;border:none;border-top:1px solid #E5E7EB;">
-
-  <!-- DANGER ZONE -->
   <h3 style="color:#991B1B;">Danger Zone</h3>
   <button class="btn-light" style="background:#FEE2E2;color:#991B1B;" onclick="adminClearNotes()">Clear Custom Study Notes</button>
   <button class="btn-light" style="background:#FEE2E2;color:#991B1B;" onclick="adminResetAll()">Reset All Data</button>
-
   <button class="btn-light" onclick="backHome()">Back Home</button>
 </div>
 
 <!-- QUIT MODAL -->
 <div id="quitModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000;"><div style="background:#fff;padding:20px;border-radius:16px;width:90%;max-width:320px;text-align:center;"><h3>Quit Quiz?</h3><p>Your current quiz will end.</p><div style="display:flex;gap:8px;"><button class="btn-light" style="flex:1" onclick="closeQuitModal()">Cancel</button><button class="btn" style="flex:1;background:#DC2626;" onclick="confirmQuit()">Quit</button></div></div></div>
 
-<!-- BOTTOM NAV - Home / Quiz / Career / Progress / Review -->
+<!-- BOTTOM NAV -->
 <nav class="bottom-nav hidden" id="bottomNav">
 <button class="nav-btn active" data-nav="home" onclick="navGo('home')">🏠<span>Home</span></button>
+<button class="nav-btn" data-nav="notes" onclick="navGo('notes')">📚<span>Notes</span></button>
 <button class="nav-btn" data-nav="quiz" onclick="navGo('quiz')">📋<span>Quiz</span></button>
 <button class="nav-btn" data-nav="career" onclick="navGo('career')">🧭<span>Career</span></button>
-<button class="nav-btn" data-nav="progress" onclick="navGo('progress')">📈<span>Progress</span></button>
-<button class="nav-btn" data-nav="review" onclick="navGo('review')">⭐<span>Review</span></button>
+<button class="nav-btn" data-nav="settings" onclick="navGo('settings')">⚙️<span>Settings</span></button>
 </nav>
 
-<script src="data.js?v=5"></script>
-<script src="app.js?v=5"></script>
-<script src="careerData.js?v=5"></script>
-<script src="career.js?v=5"></script>
-<script src="admin.js?v=5"></script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
+<script src="careerData.js?v=7"></script>
+<script src="career.js?v=7"></script>
+<script src="admin.js?v=7"></script>
 <script>
-// SAFETY NET
 if(typeof checkAdmin !== 'function'){ function checkAdmin(){} }
 if(typeof adminLogin !== 'function'){ function adminLogin(){ alert('Admin not loaded. Re-upload admin.js'); } }
-if(typeof adminAddQ !== 'function'){ function adminAddQ(){} }
-if(typeof adminAddNote !== 'function'){ function adminAddNote(){} }
 if(typeof startCareerDiscovery !== 'function'){ function startCareerDiscovery(){ alert('Career file not loaded. Re-upload career.js'); } }
 if(typeof nextDiscoveryStep !== 'function'){ function nextDiscoveryStep(){} }
 if(typeof renderCareerLibrary !== 'function'){ function renderCareerLibrary(){} }
@@ -299,15 +324,14 @@ if(typeof askCareerAI !== 'function'){ function askCareerAI(){} }
 function openQuitModal(){ var m=document.getElementById('quitModal'); m.classList.remove('hidden'); m.style.display='flex'; }
 function closeQuitModal(){ var m=document.getElementById('quitModal'); m.classList.add('hidden'); m.style.display='none'; }
 function confirmQuit(){ closeQuitModal(); if(typeof finishQuiz === 'function'){ finishQuiz(); } else { backHome(); } }
-// BOTTOM NAV LOGIC - Prevail
 function setNavActive(name){ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.nav===name)); }
 function showBottomNav(show){ var n=document.getElementById('bottomNav'); if(n) n.classList.toggle('hidden', !show); }
 function navGo(where){
   if(where==='home'){ backHome(); setNavActive('home'); return; }
-  if(where==='quiz'){ setNavActive('quiz'); if(typeof startQuiz==='function' && document.getElementById('dashboard') && !document.getElementById('dashboard').classList.contains('hidden')){ startQuiz(); } else { backHome(); alert('Pick your subjects first, then press Start Quiz'); } return; }
+  if(where==='notes'){ setNavActive('notes'); showSection('divisionsBox'); if(typeof renderDivisions==='function') renderDivisions('notes'); return; }
+  if(where==='quiz'){ setNavActive('quiz'); showSection('divisionsBox'); if(typeof renderDivisions==='function') renderDivisions('quiz'); return; }
   if(where==='career'){ setNavActive('career'); showSection('careerCompassBox'); return; }
-  if(where==='progress'){ setNavActive('progress'); if(typeof updateStats==='function') updateStats(); showSection('progressBox'); syncProgressBox(); return; }
-  if(where==='review'){ setNavActive('review'); if(typeof renderReview==='function') renderReview(); showSection('reviewBox'); return; }
+  if(where==='settings'){ setNavActive('settings'); showSection('settingsBox'); if(typeof renderSettings==='function') renderSettings(); return; }
 }
 function syncProgressBox(){
   var bs=document.getElementById('bestScore2'); if(bs) bs.innerText=localStorage.getItem('bestScore')||'0';
@@ -320,61 +344,24 @@ function syncProgressBox(){
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js');
-  });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js'); });
 }
 </script>
-
-  <style>
-.install-btn{
-  background:#111827;
-  color:#fff;
-  border:none;
-  padding:12px 20px;
-  border-radius:16px;
-  font-size:15px;
-  font-weight:600;
-  cursor:pointer;
-  width:100%;
-  margin-top:12px;
-}
+<style>
+.install-btn{ background:#111827; color:#fff; border:none; padding:12px 20px; border-radius:16px; font-size:15px; font-weight:600; cursor:pointer; width:100%; margin-top:12px; }
 .install-btn:active{ transform:scale(0.98); }
 </style>
-
 <script>
 let deferredPrompt = null;
 const installBtn = document.getElementById('installBtn');
-
-// Chrome / Android will fire this when app is installable
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  if(installBtn) installBtn.style.display = 'block';
-});
-
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; if(installBtn) installBtn.style.display = 'block'; });
 if(installBtn){
   installBtn.addEventListener('click', async () => {
-    // If Chrome prompt is ready
-    if(deferredPrompt){
-      deferredPrompt.prompt();
-      const choice = await deferredPrompt.userChoice;
-      if(choice.outcome === 'accepted'){
-        installBtn.style.display = 'none';
-      }
-      deferredPrompt = null;
-    } else {
-      // For iPhone / Safari - no automatic prompt
-      alert('To install:\n\nOn iPhone: Tap Share ⬆️ then Add to Home Screen\n\nOn Android Chrome: Tap 3 dots ⋮ then Add to Home Screen / Install App');
-    }
+    if(deferredPrompt){ deferredPrompt.prompt(); const choice = await deferredPrompt.userChoice; if(choice.outcome === 'accepted'){ installBtn.style.display = 'none'; } deferredPrompt = null; }
+    else { alert('To install:\n\nOn iPhone: Tap Share ⬆️ then Add to Home Screen\n\nOn Android Chrome: Tap 3 dots ⋮ then Add to Home Screen / Install App'); }
   });
 }
-
-// Hide button if already installed
-window.addEventListener('appinstalled', () => {
-  if(installBtn) installBtn.style.display = 'none';
-  deferredPrompt = null;
-});
+window.addEventListener('appinstalled', () => { if(installBtn) installBtn.style.display = 'none'; deferredPrompt = null; });
 </script>
 </body>
 </html>
